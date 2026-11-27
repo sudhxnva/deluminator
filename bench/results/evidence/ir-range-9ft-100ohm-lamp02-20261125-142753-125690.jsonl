@@ -1,0 +1,186 @@
+{"time_utc": "2026-11-25T21:27:53.288+00:00", "event": "run_start", "target": 2, "distance_ft": 9, "led_resistor_ohms": 100, "base_resistor_ohms": 1000, "requested_shots": 10, "interval_ms": 2000, "expected_ir_frames": 30, "receiver_consoles": [2], "ports": {"tx": "/dev/cu.usbmodem2101", "02": "/dev/cu.usbmodem101"}}
+{"time_utc": "2026-11-25T21:27:54.044+00:00", "event": "command", "source": "tx", "command": "x?"}
+{"time_utc": "2026-11-25T21:27:54.044+00:00", "event": "command", "source": "02", "command": "?"}
+{"time_utc": "2026-11-25T21:27:54.044+00:00", "event": "serial", "source": "tx", "line": "ESP-ROM:esp32s3-20210327"}
+{"time_utc": "2026-11-25T21:27:54.044+00:00", "event": "serial", "source": "tx", "line": "Build:Mar 27 2021"}
+{"time_utc": "2026-11-25T21:27:54.044+00:00", "event": "serial", "source": "tx", "line": "rst:0x15 (USB_UART_CHIP_RESET),boot:0x2b (SPI_FAST_FLASH_BOOT)"}
+{"time_utc": "2026-11-25T21:27:54.044+00:00", "event": "serial", "source": "tx", "line": "Saved PC:0x40379c82"}
+{"time_utc": "2026-11-25T21:27:54.044+00:00", "event": "serial", "source": "tx", "line": "SPIWP:0xee"}
+{"time_utc": "2026-11-25T21:27:54.045+00:00", "event": "serial", "source": "tx", "line": "mode:DIO, clock div:1"}
+{"time_utc": "2026-11-25T21:27:54.045+00:00", "event": "serial", "source": "tx", "line": "load:0x3fce2820,len:0x10cc"}
+{"time_utc": "2026-11-25T21:27:54.045+00:00", "event": "serial", "source": "tx", "line": "load:0x403c8700,len:0xc2c"}
+{"time_utc": "2026-11-25T21:27:54.045+00:00", "event": "serial", "source": "tx", "line": "load:0x403cb700,len:0x30b0"}
+{"time_utc": "2026-11-25T21:27:54.045+00:00", "event": "serial", "source": "tx", "line": "entry 0x403c88b8"}
+{"time_utc": "2026-11-25T21:27:54.045+00:00", "event": "serial", "source": "tx", "line": "[ESP-NOW] Channel 1, station MAC 44:BD:8D:70:D8:34"}
+{"time_utc": "2026-11-25T21:27:54.045+00:00", "event": "serial", "source": "tx", "line": "[IR] Carrier 38 kHz, duty 30%"}
+{"time_utc": "2026-11-25T21:27:54.045+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7. IR disarmed. Send ? for commands."}
+{"time_utc": "2026-11-25T21:27:54.045+00:00", "event": "serial", "source": "tx", "line": "[IR] Stopped and disarmed."}
+{"time_utc": "2026-11-25T21:27:54.045+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7, disarmed. a arms, d sends once, t starts interval test, x stops."}
+{"time_utc": "2026-11-25T21:27:54.045+00:00", "event": "serial", "source": "02", "line": "Build:Feb  7 2021"}
+{"time_utc": "2026-11-25T21:27:54.045+00:00", "event": "serial", "source": "02", "line": "rst:0x15 (USB_UART_CHIP_RESET),boot:0xf (SPI_FAST_FLASH_BOOT)"}
+{"time_utc": "2026-11-25T21:27:54.045+00:00", "event": "serial", "source": "02", "line": "Saved PC:0x403847be"}
+{"time_utc": "2026-11-25T21:27:54.045+00:00", "event": "serial", "source": "02", "line": "SPIWP:0xee"}
+{"time_utc": "2026-11-25T21:27:54.045+00:00", "event": "serial", "source": "02", "line": "mode:DIO, clock div:1"}
+{"time_utc": "2026-11-25T21:27:54.045+00:00", "event": "serial", "source": "02", "line": "load:0x3fcd5820,len:0x110c"}
+{"time_utc": "2026-11-25T21:27:54.045+00:00", "event": "serial", "source": "02", "line": "load:0x403cbf10,len:0xb54"}
+{"time_utc": "2026-11-25T21:27:54.045+00:00", "event": "serial", "source": "02", "line": "load:0x403ce710,len:0x2f9c"}
+{"time_utc": "2026-11-25T21:27:54.045+00:00", "event": "serial", "source": "02", "line": "entry 0x403cbf10"}
+{"time_utc": "2026-11-25T21:27:54.045+00:00", "event": "serial", "source": "02", "line": "[ESP-NOW] Channel 1, station MAC E0:72:A1:21:42:60"}
+{"time_utc": "2026-11-25T21:27:54.045+00:00", "event": "serial", "source": "02", "line": "[LAMP 02] Listening on GPIO4. Send ? for commands."}
+{"time_utc": "2026-11-25T21:27:54.045+00:00", "event": "serial", "source": "02", "line": "[LAMP 02] Listening on GPIO4. r toggles IR diagnostics, g counts edges, p probes the radio."}
+{"time_utc": "2026-11-25T21:27:59.063+00:00", "event": "command", "source": "tx", "command": "at"}
+{"time_utc": "2026-11-25T21:27:59.076+00:00", "event": "serial", "source": "tx", "line": "[IR] Armed. Send d once or t for interval test."}
+{"time_utc": "2026-11-25T21:27:59.076+00:00", "event": "serial", "source": "tx", "line": "[IR] Interval test started, every 2000 ms. Send x to stop."}
+{"time_utc": "2026-11-25T21:27:59.077+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 65524 at 38 kHz"}
+{"time_utc": "2026-11-25T21:27:59.150+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T21:27:59.150+00:00", "event": "serial", "source": "02", "line": "[IR] Frame: 68 pulses, 32 bits, raw 0x62D7FFF4, valid discovery"}
+{"time_utc": "2026-11-25T21:27:59.150+00:00", "event": "serial", "source": "02", "line": "[IR] Valid discovery session 65524 at 5682 ms"}
+{"time_utc": "2026-11-25T21:27:59.150+00:00", "event": "serial", "source": "02", "line": "[ESP-NOW] ACK queued for session 65524"}
+{"time_utc": "2026-11-25T21:27:59.163+00:00", "event": "serial", "source": "tx", "line": "[ESP-NOW] Lamp 02 responded from E0:72:A1:21:42:60"}
+{"time_utc": "2026-11-25T21:27:59.163+00:00", "event": "serial", "source": "02", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T21:27:59.270+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T21:27:59.270+00:00", "event": "serial", "source": "02", "line": "[IR] Frame: 68 pulses, 32 bits, raw 0x62D7FFF4, valid discovery"}
+{"time_utc": "2026-11-25T21:27:59.283+00:00", "event": "serial", "source": "02", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T21:27:59.380+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T21:27:59.393+00:00", "event": "serial", "source": "02", "line": "[IR] Frame: 68 pulses, 32 bits, raw 0x62D7FFF4, valid discovery"}
+{"time_utc": "2026-11-25T21:27:59.393+00:00", "event": "serial", "source": "02", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T21:27:59.825+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] TARGET_ACQUIRED: Lamp 02"}
+{"time_utc": "2026-11-25T21:27:59.825+00:00", "event": "trial_result", "session": 65524, "elapsed_ms": 14, "acknowledged_lamps": [2], "receiver_session": 65524, "shot": 1, "result": "TARGET_ACQUIRED: Lamp 02", "frames": {"sent": 3, "valid": 3, "radio_ok": 3}}
+{"time_utc": "2026-11-25T21:28:01.067+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 65525 at 38 kHz"}
+{"time_utc": "2026-11-25T21:28:01.146+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T21:28:01.158+00:00", "event": "serial", "source": "tx", "line": "[ESP-NOW] Lamp 02 responded from E0:72:A1:21:42:60"}
+{"time_utc": "2026-11-25T21:28:01.159+00:00", "event": "serial", "source": "02", "line": "[IR] Frame: 68 pulses, 32 bits, raw 0x77D7FFF5, valid discovery"}
+{"time_utc": "2026-11-25T21:28:01.159+00:00", "event": "serial", "source": "02", "line": "[IR] Valid discovery session 65525 at 7687 ms"}
+{"time_utc": "2026-11-25T21:28:01.159+00:00", "event": "serial", "source": "02", "line": "[ESP-NOW] ACK queued for session 65525"}
+{"time_utc": "2026-11-25T21:28:01.159+00:00", "event": "serial", "source": "02", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T21:28:01.271+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T21:28:01.283+00:00", "event": "serial", "source": "02", "line": "[IR] Frame: 68 pulses, 32 bits, raw 0x77D7FFF5, valid discovery"}
+{"time_utc": "2026-11-25T21:28:01.283+00:00", "event": "serial", "source": "02", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T21:28:01.393+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T21:28:01.406+00:00", "event": "serial", "source": "02", "line": "[IR] Frame: 68 pulses, 32 bits, raw 0x77D7FFF5, valid discovery"}
+{"time_utc": "2026-11-25T21:28:01.406+00:00", "event": "serial", "source": "02", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T21:28:01.822+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] TARGET_ACQUIRED: Lamp 02"}
+{"time_utc": "2026-11-25T21:28:01.822+00:00", "event": "trial_result", "session": 65525, "elapsed_ms": 2004, "acknowledged_lamps": [2], "receiver_session": 65525, "shot": 2, "result": "TARGET_ACQUIRED: Lamp 02", "frames": {"sent": 3, "valid": 3, "radio_ok": 3}}
+{"time_utc": "2026-11-25T21:28:03.079+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 65526 at 38 kHz"}
+{"time_utc": "2026-11-25T21:28:03.141+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T21:28:03.152+00:00", "event": "serial", "source": "tx", "line": "[ESP-NOW] Lamp 02 responded from E0:72:A1:21:42:60"}
+{"time_utc": "2026-11-25T21:28:03.153+00:00", "event": "serial", "source": "02", "line": "[IR] Frame: 68 pulses, 32 bits, raw 0x48D7FFF6, valid discovery"}
+{"time_utc": "2026-11-25T21:28:03.153+00:00", "event": "serial", "source": "02", "line": "[IR] Valid discovery session 65526 at 9683 ms"}
+{"time_utc": "2026-11-25T21:28:03.153+00:00", "event": "serial", "source": "02", "line": "[ESP-NOW] ACK queued for session 65526"}
+{"time_utc": "2026-11-25T21:28:03.153+00:00", "event": "serial", "source": "02", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T21:28:03.265+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T21:28:03.278+00:00", "event": "serial", "source": "02", "line": "[IR] Frame: 68 pulses, 32 bits, raw 0x48D7FFF6, valid discovery"}
+{"time_utc": "2026-11-25T21:28:03.278+00:00", "event": "serial", "source": "02", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T21:28:03.386+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T21:28:03.399+00:00", "event": "serial", "source": "02", "line": "[IR] Frame: 68 pulses, 32 bits, raw 0x48D7FFF6, valid discovery"}
+{"time_utc": "2026-11-25T21:28:03.399+00:00", "event": "serial", "source": "02", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T21:28:03.817+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] TARGET_ACQUIRED: Lamp 02"}
+{"time_utc": "2026-11-25T21:28:03.818+00:00", "event": "trial_result", "session": 65526, "elapsed_ms": 4016, "acknowledged_lamps": [2], "receiver_session": 65526, "shot": 3, "result": "TARGET_ACQUIRED: Lamp 02", "frames": {"sent": 3, "valid": 3, "radio_ok": 3}}
+{"time_utc": "2026-11-25T21:28:05.073+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 65527 at 38 kHz"}
+{"time_utc": "2026-11-25T21:28:05.148+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T21:28:05.160+00:00", "event": "serial", "source": "tx", "line": "[ESP-NOW] Lamp 02 responded from E0:72:A1:21:42:60"}
+{"time_utc": "2026-11-25T21:28:05.161+00:00", "event": "serial", "source": "02", "line": "[IR] Frame: 68 pulses, 32 bits, raw 0x5DD7FFF7, valid discovery"}
+{"time_utc": "2026-11-25T21:28:05.161+00:00", "event": "serial", "source": "02", "line": "[IR] Valid discovery session 65527 at 11687 ms"}
+{"time_utc": "2026-11-25T21:28:05.161+00:00", "event": "serial", "source": "02", "line": "[ESP-NOW] ACK queued for session 65527"}
+{"time_utc": "2026-11-25T21:28:05.161+00:00", "event": "serial", "source": "02", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T21:28:05.276+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T21:28:05.276+00:00", "event": "serial", "source": "02", "line": "[IR] Frame: 68 pulses, 32 bits, raw 0x5DD7FFF7, valid discovery"}
+{"time_utc": "2026-11-25T21:28:05.276+00:00", "event": "serial", "source": "02", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T21:28:05.395+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T21:28:05.395+00:00", "event": "serial", "source": "02", "line": "[IR] Frame: 68 pulses, 32 bits, raw 0x5DD7FFF7, valid discovery"}
+{"time_utc": "2026-11-25T21:28:05.406+00:00", "event": "serial", "source": "02", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T21:28:05.827+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] TARGET_ACQUIRED: Lamp 02"}
+{"time_utc": "2026-11-25T21:28:05.827+00:00", "event": "trial_result", "session": 65527, "elapsed_ms": 6012, "acknowledged_lamps": [2], "receiver_session": 65527, "shot": 4, "result": "TARGET_ACQUIRED: Lamp 02", "frames": {"sent": 3, "valid": 3, "radio_ok": 3}}
+{"time_utc": "2026-11-25T21:28:07.074+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 65528 at 38 kHz"}
+{"time_utc": "2026-11-25T21:28:07.145+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T21:28:07.156+00:00", "event": "serial", "source": "tx", "line": "[ESP-NOW] Lamp 02 responded from E0:72:A1:21:42:60"}
+{"time_utc": "2026-11-25T21:28:07.157+00:00", "event": "serial", "source": "02", "line": "[IR] Frame: 68 pulses, 32 bits, raw 0x9ED7FFF8, valid discovery"}
+{"time_utc": "2026-11-25T21:28:07.157+00:00", "event": "serial", "source": "02", "line": "[IR] Valid discovery session 65528 at 13685 ms"}
+{"time_utc": "2026-11-25T21:28:07.157+00:00", "event": "serial", "source": "02", "line": "[ESP-NOW] ACK queued for session 65528"}
+{"time_utc": "2026-11-25T21:28:07.157+00:00", "event": "serial", "source": "02", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T21:28:07.266+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T21:28:07.279+00:00", "event": "serial", "source": "02", "line": "[IR] Frame: 68 pulses, 32 bits, raw 0x9ED7FFF8, valid discovery"}
+{"time_utc": "2026-11-25T21:28:07.280+00:00", "event": "serial", "source": "02", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T21:28:07.386+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T21:28:07.397+00:00", "event": "serial", "source": "02", "line": "[IR] Frame: 68 pulses, 32 bits, raw 0x9ED7FFF8, valid discovery"}
+{"time_utc": "2026-11-25T21:28:07.408+00:00", "event": "serial", "source": "02", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T21:28:07.823+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] TARGET_ACQUIRED: Lamp 02"}
+{"time_utc": "2026-11-25T21:28:07.823+00:00", "event": "trial_result", "session": 65528, "elapsed_ms": 8011, "acknowledged_lamps": [2], "receiver_session": 65528, "shot": 5, "result": "TARGET_ACQUIRED: Lamp 02", "frames": {"sent": 3, "valid": 3, "radio_ok": 3}}
+{"time_utc": "2026-11-25T21:28:09.077+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 65529 at 38 kHz"}
+{"time_utc": "2026-11-25T21:28:09.148+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T21:28:09.159+00:00", "event": "serial", "source": "tx", "line": "[ESP-NOW] Lamp 02 responded from E0:72:A1:21:42:60"}
+{"time_utc": "2026-11-25T21:28:09.160+00:00", "event": "serial", "source": "02", "line": "[IR] Frame: 68 pulses, 32 bits, raw 0x8BD7FFF9, valid discovery"}
+{"time_utc": "2026-11-25T21:28:09.160+00:00", "event": "serial", "source": "02", "line": "[IR] Valid discovery session 65529 at 15685 ms"}
+{"time_utc": "2026-11-25T21:28:09.160+00:00", "event": "serial", "source": "02", "line": "[ESP-NOW] ACK queued for session 65529"}
+{"time_utc": "2026-11-25T21:28:09.160+00:00", "event": "serial", "source": "02", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T21:28:09.269+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T21:28:09.281+00:00", "event": "serial", "source": "02", "line": "[IR] Frame: 68 pulses, 32 bits, raw 0x8BD7FFF9, valid discovery"}
+{"time_utc": "2026-11-25T21:28:09.281+00:00", "event": "serial", "source": "02", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T21:28:09.389+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T21:28:09.403+00:00", "event": "serial", "source": "02", "line": "[IR] Frame: 68 pulses, 32 bits, raw 0x8BD7FFF9, valid discovery"}
+{"time_utc": "2026-11-25T21:28:09.415+00:00", "event": "serial", "source": "02", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T21:28:09.823+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] TARGET_ACQUIRED: Lamp 02"}
+{"time_utc": "2026-11-25T21:28:09.823+00:00", "event": "trial_result", "session": 65529, "elapsed_ms": 10015, "acknowledged_lamps": [2], "receiver_session": 65529, "shot": 6, "result": "TARGET_ACQUIRED: Lamp 02", "frames": {"sent": 3, "valid": 3, "radio_ok": 3}}
+{"time_utc": "2026-11-25T21:28:11.072+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 65530 at 38 kHz"}
+{"time_utc": "2026-11-25T21:28:11.146+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T21:28:11.160+00:00", "event": "serial", "source": "tx", "line": "[ESP-NOW] Lamp 02 responded from E0:72:A1:21:42:60"}
+{"time_utc": "2026-11-25T21:28:11.160+00:00", "event": "serial", "source": "02", "line": "[IR] Frame: 68 pulses, 32 bits, raw 0xB4D7FFFA, valid discovery"}
+{"time_utc": "2026-11-25T21:28:11.162+00:00", "event": "serial", "source": "02", "line": "[IR] Valid discovery session 65530 at 17685 ms"}
+{"time_utc": "2026-11-25T21:28:11.162+00:00", "event": "serial", "source": "02", "line": "[ESP-NOW] ACK queued for session 65530"}
+{"time_utc": "2026-11-25T21:28:11.162+00:00", "event": "serial", "source": "02", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T21:28:11.274+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T21:28:11.274+00:00", "event": "serial", "source": "02", "line": "[IR] Frame: 68 pulses, 32 bits, raw 0xB4D7FFFA, valid discovery"}
+{"time_utc": "2026-11-25T21:28:11.298+00:00", "event": "serial", "source": "02", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T21:28:11.385+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T21:28:11.396+00:00", "event": "serial", "source": "02", "line": "[IR] Frame: 68 pulses, 32 bits, raw 0xB4D7FFFA, valid discovery"}
+{"time_utc": "2026-11-25T21:28:11.397+00:00", "event": "serial", "source": "02", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T21:28:11.822+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] TARGET_ACQUIRED: Lamp 02"}
+{"time_utc": "2026-11-25T21:28:11.822+00:00", "event": "trial_result", "session": 65530, "elapsed_ms": 12010, "acknowledged_lamps": [2], "receiver_session": 65530, "shot": 7, "result": "TARGET_ACQUIRED: Lamp 02", "frames": {"sent": 3, "valid": 3, "radio_ok": 3}}
+{"time_utc": "2026-11-25T21:28:13.072+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 65531 at 38 kHz"}
+{"time_utc": "2026-11-25T21:28:13.146+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T21:28:13.158+00:00", "event": "serial", "source": "tx", "line": "[ESP-NOW] Lamp 02 responded from E0:72:A1:21:42:60"}
+{"time_utc": "2026-11-25T21:28:13.158+00:00", "event": "serial", "source": "02", "line": "[IR] Frame: 68 pulses, 32 bits, raw 0xA1D7FFFB, valid discovery"}
+{"time_utc": "2026-11-25T21:28:13.158+00:00", "event": "serial", "source": "02", "line": "[IR] Valid discovery session 65531 at 19685 ms"}
+{"time_utc": "2026-11-25T21:28:13.158+00:00", "event": "serial", "source": "02", "line": "[ESP-NOW] ACK queued for session 65531"}
+{"time_utc": "2026-11-25T21:28:13.159+00:00", "event": "serial", "source": "02", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T21:28:13.266+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T21:28:13.277+00:00", "event": "serial", "source": "02", "line": "[IR] Frame: 68 pulses, 32 bits, raw 0xA1D7FFFB, valid discovery"}
+{"time_utc": "2026-11-25T21:28:13.277+00:00", "event": "serial", "source": "02", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T21:28:13.386+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T21:28:13.398+00:00", "event": "serial", "source": "02", "line": "[IR] Frame: 68 pulses, 32 bits, raw 0xA1D7FFFB, valid discovery"}
+{"time_utc": "2026-11-25T21:28:13.398+00:00", "event": "serial", "source": "02", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T21:28:13.821+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] TARGET_ACQUIRED: Lamp 02"}
+{"time_utc": "2026-11-25T21:28:13.821+00:00", "event": "trial_result", "session": 65531, "elapsed_ms": 14010, "acknowledged_lamps": [2], "receiver_session": 65531, "shot": 8, "result": "TARGET_ACQUIRED: Lamp 02", "frames": {"sent": 3, "valid": 3, "radio_ok": 3}}
+{"time_utc": "2026-11-25T21:28:15.074+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 65532 at 38 kHz"}
+{"time_utc": "2026-11-25T21:28:15.148+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T21:28:15.159+00:00", "event": "serial", "source": "tx", "line": "[ESP-NOW] Lamp 02 responded from E0:72:A1:21:42:60"}
+{"time_utc": "2026-11-25T21:28:15.159+00:00", "event": "serial", "source": "02", "line": "[IR] Frame: 68 pulses, 32 bits, raw 0xCAD7FFFC, valid discovery"}
+{"time_utc": "2026-11-25T21:28:15.159+00:00", "event": "serial", "source": "02", "line": "[IR] Valid discovery session 65532 at 21685 ms"}
+{"time_utc": "2026-11-25T21:28:15.159+00:00", "event": "serial", "source": "02", "line": "[ESP-NOW] ACK queued for session 65532"}
+{"time_utc": "2026-11-25T21:28:15.159+00:00", "event": "serial", "source": "02", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T21:28:15.272+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T21:28:15.273+00:00", "event": "serial", "source": "02", "line": "[IR] Frame: 68 pulses, 32 bits, raw 0xCAD7FFFC, valid discovery"}
+{"time_utc": "2026-11-25T21:28:15.286+00:00", "event": "serial", "source": "02", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T21:28:15.390+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T21:28:15.403+00:00", "event": "serial", "source": "02", "line": "[IR] Frame: 68 pulses, 32 bits, raw 0xCAD7FFFC, valid discovery"}
+{"time_utc": "2026-11-25T21:28:15.403+00:00", "event": "serial", "source": "02", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T21:28:15.818+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] TARGET_ACQUIRED: Lamp 02"}
+{"time_utc": "2026-11-25T21:28:15.818+00:00", "event": "trial_result", "session": 65532, "elapsed_ms": 16011, "acknowledged_lamps": [2], "receiver_session": 65532, "shot": 9, "result": "TARGET_ACQUIRED: Lamp 02", "frames": {"sent": 3, "valid": 3, "radio_ok": 3}}
+{"time_utc": "2026-11-25T21:28:17.071+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 65533 at 38 kHz"}
+{"time_utc": "2026-11-25T21:28:17.158+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T21:28:17.158+00:00", "event": "serial", "source": "02", "line": "[IR] Frame: 68 pulses, 32 bits, raw 0xDFD7FFFD, valid discovery"}
+{"time_utc": "2026-11-25T21:28:17.158+00:00", "event": "serial", "source": "02", "line": "[IR] Valid discovery session 65533 at 23690 ms"}
+{"time_utc": "2026-11-25T21:28:17.158+00:00", "event": "serial", "source": "02", "line": "[ESP-NOW] ACK queued for session 65533"}
+{"time_utc": "2026-11-25T21:28:17.171+00:00", "event": "serial", "source": "tx", "line": "[ESP-NOW] Lamp 02 responded from E0:72:A1:21:42:60"}
+{"time_utc": "2026-11-25T21:28:17.171+00:00", "event": "serial", "source": "02", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T21:28:17.274+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T21:28:17.287+00:00", "event": "serial", "source": "02", "line": "[IR] Frame: 68 pulses, 32 bits, raw 0xDFD7FFFD, valid discovery"}
+{"time_utc": "2026-11-25T21:28:17.288+00:00", "event": "serial", "source": "02", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T21:28:17.395+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T21:28:17.406+00:00", "event": "serial", "source": "02", "line": "[IR] Frame: 68 pulses, 32 bits, raw 0xDFD7FFFD, valid discovery"}
+{"time_utc": "2026-11-25T21:28:17.407+00:00", "event": "serial", "source": "02", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T21:28:17.816+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] TARGET_ACQUIRED: Lamp 02"}
+{"time_utc": "2026-11-25T21:28:17.816+00:00", "event": "trial_result", "session": 65533, "elapsed_ms": 18009, "acknowledged_lamps": [2], "receiver_session": 65533, "shot": 10, "result": "TARGET_ACQUIRED: Lamp 02", "frames": {"sent": 3, "valid": 3, "radio_ok": 3}}
+{"time_utc": "2026-11-25T21:28:17.831+00:00", "event": "command", "source": "tx", "command": "x"}
+{"time_utc": "2026-11-25T21:28:17.844+00:00", "event": "serial", "source": "tx", "line": "[IR] Stopped and disarmed."}
+{"time_utc": "2026-11-25T21:28:17.858+00:00", "event": "run_end", "shots": 10, "outcomes": {"TARGET_ACQUIRED: Lamp 02": 10}, "frames": {"sent": 30, "valid": 30, "radio_ok": 30}, "disarmed": true}

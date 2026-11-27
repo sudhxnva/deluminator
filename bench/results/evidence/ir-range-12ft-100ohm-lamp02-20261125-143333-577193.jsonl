@@ -1,0 +1,93 @@
+{"time_utc": "2026-11-25T21:33:33.598+00:00", "event": "run_start", "target": 2, "distance_ft": 12, "led_resistor_ohms": 100, "base_resistor_ohms": 1000, "requested_shots": 10, "interval_ms": 2000, "expected_ir_frames": 30, "receiver_consoles": [], "ports": {"tx": "/dev/cu.usbmodem2101"}}
+{"time_utc": "2026-11-25T21:33:34.353+00:00", "event": "command", "source": "tx", "command": "x?"}
+{"time_utc": "2026-11-25T21:33:34.353+00:00", "event": "serial", "source": "tx", "line": "ESP-ROM:esp32s3-20210327"}
+{"time_utc": "2026-11-25T21:33:34.354+00:00", "event": "serial", "source": "tx", "line": "Build:Mar 27 2021"}
+{"time_utc": "2026-11-25T21:33:34.354+00:00", "event": "serial", "source": "tx", "line": "rst:0x15 (USB_UART_CHIP_RESET),boot:0x2b (SPI_FAST_FLASH_BOOT)"}
+{"time_utc": "2026-11-25T21:33:34.354+00:00", "event": "serial", "source": "tx", "line": "Saved PC:0x40379c82"}
+{"time_utc": "2026-11-25T21:33:34.354+00:00", "event": "serial", "source": "tx", "line": "SPIWP:0xee"}
+{"time_utc": "2026-11-25T21:33:34.354+00:00", "event": "serial", "source": "tx", "line": "mode:DIO, clock div:1"}
+{"time_utc": "2026-11-25T21:33:34.354+00:00", "event": "serial", "source": "tx", "line": "load:0x3fce2820,len:0x10cc"}
+{"time_utc": "2026-11-25T21:33:34.354+00:00", "event": "serial", "source": "tx", "line": "load:0x403c8700,len:0xc2c"}
+{"time_utc": "2026-11-25T21:33:34.354+00:00", "event": "serial", "source": "tx", "line": "load:0x403cb700,len:0x30b0"}
+{"time_utc": "2026-11-25T21:33:34.354+00:00", "event": "serial", "source": "tx", "line": "entry 0x403c88b8"}
+{"time_utc": "2026-11-25T21:33:34.354+00:00", "event": "serial", "source": "tx", "line": "[ESP-NOW] Channel 1, station MAC 44:BD:8D:70:D8:34"}
+{"time_utc": "2026-11-25T21:33:34.354+00:00", "event": "serial", "source": "tx", "line": "[IR] Carrier 38 kHz, duty 30%"}
+{"time_utc": "2026-11-25T21:33:34.354+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7. IR disarmed. Send ? for commands."}
+{"time_utc": "2026-11-25T21:33:34.366+00:00", "event": "serial", "source": "tx", "line": "[IR] Stopped and disarmed."}
+{"time_utc": "2026-11-25T21:33:34.366+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7, disarmed. a arms, d sends once, t starts interval test, x stops."}
+{"time_utc": "2026-11-25T21:33:39.381+00:00", "event": "command", "source": "tx", "command": "at"}
+{"time_utc": "2026-11-25T21:33:39.382+00:00", "event": "serial", "source": "tx", "line": "[IR] Armed. Send d once or t for interval test."}
+{"time_utc": "2026-11-25T21:33:39.382+00:00", "event": "serial", "source": "tx", "line": "[IR] Interval test started, every 2000 ms. Send x to stop."}
+{"time_utc": "2026-11-25T21:33:39.382+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 28700 at 38 kHz"}
+{"time_utc": "2026-11-25T21:33:39.459+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T21:33:39.471+00:00", "event": "serial", "source": "tx", "line": "[ESP-NOW] Lamp 02 responded from E0:72:A1:21:42:60"}
+{"time_utc": "2026-11-25T21:33:39.580+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T21:33:39.691+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T21:33:40.139+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] TARGET_ACQUIRED: Lamp 02"}
+{"time_utc": "2026-11-25T21:33:40.142+00:00", "event": "trial_result", "session": 28700, "elapsed_ms": 1, "acknowledged_lamps": [2], "shot": 1, "result": "TARGET_ACQUIRED: Lamp 02", "frames": {"sent": 3}}
+{"time_utc": "2026-11-25T21:33:41.387+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 28701 at 38 kHz"}
+{"time_utc": "2026-11-25T21:33:41.462+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T21:33:41.474+00:00", "event": "serial", "source": "tx", "line": "[ESP-NOW] Lamp 02 responded from E0:72:A1:21:42:60"}
+{"time_utc": "2026-11-25T21:33:41.581+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T21:33:41.700+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T21:33:42.134+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] TARGET_ACQUIRED: Lamp 02"}
+{"time_utc": "2026-11-25T21:33:42.134+00:00", "event": "trial_result", "session": 28701, "elapsed_ms": 2006, "acknowledged_lamps": [2], "shot": 2, "result": "TARGET_ACQUIRED: Lamp 02", "frames": {"sent": 3}}
+{"time_utc": "2026-11-25T21:33:43.391+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 28702 at 38 kHz"}
+{"time_utc": "2026-11-25T21:33:43.452+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T21:33:43.465+00:00", "event": "serial", "source": "tx", "line": "[ESP-NOW] Lamp 02 responded from E0:72:A1:21:42:60"}
+{"time_utc": "2026-11-25T21:33:43.578+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T21:33:43.698+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T21:33:44.142+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] TARGET_ACQUIRED: Lamp 02"}
+{"time_utc": "2026-11-25T21:33:44.142+00:00", "event": "trial_result", "session": 28702, "elapsed_ms": 4010, "acknowledged_lamps": [2], "shot": 3, "result": "TARGET_ACQUIRED: Lamp 02", "frames": {"sent": 3}}
+{"time_utc": "2026-11-25T21:33:45.390+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 28703 at 38 kHz"}
+{"time_utc": "2026-11-25T21:33:45.461+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T21:33:45.479+00:00", "event": "serial", "source": "tx", "line": "[ESP-NOW] Lamp 02 responded from E0:72:A1:21:42:60"}
+{"time_utc": "2026-11-25T21:33:45.576+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T21:33:45.694+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T21:33:46.190+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] TARGET_ACQUIRED: Lamp 02"}
+{"time_utc": "2026-11-25T21:33:46.190+00:00", "event": "trial_result", "session": 28703, "elapsed_ms": 6009, "acknowledged_lamps": [2], "shot": 4, "result": "TARGET_ACQUIRED: Lamp 02", "frames": {"sent": 3}}
+{"time_utc": "2026-11-25T21:33:47.391+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 28704 at 38 kHz"}
+{"time_utc": "2026-11-25T21:33:47.449+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T21:33:47.463+00:00", "event": "serial", "source": "tx", "line": "[ESP-NOW] Lamp 02 responded from E0:72:A1:21:42:60"}
+{"time_utc": "2026-11-25T21:33:47.573+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T21:33:47.695+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T21:33:48.137+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] TARGET_ACQUIRED: Lamp 02"}
+{"time_utc": "2026-11-25T21:33:48.137+00:00", "event": "trial_result", "session": 28704, "elapsed_ms": 8010, "acknowledged_lamps": [2], "shot": 5, "result": "TARGET_ACQUIRED: Lamp 02", "frames": {"sent": 3}}
+{"time_utc": "2026-11-25T21:33:49.392+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 28705 at 38 kHz"}
+{"time_utc": "2026-11-25T21:33:49.463+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T21:33:49.475+00:00", "event": "serial", "source": "tx", "line": "[ESP-NOW] Lamp 02 responded from E0:72:A1:21:42:60"}
+{"time_utc": "2026-11-25T21:33:49.578+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T21:33:49.694+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T21:33:50.135+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] TARGET_ACQUIRED: Lamp 02"}
+{"time_utc": "2026-11-25T21:33:50.136+00:00", "event": "trial_result", "session": 28705, "elapsed_ms": 10012, "acknowledged_lamps": [2], "shot": 6, "result": "TARGET_ACQUIRED: Lamp 02", "frames": {"sent": 3}}
+{"time_utc": "2026-11-25T21:33:51.388+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 28706 at 38 kHz"}
+{"time_utc": "2026-11-25T21:33:51.448+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T21:33:51.472+00:00", "event": "serial", "source": "tx", "line": "[ESP-NOW] Lamp 02 responded from E0:72:A1:21:42:60"}
+{"time_utc": "2026-11-25T21:33:51.568+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T21:33:51.688+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T21:33:52.133+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] TARGET_ACQUIRED: Lamp 02"}
+{"time_utc": "2026-11-25T21:33:52.133+00:00", "event": "trial_result", "session": 28706, "elapsed_ms": 12007, "acknowledged_lamps": [2], "shot": 7, "result": "TARGET_ACQUIRED: Lamp 02", "frames": {"sent": 3}}
+{"time_utc": "2026-11-25T21:33:53.392+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 28707 at 38 kHz"}
+{"time_utc": "2026-11-25T21:33:53.454+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T21:33:53.466+00:00", "event": "serial", "source": "tx", "line": "[ESP-NOW] Lamp 02 responded from E0:72:A1:21:42:60"}
+{"time_utc": "2026-11-25T21:33:53.580+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T21:33:53.694+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T21:33:54.137+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] TARGET_ACQUIRED: Lamp 02"}
+{"time_utc": "2026-11-25T21:33:54.137+00:00", "event": "trial_result", "session": 28707, "elapsed_ms": 14011, "acknowledged_lamps": [2], "shot": 8, "result": "TARGET_ACQUIRED: Lamp 02", "frames": {"sent": 3}}
+{"time_utc": "2026-11-25T21:33:55.394+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 28708 at 38 kHz"}
+{"time_utc": "2026-11-25T21:33:55.458+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T21:33:55.469+00:00", "event": "serial", "source": "tx", "line": "[ESP-NOW] Lamp 02 responded from E0:72:A1:21:42:60"}
+{"time_utc": "2026-11-25T21:33:55.578+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T21:33:55.701+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T21:33:56.145+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] TARGET_ACQUIRED: Lamp 02"}
+{"time_utc": "2026-11-25T21:33:56.145+00:00", "event": "trial_result", "session": 28708, "elapsed_ms": 16013, "acknowledged_lamps": [2], "shot": 9, "result": "TARGET_ACQUIRED: Lamp 02", "frames": {"sent": 3}}
+{"time_utc": "2026-11-25T21:33:57.388+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 28709 at 38 kHz"}
+{"time_utc": "2026-11-25T21:33:57.464+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T21:33:57.476+00:00", "event": "serial", "source": "tx", "line": "[ESP-NOW] Lamp 02 responded from E0:72:A1:21:42:60"}
+{"time_utc": "2026-11-25T21:33:57.575+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T21:33:57.701+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T21:33:58.134+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] TARGET_ACQUIRED: Lamp 02"}
+{"time_utc": "2026-11-25T21:33:58.134+00:00", "event": "trial_result", "session": 28709, "elapsed_ms": 18007, "acknowledged_lamps": [2], "shot": 10, "result": "TARGET_ACQUIRED: Lamp 02", "frames": {"sent": 3}}
+{"time_utc": "2026-11-25T21:33:58.146+00:00", "event": "command", "source": "tx", "command": "x"}
+{"time_utc": "2026-11-25T21:33:58.158+00:00", "event": "serial", "source": "tx", "line": "[IR] Stopped and disarmed."}
+{"time_utc": "2026-11-25T21:33:58.169+00:00", "event": "run_end", "shots": 10, "outcomes": {"TARGET_ACQUIRED: Lamp 02": 10}, "frames": {"sent": 30}, "disarmed": true}

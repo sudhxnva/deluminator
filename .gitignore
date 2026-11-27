@@ -1,0 +1,19 @@
+# Build output, tool state, and local captures
+.pio/
+artifacts/
+.playwright-mcp/
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+
+# Older scripts and one-off runs may still produce root captures
+/*.jsonl
+/*.log
+
+# KiCad local settings, locks, caches, and automatic backups
+*.kicad_prl
+~*.lck
+fp-info-cache
+*-backups/
+.mcp-backups/

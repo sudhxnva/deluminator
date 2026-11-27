@@ -1,0 +1,385 @@
+{
+  "source_log": "evidence/ir-test-dashboard-20261125-145035-690725.jsonl",
+  "run_start": {
+    "time_utc": "2026-11-25T21:53:11.271+00:00",
+    "event": "targeting_run_start",
+    "distance_ft": 6,
+    "spacing_ft": 2,
+    "lamps": [
+      "01",
+      "02",
+      "03",
+      "04"
+    ],
+    "shots_per_lamp": 10
+  },
+  "configuration_reported": {
+    "distance_ft_approx": 6,
+    "adjacent_lamp_spacing_ft_approx": 2,
+    "lamps_left_to_right": [
+      "04",
+      "02",
+      "01",
+      "03"
+    ],
+    "active_lamps": [
+      "01",
+      "02",
+      "03",
+      "04"
+    ],
+    "led_indicators_seen_by_aimed_lamp": {
+      "01": null,
+      "02": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ],
+      "03": [
+        "01",
+        "03"
+      ],
+      "04": [
+        "02",
+        "04"
+      ]
+    }
+  },
+  "dashboard_summary": {
+    "scored": 24,
+    "total": 40,
+    "shots_per_lamp": 10,
+    "counts": {
+      "01": {
+        "multiple": 6
+      },
+      "02": {
+        "multiple": 6
+      },
+      "03": {
+        "target_only": 5,
+        "multiple": 1
+      },
+      "04": {
+        "multiple": 6
+      }
+    }
+  },
+  "shots": [
+    {
+      "time_utc": "2026-11-25T21:53:23.328+00:00",
+      "event": "trial_result",
+      "target": 1,
+      "outcome": "multiple",
+      "acknowledged_lamps": [
+        1,
+        2,
+        3
+      ],
+      "wand_result": "AMBIGUOUS_TARGET",
+      "transport": "usb",
+      "targeting_distance_ft": 6
+    },
+    {
+      "time_utc": "2026-11-25T21:53:34.696+00:00",
+      "event": "trial_result",
+      "target": 2,
+      "outcome": "multiple",
+      "acknowledged_lamps": [
+        1,
+        2
+      ],
+      "wand_result": "AMBIGUOUS_TARGET",
+      "transport": "usb",
+      "targeting_distance_ft": 6
+    },
+    {
+      "time_utc": "2026-11-25T21:53:44.683+00:00",
+      "event": "trial_result",
+      "target": 3,
+      "outcome": "target_only",
+      "acknowledged_lamps": [
+        3
+      ],
+      "wand_result": "TARGET_ACQUIRED: Lamp 03",
+      "transport": "usb",
+      "targeting_distance_ft": 6
+    },
+    {
+      "time_utc": "2026-11-25T21:53:55.487+00:00",
+      "event": "trial_result",
+      "target": 4,
+      "outcome": "multiple",
+      "acknowledged_lamps": [
+        2,
+        4
+      ],
+      "wand_result": "AMBIGUOUS_TARGET",
+      "transport": "usb",
+      "targeting_distance_ft": 6
+    },
+    {
+      "time_utc": "2026-11-25T21:54:10.938+00:00",
+      "event": "trial_result",
+      "target": 1,
+      "outcome": "multiple",
+      "acknowledged_lamps": [
+        1,
+        2,
+        3
+      ],
+      "wand_result": "AMBIGUOUS_TARGET",
+      "transport": "usb",
+      "targeting_distance_ft": 6
+    },
+    {
+      "time_utc": "2026-11-25T21:54:19.231+00:00",
+      "event": "trial_result",
+      "target": 1,
+      "outcome": "multiple",
+      "acknowledged_lamps": [
+        1,
+        2,
+        3
+      ],
+      "wand_result": "AMBIGUOUS_TARGET",
+      "transport": "usb",
+      "targeting_distance_ft": 6
+    },
+    {
+      "time_utc": "2026-11-25T21:54:28.212+00:00",
+      "event": "trial_result",
+      "target": 1,
+      "outcome": "multiple",
+      "acknowledged_lamps": [
+        1,
+        2,
+        3
+      ],
+      "wand_result": "AMBIGUOUS_TARGET",
+      "transport": "usb",
+      "targeting_distance_ft": 6
+    },
+    {
+      "time_utc": "2026-11-25T21:54:40.860+00:00",
+      "event": "trial_result",
+      "target": 2,
+      "outcome": "multiple",
+      "acknowledged_lamps": [
+        1,
+        2,
+        4
+      ],
+      "wand_result": "AMBIGUOUS_TARGET",
+      "transport": "usb",
+      "targeting_distance_ft": 6
+    },
+    {
+      "time_utc": "2026-11-25T21:54:51.692+00:00",
+      "event": "trial_result",
+      "target": 2,
+      "outcome": "multiple",
+      "acknowledged_lamps": [
+        1,
+        2
+      ],
+      "wand_result": "AMBIGUOUS_TARGET",
+      "transport": "usb",
+      "targeting_distance_ft": 6
+    },
+    {
+      "time_utc": "2026-11-25T21:55:02.021+00:00",
+      "event": "trial_result",
+      "target": 2,
+      "outcome": "multiple",
+      "acknowledged_lamps": [
+        1,
+        2
+      ],
+      "wand_result": "AMBIGUOUS_TARGET",
+      "transport": "usb",
+      "targeting_distance_ft": 6
+    },
+    {
+      "time_utc": "2026-11-25T21:55:12.569+00:00",
+      "event": "trial_result",
+      "target": 3,
+      "outcome": "target_only",
+      "acknowledged_lamps": [
+        3
+      ],
+      "wand_result": "TARGET_ACQUIRED: Lamp 03",
+      "transport": "usb",
+      "targeting_distance_ft": 6
+    },
+    {
+      "time_utc": "2026-11-25T21:55:24.359+00:00",
+      "event": "trial_result",
+      "target": 3,
+      "outcome": "multiple",
+      "acknowledged_lamps": [
+        1,
+        3
+      ],
+      "wand_result": "AMBIGUOUS_TARGET",
+      "transport": "usb",
+      "targeting_distance_ft": 6
+    },
+    {
+      "time_utc": "2026-11-25T21:55:34.615+00:00",
+      "event": "trial_result",
+      "target": 3,
+      "outcome": "target_only",
+      "acknowledged_lamps": [
+        3
+      ],
+      "wand_result": "TARGET_ACQUIRED: Lamp 03",
+      "transport": "usb",
+      "targeting_distance_ft": 6
+    },
+    {
+      "time_utc": "2026-11-25T21:55:45.076+00:00",
+      "event": "trial_result",
+      "target": 4,
+      "outcome": "multiple",
+      "acknowledged_lamps": [
+        2,
+        4
+      ],
+      "wand_result": "AMBIGUOUS_TARGET",
+      "transport": "usb",
+      "targeting_distance_ft": 6
+    },
+    {
+      "time_utc": "2026-11-25T21:55:53.151+00:00",
+      "event": "trial_result",
+      "target": 4,
+      "outcome": "multiple",
+      "acknowledged_lamps": [
+        2,
+        4
+      ],
+      "wand_result": "AMBIGUOUS_TARGET",
+      "transport": "usb",
+      "targeting_distance_ft": 6
+    },
+    {
+      "time_utc": "2026-11-25T21:56:00.687+00:00",
+      "event": "trial_result",
+      "target": 4,
+      "outcome": "multiple",
+      "acknowledged_lamps": [
+        2,
+        4
+      ],
+      "wand_result": "AMBIGUOUS_TARGET",
+      "transport": "usb",
+      "targeting_distance_ft": 6
+    },
+    {
+      "time_utc": "2026-11-25T21:56:20.884+00:00",
+      "event": "trial_result",
+      "target": 4,
+      "outcome": "multiple",
+      "acknowledged_lamps": [
+        2,
+        4
+      ],
+      "wand_result": "AMBIGUOUS_TARGET",
+      "transport": "usb",
+      "targeting_distance_ft": 6
+    },
+    {
+      "time_utc": "2026-11-25T21:56:35.609+00:00",
+      "event": "trial_result",
+      "target": 2,
+      "outcome": "multiple",
+      "acknowledged_lamps": [
+        1,
+        2
+      ],
+      "wand_result": "AMBIGUOUS_TARGET",
+      "transport": "usb",
+      "targeting_distance_ft": 6
+    },
+    {
+      "time_utc": "2026-11-25T21:56:50.248+00:00",
+      "event": "trial_result",
+      "target": 3,
+      "outcome": "target_only",
+      "acknowledged_lamps": [
+        3
+      ],
+      "wand_result": "TARGET_ACQUIRED: Lamp 03",
+      "transport": "usb",
+      "targeting_distance_ft": 6
+    },
+    {
+      "time_utc": "2026-11-25T21:57:00.898+00:00",
+      "event": "trial_result",
+      "target": 3,
+      "outcome": "target_only",
+      "acknowledged_lamps": [
+        3
+      ],
+      "wand_result": "TARGET_ACQUIRED: Lamp 03",
+      "transport": "usb",
+      "targeting_distance_ft": 6
+    },
+    {
+      "time_utc": "2026-11-25T21:57:12.192+00:00",
+      "event": "trial_result",
+      "target": 2,
+      "outcome": "multiple",
+      "acknowledged_lamps": [
+        1,
+        2,
+        4
+      ],
+      "wand_result": "AMBIGUOUS_TARGET",
+      "transport": "usb",
+      "targeting_distance_ft": 6
+    },
+    {
+      "time_utc": "2026-11-25T21:57:20.783+00:00",
+      "event": "trial_result",
+      "target": 1,
+      "outcome": "multiple",
+      "acknowledged_lamps": [
+        1,
+        2,
+        3
+      ],
+      "wand_result": "AMBIGUOUS_TARGET",
+      "transport": "usb",
+      "targeting_distance_ft": 6
+    },
+    {
+      "time_utc": "2026-11-25T21:57:34.851+00:00",
+      "event": "trial_result",
+      "target": 1,
+      "outcome": "multiple",
+      "acknowledged_lamps": [
+        1,
+        3
+      ],
+      "wand_result": "AMBIGUOUS_TARGET",
+      "transport": "usb",
+      "targeting_distance_ft": 6
+    },
+    {
+      "time_utc": "2026-11-25T21:57:44.174+00:00",
+      "event": "trial_result",
+      "target": 4,
+      "outcome": "multiple",
+      "acknowledged_lamps": [
+        2,
+        4
+      ],
+      "wand_result": "AMBIGUOUS_TARGET",
+      "transport": "usb",
+      "targeting_distance_ft": 6
+    }
+  ]
+}

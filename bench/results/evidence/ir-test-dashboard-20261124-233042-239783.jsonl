@@ -1,0 +1,517 @@
+{"time_utc": "2026-11-25T06:30:42.240+00:00", "event": "run_start", "evidence": "wand_acknowledgments"}
+{"time_utc": "2026-11-25T06:36:24.387+00:00", "event": "connected", "source": "tx", "port": "/dev/cu.usbmodem101"}
+{"time_utc": "2026-11-25T06:36:24.388+00:00", "event": "command", "source": "tx", "command": "?"}
+{"time_utc": "2026-11-25T06:36:24.390+00:00", "event": "serial", "source": "tx", "line": "ESP-ROM:esp32s3-20210327"}
+{"time_utc": "2026-11-25T06:36:24.390+00:00", "event": "serial", "source": "tx", "line": "Build:Mar 27 2021"}
+{"time_utc": "2026-11-25T06:36:24.390+00:00", "event": "serial", "source": "tx", "line": "rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)"}
+{"time_utc": "2026-11-25T06:36:24.431+00:00", "event": "serial", "source": "tx", "line": "Saved PC:0x40379c82"}
+{"time_utc": "2026-11-25T06:36:24.431+00:00", "event": "serial", "source": "tx", "line": "SPIWP:0xee"}
+{"time_utc": "2026-11-25T06:36:24.431+00:00", "event": "serial", "source": "tx", "line": "mode:DIO, clock div:1"}
+{"time_utc": "2026-11-25T06:36:24.431+00:00", "event": "serial", "source": "tx", "line": "load:0x3fce2820,len:0x10cc"}
+{"time_utc": "2026-11-25T06:36:24.431+00:00", "event": "serial", "source": "tx", "line": "load:0x403c8700,len:0xc2c"}
+{"time_utc": "2026-11-25T06:36:24.431+00:00", "event": "serial", "source": "tx", "line": "load:0x403cb700,len:0x30b0"}
+{"time_utc": "2026-11-25T06:36:24.431+00:00", "event": "serial", "source": "tx", "line": "entry 0x403c88b8"}
+{"time_utc": "2026-11-25T06:36:24.889+00:00", "event": "serial", "source": "tx", "line": "[ESP-NOW] Channel 1, station MAC 44:BD:8D:70:D8:34"}
+{"time_utc": "2026-11-25T06:36:24.889+00:00", "event": "serial", "source": "tx", "line": "[IR] Carrier 38 kHz, duty 30%"}
+{"time_utc": "2026-11-25T06:36:24.889+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7. IR disarmed. Send ? for commands."}
+{"time_utc": "2026-11-25T06:36:24.889+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7, disarmed. a arms, d sends once, t starts interval test, x stops."}
+{"time_utc": "2026-11-25T06:39:31.887+00:00", "event": "command", "source": "tx", "command": "?"}
+{"time_utc": "2026-11-25T06:39:31.887+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7, disarmed. a arms, d sends once, t starts interval test, x stops."}
+{"time_utc": "2026-11-25T06:39:37.501+00:00", "event": "trial_start", "target": 1}
+{"time_utc": "2026-11-25T06:39:37.504+00:00", "event": "command", "source": "tx", "command": "ad"}
+{"time_utc": "2026-11-25T06:39:37.504+00:00", "event": "serial", "source": "tx", "line": "[IR] Armed. Send d once or t for interval test."}
+{"time_utc": "2026-11-25T06:39:37.504+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 35444 at 38 kHz"}
+{"time_utc": "2026-11-25T06:39:37.585+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T06:39:37.702+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T06:39:37.821+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T06:39:38.262+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] NO_TARGET"}
+{"time_utc": "2026-11-25T06:39:39.008+00:00", "event": "trial_result", "target": 1, "outcome": "miss", "acknowledged_lamps": [], "wand_result": "NO_TARGET", "transport": "usb"}
+{"time_utc": "2026-11-25T06:41:29.429+00:00", "event": "connected", "source": "tx", "port": "/dev/cu.usbmodem101"}
+{"time_utc": "2026-11-25T06:41:29.430+00:00", "event": "command", "source": "tx", "command": "?"}
+{"time_utc": "2026-11-25T06:41:29.430+00:00", "event": "serial", "source": "tx", "line": "ESP-ROM:esp32s3-20210327"}
+{"time_utc": "2026-11-25T06:41:29.431+00:00", "event": "serial", "source": "tx", "line": "Build:Mar 27 2021"}
+{"time_utc": "2026-11-25T06:41:29.431+00:00", "event": "serial", "source": "tx", "line": "rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)"}
+{"time_utc": "2026-11-25T06:41:29.471+00:00", "event": "serial", "source": "tx", "line": "Saved PC:0x40379c82"}
+{"time_utc": "2026-11-25T06:41:29.471+00:00", "event": "serial", "source": "tx", "line": "SPIWP:0xee"}
+{"time_utc": "2026-11-25T06:41:29.471+00:00", "event": "serial", "source": "tx", "line": "mode:DIO, clock div:1"}
+{"time_utc": "2026-11-25T06:41:29.471+00:00", "event": "serial", "source": "tx", "line": "load:0x3fce2820,len:0x10cc"}
+{"time_utc": "2026-11-25T06:41:29.472+00:00", "event": "serial", "source": "tx", "line": "load:0x403c8700,len:0xc2c"}
+{"time_utc": "2026-11-25T06:41:29.472+00:00", "event": "serial", "source": "tx", "line": "load:0x403cb700,len:0x30b0"}
+{"time_utc": "2026-11-25T06:41:29.472+00:00", "event": "serial", "source": "tx", "line": "entry 0x403c88b8"}
+{"time_utc": "2026-11-25T06:41:29.936+00:00", "event": "serial", "source": "tx", "line": "[ESP-NOW] Channel 1, station MAC 44:BD:8D:70:D8:34"}
+{"time_utc": "2026-11-25T06:41:29.936+00:00", "event": "serial", "source": "tx", "line": "[IR] Carrier 38 kHz, duty 30%"}
+{"time_utc": "2026-11-25T06:41:29.936+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7. IR disarmed. Send ? for commands."}
+{"time_utc": "2026-11-25T06:41:29.936+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7, disarmed. a arms, d sends once, t starts interval test, x stops."}
+{"time_utc": "2026-11-25T06:42:50.351+00:00", "event": "connected", "source": "tx", "port": "/dev/cu.usbmodem101"}
+{"time_utc": "2026-11-25T06:42:50.356+00:00", "event": "command", "source": "tx", "command": "?"}
+{"time_utc": "2026-11-25T06:42:50.356+00:00", "event": "serial", "source": "tx", "line": "ESP-ROM:esp32s3-20210327"}
+{"time_utc": "2026-11-25T06:42:50.356+00:00", "event": "serial", "source": "tx", "line": "Build:Mar 27 2021"}
+{"time_utc": "2026-11-25T06:42:50.356+00:00", "event": "serial", "source": "tx", "line": "rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)"}
+{"time_utc": "2026-11-25T06:42:50.356+00:00", "event": "serial", "source": "tx", "line": "Saved PC:0x40379c82"}
+{"time_utc": "2026-11-25T06:42:50.356+00:00", "event": "serial", "source": "tx", "line": "SPIWP:0xee"}
+{"time_utc": "2026-11-25T06:42:50.356+00:00", "event": "serial", "source": "tx", "line": "mode:DIO, clock div:1"}
+{"time_utc": "2026-11-25T06:42:50.396+00:00", "event": "serial", "source": "tx", "line": "load:0x3fce2820,len:0x10cc"}
+{"time_utc": "2026-11-25T06:42:50.396+00:00", "event": "serial", "source": "tx", "line": "load:0x403c8700,len:0xc2c"}
+{"time_utc": "2026-11-25T06:42:50.396+00:00", "event": "serial", "source": "tx", "line": "load:0x403cb700,len:0x30b0"}
+{"time_utc": "2026-11-25T06:42:50.396+00:00", "event": "serial", "source": "tx", "line": "entry 0x403c88b8"}
+{"time_utc": "2026-11-25T06:42:50.858+00:00", "event": "serial", "source": "tx", "line": "[ESP-NOW] Channel 1, station MAC 44:BD:8D:70:D8:34"}
+{"time_utc": "2026-11-25T06:42:50.858+00:00", "event": "serial", "source": "tx", "line": "[IR] Carrier 38 kHz, duty 30%"}
+{"time_utc": "2026-11-25T06:42:50.858+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7. IR disarmed. Send ? for commands."}
+{"time_utc": "2026-11-25T06:42:50.858+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7, disarmed. a arms, d sends once, t starts interval test, x stops."}
+{"time_utc": "2026-11-25T06:43:21.199+00:00", "event": "connected", "source": "tx", "port": "/dev/cu.usbmodem101"}
+{"time_utc": "2026-11-25T06:43:21.199+00:00", "event": "command", "source": "tx", "command": "?"}
+{"time_utc": "2026-11-25T06:43:21.199+00:00", "event": "serial", "source": "tx", "line": "ESP-ROM:esp32s3-20210327"}
+{"time_utc": "2026-11-25T06:43:21.238+00:00", "event": "serial", "source": "tx", "line": "Build:Mar 27 2021"}
+{"time_utc": "2026-11-25T06:43:21.238+00:00", "event": "serial", "source": "tx", "line": "rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)"}
+{"time_utc": "2026-11-25T06:43:21.238+00:00", "event": "serial", "source": "tx", "line": "Saved PC:0x40379c82"}
+{"time_utc": "2026-11-25T06:43:21.238+00:00", "event": "serial", "source": "tx", "line": "SPIWP:0xee"}
+{"time_utc": "2026-11-25T06:43:21.239+00:00", "event": "serial", "source": "tx", "line": "mode:DIO, clock div:1"}
+{"time_utc": "2026-11-25T06:43:21.239+00:00", "event": "serial", "source": "tx", "line": "load:0x3fce2820,len:0x10cc"}
+{"time_utc": "2026-11-25T06:43:21.239+00:00", "event": "serial", "source": "tx", "line": "load:0x403c8700,len:0xc2c"}
+{"time_utc": "2026-11-25T06:43:21.239+00:00", "event": "serial", "source": "tx", "line": "load:0x403cb700,len:0x30b0"}
+{"time_utc": "2026-11-25T06:43:21.239+00:00", "event": "serial", "source": "tx", "line": "entry 0x403c88b8"}
+{"time_utc": "2026-11-25T06:43:21.696+00:00", "event": "serial", "source": "tx", "line": "[ESP-NOW] Channel 1, station MAC 44:BD:8D:70:D8:34"}
+{"time_utc": "2026-11-25T06:43:21.696+00:00", "event": "serial", "source": "tx", "line": "[IR] Carrier 38 kHz, duty 30%"}
+{"time_utc": "2026-11-25T06:43:21.696+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7. IR disarmed. Send ? for commands."}
+{"time_utc": "2026-11-25T06:43:21.696+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7, disarmed. a arms, d sends once, t starts interval test, x stops."}
+{"time_utc": "2026-11-25T06:46:37.489+00:00", "event": "connected", "source": "tx", "port": "/dev/cu.usbmodem101"}
+{"time_utc": "2026-11-25T06:46:37.490+00:00", "event": "command", "source": "tx", "command": "?"}
+{"time_utc": "2026-11-25T06:46:37.490+00:00", "event": "serial", "source": "tx", "line": "ESP-ROM:esp32s3-20210327"}
+{"time_utc": "2026-11-25T06:46:37.490+00:00", "event": "serial", "source": "tx", "line": "Build:Mar 27 2021"}
+{"time_utc": "2026-11-25T06:46:37.529+00:00", "event": "serial", "source": "tx", "line": "rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)"}
+{"time_utc": "2026-11-25T06:46:37.530+00:00", "event": "serial", "source": "tx", "line": "Saved PC:0x40379c82"}
+{"time_utc": "2026-11-25T06:46:37.530+00:00", "event": "serial", "source": "tx", "line": "SPIWP:0xee"}
+{"time_utc": "2026-11-25T06:46:37.530+00:00", "event": "serial", "source": "tx", "line": "mode:DIO, clock div:1"}
+{"time_utc": "2026-11-25T06:46:37.530+00:00", "event": "serial", "source": "tx", "line": "load:0x3fce2820,len:0x10cc"}
+{"time_utc": "2026-11-25T06:46:37.530+00:00", "event": "serial", "source": "tx", "line": "load:0x403c8700,len:0xc2c"}
+{"time_utc": "2026-11-25T06:46:37.530+00:00", "event": "serial", "source": "tx", "line": "load:0x403cb700,len:0x30b0"}
+{"time_utc": "2026-11-25T06:46:37.530+00:00", "event": "serial", "source": "tx", "line": "entry 0x403c88b8"}
+{"time_utc": "2026-11-25T06:46:37.990+00:00", "event": "serial", "source": "tx", "line": "[ESP-NOW] Channel 1, station MAC 44:BD:8D:70:D8:34"}
+{"time_utc": "2026-11-25T06:46:37.990+00:00", "event": "serial", "source": "tx", "line": "[IR] Carrier 38 kHz, duty 30%"}
+{"time_utc": "2026-11-25T06:46:37.990+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7. IR disarmed. Send ? for commands."}
+{"time_utc": "2026-11-25T06:46:37.990+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7, disarmed. a arms, d sends once, t starts interval test, x stops."}
+{"time_utc": "2026-11-25T06:47:11.578+00:00", "event": "command", "source": "tx", "command": "?"}
+{"time_utc": "2026-11-25T06:47:11.589+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7, disarmed. a arms, d sends once, t starts interval test, x stops."}
+{"time_utc": "2026-11-25T06:47:17.192+00:00", "event": "trial_start", "target": 1}
+{"time_utc": "2026-11-25T06:47:17.193+00:00", "event": "command", "source": "tx", "command": "ad"}
+{"time_utc": "2026-11-25T06:47:17.206+00:00", "event": "serial", "source": "tx", "line": "[IR] Armed. Send d once or t for interval test."}
+{"time_utc": "2026-11-25T06:47:17.206+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 8643 at 38 kHz"}
+{"time_utc": "2026-11-25T06:47:17.275+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T06:47:17.275+00:00", "event": "serial", "source": "tx", "line": "[ESP-NOW] Lamp 02 responded from E0:72:A1:21:42:60"}
+{"time_utc": "2026-11-25T06:47:17.386+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T06:47:17.515+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T06:47:17.945+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] TARGET_ACQUIRED: Lamp 02"}
+{"time_utc": "2026-11-25T06:47:18.695+00:00", "event": "trial_result", "target": 1, "outcome": "wrong_only", "acknowledged_lamps": [2], "wand_result": "TARGET_ACQUIRED: Lamp 02", "transport": "usb"}
+{"time_utc": "2026-11-25T06:47:24.191+00:00", "event": "command", "source": "tx", "command": "?"}
+{"time_utc": "2026-11-25T06:47:24.202+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7, disarmed. a arms, d sends once, t starts interval test, x stops."}
+{"time_utc": "2026-11-25T06:47:29.802+00:00", "event": "trial_start", "target": 1}
+{"time_utc": "2026-11-25T06:47:29.802+00:00", "event": "command", "source": "tx", "command": "ad"}
+{"time_utc": "2026-11-25T06:47:29.813+00:00", "event": "serial", "source": "tx", "line": "[IR] Armed. Send d once or t for interval test."}
+{"time_utc": "2026-11-25T06:47:29.813+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 8644 at 38 kHz"}
+{"time_utc": "2026-11-25T06:47:29.876+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T06:47:29.890+00:00", "event": "serial", "source": "tx", "line": "[ESP-NOW] Lamp 03 responded from E0:72:A1:21:4C:A0"}
+{"time_utc": "2026-11-25T06:47:30.001+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T06:47:30.120+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T06:47:30.566+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] TARGET_ACQUIRED: Lamp 03"}
+{"time_utc": "2026-11-25T06:47:31.310+00:00", "event": "trial_result", "target": 1, "outcome": "wrong_only", "acknowledged_lamps": [3], "wand_result": "TARGET_ACQUIRED: Lamp 03", "transport": "usb"}
+{"time_utc": "2026-11-25T06:47:41.042+00:00", "event": "command", "source": "tx", "command": "?"}
+{"time_utc": "2026-11-25T06:47:41.054+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7, disarmed. a arms, d sends once, t starts interval test, x stops."}
+{"time_utc": "2026-11-25T06:47:46.653+00:00", "event": "trial_start", "target": 1}
+{"time_utc": "2026-11-25T06:47:46.653+00:00", "event": "command", "source": "tx", "command": "ad"}
+{"time_utc": "2026-11-25T06:47:46.665+00:00", "event": "serial", "source": "tx", "line": "[IR] Armed. Send d once or t for interval test."}
+{"time_utc": "2026-11-25T06:47:46.665+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 8645 at 38 kHz"}
+{"time_utc": "2026-11-25T06:47:46.725+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T06:47:46.737+00:00", "event": "serial", "source": "tx", "line": "[ESP-NOW] Lamp 01 responded from 90:70:69:AD:78:18"}
+{"time_utc": "2026-11-25T06:47:46.846+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T06:47:46.973+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T06:47:47.409+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] TARGET_ACQUIRED: Lamp 01"}
+{"time_utc": "2026-11-25T06:47:48.162+00:00", "event": "trial_result", "target": 1, "outcome": "target_only", "acknowledged_lamps": [1], "wand_result": "TARGET_ACQUIRED: Lamp 01", "transport": "usb"}
+{"time_utc": "2026-11-25T06:47:58.299+00:00", "event": "command", "source": "tx", "command": "?"}
+{"time_utc": "2026-11-25T06:47:58.314+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7, disarmed. a arms, d sends once, t starts interval test, x stops."}
+{"time_utc": "2026-11-25T06:48:03.902+00:00", "event": "trial_start", "target": 2}
+{"time_utc": "2026-11-25T06:48:03.903+00:00", "event": "command", "source": "tx", "command": "ad"}
+{"time_utc": "2026-11-25T06:48:03.916+00:00", "event": "serial", "source": "tx", "line": "[IR] Armed. Send d once or t for interval test."}
+{"time_utc": "2026-11-25T06:48:03.916+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 8646 at 38 kHz"}
+{"time_utc": "2026-11-25T06:48:03.976+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T06:48:04.104+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T06:48:04.226+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T06:48:04.661+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] NO_TARGET"}
+{"time_utc": "2026-11-25T06:48:05.416+00:00", "event": "trial_result", "target": 2, "outcome": "miss", "acknowledged_lamps": [], "wand_result": "NO_TARGET", "transport": "usb"}
+{"time_utc": "2026-11-25T06:48:08.781+00:00", "event": "command", "source": "tx", "command": "?"}
+{"time_utc": "2026-11-25T06:48:08.794+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7, disarmed. a arms, d sends once, t starts interval test, x stops."}
+{"time_utc": "2026-11-25T06:48:14.395+00:00", "event": "trial_start", "target": 2}
+{"time_utc": "2026-11-25T06:48:14.396+00:00", "event": "command", "source": "tx", "command": "ad"}
+{"time_utc": "2026-11-25T06:48:14.408+00:00", "event": "serial", "source": "tx", "line": "[IR] Armed. Send d once or t for interval test."}
+{"time_utc": "2026-11-25T06:48:14.408+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 8647 at 38 kHz"}
+{"time_utc": "2026-11-25T06:48:14.473+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T06:48:14.486+00:00", "event": "serial", "source": "tx", "line": "[ESP-NOW] Lamp 02 responded from E0:72:A1:21:42:60"}
+{"time_utc": "2026-11-25T06:48:14.594+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T06:48:14.707+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T06:48:15.153+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] TARGET_ACQUIRED: Lamp 02"}
+{"time_utc": "2026-11-25T06:48:15.899+00:00", "event": "trial_result", "target": 2, "outcome": "target_only", "acknowledged_lamps": [2], "wand_result": "TARGET_ACQUIRED: Lamp 02", "transport": "usb"}
+{"time_utc": "2026-11-25T06:48:17.917+00:00", "event": "command", "source": "tx", "command": "?"}
+{"time_utc": "2026-11-25T06:48:17.930+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7, disarmed. a arms, d sends once, t starts interval test, x stops."}
+{"time_utc": "2026-11-25T06:48:23.530+00:00", "event": "trial_start", "target": 3}
+{"time_utc": "2026-11-25T06:48:23.531+00:00", "event": "command", "source": "tx", "command": "ad"}
+{"time_utc": "2026-11-25T06:48:23.549+00:00", "event": "serial", "source": "tx", "line": "[IR] Armed. Send d once or t for interval test."}
+{"time_utc": "2026-11-25T06:48:23.549+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 8648 at 38 kHz"}
+{"time_utc": "2026-11-25T06:48:23.612+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T06:48:23.624+00:00", "event": "serial", "source": "tx", "line": "[ESP-NOW] Lamp 03 responded from E0:72:A1:21:4C:A0"}
+{"time_utc": "2026-11-25T06:48:23.721+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T06:48:23.850+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T06:48:24.288+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] TARGET_ACQUIRED: Lamp 03"}
+{"time_utc": "2026-11-25T06:48:25.033+00:00", "event": "trial_result", "target": 3, "outcome": "target_only", "acknowledged_lamps": [3], "wand_result": "TARGET_ACQUIRED: Lamp 03", "transport": "usb"}
+{"time_utc": "2026-11-25T06:48:27.092+00:00", "event": "command", "source": "tx", "command": "?"}
+{"time_utc": "2026-11-25T06:48:27.103+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7, disarmed. a arms, d sends once, t starts interval test, x stops."}
+{"time_utc": "2026-11-25T06:48:32.711+00:00", "event": "trial_start", "target": 4}
+{"time_utc": "2026-11-25T06:48:32.711+00:00", "event": "command", "source": "tx", "command": "ad"}
+{"time_utc": "2026-11-25T06:48:32.723+00:00", "event": "serial", "source": "tx", "line": "[IR] Armed. Send d once or t for interval test."}
+{"time_utc": "2026-11-25T06:48:32.723+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 8649 at 38 kHz"}
+{"time_utc": "2026-11-25T06:48:32.785+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T06:48:32.797+00:00", "event": "serial", "source": "tx", "line": "[ESP-NOW] Lamp 04 responded from 68:09:47:72:73:D0"}
+{"time_utc": "2026-11-25T06:48:32.911+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T06:48:33.022+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T06:48:33.474+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] TARGET_ACQUIRED: Lamp 04"}
+{"time_utc": "2026-11-25T06:48:34.213+00:00", "event": "trial_result", "target": 4, "outcome": "target_only", "acknowledged_lamps": [4], "wand_result": "TARGET_ACQUIRED: Lamp 04", "transport": "usb"}
+{"time_utc": "2026-11-25T07:00:39.260+00:00", "event": "command", "source": "tx", "command": "?"}
+{"time_utc": "2026-11-25T07:00:39.261+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7, disarmed. a arms, d sends once, t starts interval test, x stops."}
+{"time_utc": "2026-11-25T07:00:44.878+00:00", "event": "trial_start", "target": 1}
+{"time_utc": "2026-11-25T07:00:44.878+00:00", "event": "command", "source": "tx", "command": "ad"}
+{"time_utc": "2026-11-25T07:00:44.889+00:00", "event": "serial", "source": "tx", "line": "[IR] Armed. Send d once or t for interval test."}
+{"time_utc": "2026-11-25T07:00:44.889+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 8650 at 38 kHz"}
+{"time_utc": "2026-11-25T07:00:44.948+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T07:00:44.960+00:00", "event": "serial", "source": "tx", "line": "[ESP-NOW] Lamp 03 responded from E0:72:A1:21:4C:A0"}
+{"time_utc": "2026-11-25T07:00:45.080+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T07:00:45.189+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T07:00:45.636+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] TARGET_ACQUIRED: Lamp 03"}
+{"time_utc": "2026-11-25T07:00:46.390+00:00", "event": "trial_result", "target": 1, "outcome": "wrong_only", "acknowledged_lamps": [3], "wand_result": "TARGET_ACQUIRED: Lamp 03", "transport": "usb"}
+{"time_utc": "2026-11-25T07:00:52.442+00:00", "event": "command", "source": "tx", "command": "?"}
+{"time_utc": "2026-11-25T07:00:52.455+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7, disarmed. a arms, d sends once, t starts interval test, x stops."}
+{"time_utc": "2026-11-25T07:00:58.062+00:00", "event": "trial_start", "target": 1}
+{"time_utc": "2026-11-25T07:00:58.062+00:00", "event": "command", "source": "tx", "command": "ad"}
+{"time_utc": "2026-11-25T07:00:58.075+00:00", "event": "serial", "source": "tx", "line": "[IR] Armed. Send d once or t for interval test."}
+{"time_utc": "2026-11-25T07:00:58.075+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 8651 at 38 kHz"}
+{"time_utc": "2026-11-25T07:00:58.139+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T07:00:58.262+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T07:00:58.379+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T07:00:58.824+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] NO_TARGET"}
+{"time_utc": "2026-11-25T07:00:59.565+00:00", "event": "trial_result", "target": 1, "outcome": "miss", "acknowledged_lamps": [], "wand_result": "NO_TARGET", "transport": "usb"}
+{"time_utc": "2026-11-25T07:01:01.392+00:00", "event": "command", "source": "tx", "command": "?"}
+{"time_utc": "2026-11-25T07:01:01.406+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7, disarmed. a arms, d sends once, t starts interval test, x stops."}
+{"time_utc": "2026-11-25T07:01:07.011+00:00", "event": "trial_start", "target": 1}
+{"time_utc": "2026-11-25T07:01:07.012+00:00", "event": "command", "source": "tx", "command": "ad"}
+{"time_utc": "2026-11-25T07:01:07.024+00:00", "event": "serial", "source": "tx", "line": "[IR] Armed. Send d once or t for interval test."}
+{"time_utc": "2026-11-25T07:01:07.025+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 8652 at 38 kHz"}
+{"time_utc": "2026-11-25T07:01:07.082+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T07:01:07.204+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T07:01:07.325+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T07:01:07.337+00:00", "event": "serial", "source": "tx", "line": "[ESP-NOW] Lamp 01 responded from 90:70:69:AD:78:18"}
+{"time_utc": "2026-11-25T07:01:07.774+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] TARGET_ACQUIRED: Lamp 01"}
+{"time_utc": "2026-11-25T07:01:08.515+00:00", "event": "trial_result", "target": 1, "outcome": "target_only", "acknowledged_lamps": [1], "wand_result": "TARGET_ACQUIRED: Lamp 01", "transport": "usb"}
+{"time_utc": "2026-11-25T07:01:12.992+00:00", "event": "command", "source": "tx", "command": "?"}
+{"time_utc": "2026-11-25T07:01:13.005+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7, disarmed. a arms, d sends once, t starts interval test, x stops."}
+{"time_utc": "2026-11-25T07:01:18.613+00:00", "event": "trial_start", "target": 2}
+{"time_utc": "2026-11-25T07:01:18.613+00:00", "event": "command", "source": "tx", "command": "ad"}
+{"time_utc": "2026-11-25T07:01:18.628+00:00", "event": "serial", "source": "tx", "line": "[IR] Armed. Send d once or t for interval test."}
+{"time_utc": "2026-11-25T07:01:18.628+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 8653 at 38 kHz"}
+{"time_utc": "2026-11-25T07:01:18.686+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T07:01:18.698+00:00", "event": "serial", "source": "tx", "line": "[ESP-NOW] Lamp 02 responded from E0:72:A1:21:42:60"}
+{"time_utc": "2026-11-25T07:01:18.698+00:00", "event": "serial", "source": "tx", "line": "[ESP-NOW] Lamp 03 responded from E0:72:A1:21:4C:A0"}
+{"time_utc": "2026-11-25T07:01:18.810+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T07:01:18.927+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T07:01:19.374+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] AMBIGUOUS_TARGET"}
+{"time_utc": "2026-11-25T07:01:20.121+00:00", "event": "trial_result", "target": 2, "outcome": "multiple", "acknowledged_lamps": [2, 3], "wand_result": "AMBIGUOUS_TARGET", "transport": "usb"}
+{"time_utc": "2026-11-25T07:01:30.142+00:00", "event": "command", "source": "tx", "command": "?"}
+{"time_utc": "2026-11-25T07:01:30.155+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7, disarmed. a arms, d sends once, t starts interval test, x stops."}
+{"time_utc": "2026-11-25T07:01:35.760+00:00", "event": "trial_start", "target": 3}
+{"time_utc": "2026-11-25T07:01:35.760+00:00", "event": "command", "source": "tx", "command": "ad"}
+{"time_utc": "2026-11-25T07:01:35.773+00:00", "event": "serial", "source": "tx", "line": "[IR] Armed. Send d once or t for interval test."}
+{"time_utc": "2026-11-25T07:01:35.778+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 8654 at 38 kHz"}
+{"time_utc": "2026-11-25T07:01:35.840+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T07:01:35.852+00:00", "event": "serial", "source": "tx", "line": "[ESP-NOW] Lamp 03 responded from E0:72:A1:21:4C:A0"}
+{"time_utc": "2026-11-25T07:01:35.951+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T07:01:36.082+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T07:01:36.516+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] TARGET_ACQUIRED: Lamp 03"}
+{"time_utc": "2026-11-25T07:01:37.261+00:00", "event": "trial_result", "target": 3, "outcome": "target_only", "acknowledged_lamps": [3], "wand_result": "TARGET_ACQUIRED: Lamp 03", "transport": "usb"}
+{"time_utc": "2026-11-25T07:01:43.009+00:00", "event": "command", "source": "tx", "command": "?"}
+{"time_utc": "2026-11-25T07:01:43.023+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7, disarmed. a arms, d sends once, t starts interval test, x stops."}
+{"time_utc": "2026-11-25T07:01:48.623+00:00", "event": "trial_start", "target": 4}
+{"time_utc": "2026-11-25T07:01:48.623+00:00", "event": "command", "source": "tx", "command": "ad"}
+{"time_utc": "2026-11-25T07:01:48.636+00:00", "event": "serial", "source": "tx", "line": "[IR] Armed. Send d once or t for interval test."}
+{"time_utc": "2026-11-25T07:01:48.636+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 8655 at 38 kHz"}
+{"time_utc": "2026-11-25T07:01:48.695+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T07:01:48.819+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T07:01:48.935+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T07:01:49.378+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] NO_TARGET"}
+{"time_utc": "2026-11-25T07:01:50.127+00:00", "event": "trial_result", "target": 4, "outcome": "miss", "acknowledged_lamps": [], "wand_result": "NO_TARGET", "transport": "usb"}
+{"time_utc": "2026-11-25T07:01:51.660+00:00", "event": "command", "source": "tx", "command": "?"}
+{"time_utc": "2026-11-25T07:01:51.660+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7, disarmed. a arms, d sends once, t starts interval test, x stops."}
+{"time_utc": "2026-11-25T07:01:57.272+00:00", "event": "trial_start", "target": 4}
+{"time_utc": "2026-11-25T07:01:57.272+00:00", "event": "command", "source": "tx", "command": "ad"}
+{"time_utc": "2026-11-25T07:01:57.284+00:00", "event": "serial", "source": "tx", "line": "[IR] Armed. Send d once or t for interval test."}
+{"time_utc": "2026-11-25T07:01:57.284+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 8656 at 38 kHz"}
+{"time_utc": "2026-11-25T07:01:57.340+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T07:01:57.469+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T07:01:57.590+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T07:01:58.035+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] NO_TARGET"}
+{"time_utc": "2026-11-25T07:01:58.775+00:00", "event": "trial_result", "target": 4, "outcome": "miss", "acknowledged_lamps": [], "wand_result": "NO_TARGET", "transport": "usb"}
+{"time_utc": "2026-11-25T07:01:59.859+00:00", "event": "command", "source": "tx", "command": "?"}
+{"time_utc": "2026-11-25T07:01:59.872+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7, disarmed. a arms, d sends once, t starts interval test, x stops."}
+{"time_utc": "2026-11-25T07:02:05.467+00:00", "event": "trial_start", "target": 4}
+{"time_utc": "2026-11-25T07:02:05.468+00:00", "event": "command", "source": "tx", "command": "ad"}
+{"time_utc": "2026-11-25T07:02:05.480+00:00", "event": "serial", "source": "tx", "line": "[IR] Armed. Send d once or t for interval test."}
+{"time_utc": "2026-11-25T07:02:05.481+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 8657 at 38 kHz"}
+{"time_utc": "2026-11-25T07:02:05.541+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T07:02:05.661+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T07:02:05.784+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T07:02:06.221+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] NO_TARGET"}
+{"time_utc": "2026-11-25T07:02:06.970+00:00", "event": "trial_result", "target": 4, "outcome": "miss", "acknowledged_lamps": [], "wand_result": "NO_TARGET", "transport": "usb"}
+{"time_utc": "2026-11-25T07:02:23.228+00:00", "event": "command", "source": "tx", "command": "?"}
+{"time_utc": "2026-11-25T07:02:23.244+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7, disarmed. a arms, d sends once, t starts interval test, x stops."}
+{"time_utc": "2026-11-25T07:02:28.840+00:00", "event": "trial_start", "target": 4}
+{"time_utc": "2026-11-25T07:02:28.841+00:00", "event": "command", "source": "tx", "command": "ad"}
+{"time_utc": "2026-11-25T07:02:28.852+00:00", "event": "serial", "source": "tx", "line": "[IR] Armed. Send d once or t for interval test."}
+{"time_utc": "2026-11-25T07:02:28.852+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 8658 at 38 kHz"}
+{"time_utc": "2026-11-25T07:02:28.911+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T07:02:28.923+00:00", "event": "serial", "source": "tx", "line": "[ESP-NOW] Lamp 04 responded from 68:09:47:72:73:D0"}
+{"time_utc": "2026-11-25T07:02:29.036+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T07:02:29.152+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T07:02:29.599+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] TARGET_ACQUIRED: Lamp 04"}
+{"time_utc": "2026-11-25T07:02:30.349+00:00", "event": "trial_result", "target": 4, "outcome": "target_only", "acknowledged_lamps": [4], "wand_result": "TARGET_ACQUIRED: Lamp 04", "transport": "usb"}
+{"time_utc": "2026-11-25T07:02:36.760+00:00", "event": "command", "source": "tx", "command": "?"}
+{"time_utc": "2026-11-25T07:02:36.783+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7, disarmed. a arms, d sends once, t starts interval test, x stops."}
+{"time_utc": "2026-11-25T07:02:42.369+00:00", "event": "trial_start", "target": 1}
+{"time_utc": "2026-11-25T07:02:42.370+00:00", "event": "command", "source": "tx", "command": "ad"}
+{"time_utc": "2026-11-25T07:02:42.370+00:00", "event": "serial", "source": "tx", "line": "[IR] Armed. Send d once or t for interval test."}
+{"time_utc": "2026-11-25T07:02:42.371+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 8659 at 38 kHz"}
+{"time_utc": "2026-11-25T07:02:42.446+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T07:02:42.564+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T07:02:42.684+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T07:02:43.125+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] NO_TARGET"}
+{"time_utc": "2026-11-25T07:02:43.881+00:00", "event": "trial_result", "target": 1, "outcome": "miss", "acknowledged_lamps": [], "wand_result": "NO_TARGET", "transport": "usb"}
+{"time_utc": "2026-11-25T07:02:46.043+00:00", "event": "command", "source": "tx", "command": "?"}
+{"time_utc": "2026-11-25T07:02:46.056+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7, disarmed. a arms, d sends once, t starts interval test, x stops."}
+{"time_utc": "2026-11-25T07:02:51.648+00:00", "event": "trial_start", "target": 1}
+{"time_utc": "2026-11-25T07:02:51.648+00:00", "event": "command", "source": "tx", "command": "ad"}
+{"time_utc": "2026-11-25T07:02:51.660+00:00", "event": "serial", "source": "tx", "line": "[IR] Armed. Send d once or t for interval test."}
+{"time_utc": "2026-11-25T07:02:51.660+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 8660 at 38 kHz"}
+{"time_utc": "2026-11-25T07:02:51.720+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T07:02:51.844+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T07:02:51.963+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T07:02:51.988+00:00", "event": "serial", "source": "tx", "line": "[ESP-NOW] Lamp 01 responded from 90:70:69:AD:78:18"}
+{"time_utc": "2026-11-25T07:02:52.401+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] TARGET_ACQUIRED: Lamp 01"}
+{"time_utc": "2026-11-25T07:02:53.157+00:00", "event": "trial_result", "target": 1, "outcome": "target_only", "acknowledged_lamps": [1], "wand_result": "TARGET_ACQUIRED: Lamp 01", "transport": "usb"}
+{"time_utc": "2026-11-25T07:02:56.343+00:00", "event": "command", "source": "tx", "command": "?"}
+{"time_utc": "2026-11-25T07:02:56.360+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7, disarmed. a arms, d sends once, t starts interval test, x stops."}
+{"time_utc": "2026-11-25T07:03:01.944+00:00", "event": "trial_start", "target": 2}
+{"time_utc": "2026-11-25T07:03:01.944+00:00", "event": "command", "source": "tx", "command": "ad"}
+{"time_utc": "2026-11-25T07:03:01.955+00:00", "event": "serial", "source": "tx", "line": "[IR] Armed. Send d once or t for interval test."}
+{"time_utc": "2026-11-25T07:03:01.956+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 8661 at 38 kHz"}
+{"time_utc": "2026-11-25T07:03:02.016+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T07:03:02.139+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T07:03:02.259+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T07:03:02.707+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] NO_TARGET"}
+{"time_utc": "2026-11-25T07:03:03.456+00:00", "event": "trial_result", "target": 2, "outcome": "miss", "acknowledged_lamps": [], "wand_result": "NO_TARGET", "transport": "usb"}
+{"time_utc": "2026-11-25T07:03:05.576+00:00", "event": "command", "source": "tx", "command": "?"}
+{"time_utc": "2026-11-25T07:03:05.589+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7, disarmed. a arms, d sends once, t starts interval test, x stops."}
+{"time_utc": "2026-11-25T07:03:11.186+00:00", "event": "trial_start", "target": 2}
+{"time_utc": "2026-11-25T07:03:11.187+00:00", "event": "command", "source": "tx", "command": "ad"}
+{"time_utc": "2026-11-25T07:03:11.197+00:00", "event": "serial", "source": "tx", "line": "[IR] Armed. Send d once or t for interval test."}
+{"time_utc": "2026-11-25T07:03:11.198+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 8662 at 38 kHz"}
+{"time_utc": "2026-11-25T07:03:11.270+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T07:03:11.389+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T07:03:11.501+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T07:03:11.948+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] NO_TARGET"}
+{"time_utc": "2026-11-25T07:03:12.698+00:00", "event": "trial_result", "target": 2, "outcome": "miss", "acknowledged_lamps": [], "wand_result": "NO_TARGET", "transport": "usb"}
+{"time_utc": "2026-11-25T07:03:14.576+00:00", "event": "command", "source": "tx", "command": "?"}
+{"time_utc": "2026-11-25T07:03:14.577+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7, disarmed. a arms, d sends once, t starts interval test, x stops."}
+{"time_utc": "2026-11-25T07:03:20.187+00:00", "event": "trial_start", "target": 2}
+{"time_utc": "2026-11-25T07:03:20.188+00:00", "event": "command", "source": "tx", "command": "ad"}
+{"time_utc": "2026-11-25T07:03:20.199+00:00", "event": "serial", "source": "tx", "line": "[IR] Armed. Send d once or t for interval test."}
+{"time_utc": "2026-11-25T07:03:20.199+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 8663 at 38 kHz"}
+{"time_utc": "2026-11-25T07:03:20.269+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T07:03:20.390+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T07:03:20.505+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T07:03:20.942+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] NO_TARGET"}
+{"time_utc": "2026-11-25T07:03:21.688+00:00", "event": "trial_result", "target": 2, "outcome": "miss", "acknowledged_lamps": [], "wand_result": "NO_TARGET", "transport": "usb"}
+{"time_utc": "2026-11-25T07:03:23.592+00:00", "event": "command", "source": "tx", "command": "?"}
+{"time_utc": "2026-11-25T07:03:23.605+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7, disarmed. a arms, d sends once, t starts interval test, x stops."}
+{"time_utc": "2026-11-25T07:03:29.210+00:00", "event": "trial_start", "target": 2}
+{"time_utc": "2026-11-25T07:03:29.210+00:00", "event": "command", "source": "tx", "command": "ad"}
+{"time_utc": "2026-11-25T07:03:29.232+00:00", "event": "serial", "source": "tx", "line": "[IR] Armed. Send d once or t for interval test."}
+{"time_utc": "2026-11-25T07:03:29.232+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 8664 at 38 kHz"}
+{"time_utc": "2026-11-25T07:03:29.282+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T07:03:29.404+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T07:03:29.526+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T07:03:29.965+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] NO_TARGET"}
+{"time_utc": "2026-11-25T07:03:30.715+00:00", "event": "trial_result", "target": 2, "outcome": "miss", "acknowledged_lamps": [], "wand_result": "NO_TARGET", "transport": "usb"}
+{"time_utc": "2026-11-25T07:03:37.359+00:00", "event": "command", "source": "tx", "command": "?"}
+{"time_utc": "2026-11-25T07:03:37.372+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7, disarmed. a arms, d sends once, t starts interval test, x stops."}
+{"time_utc": "2026-11-25T07:03:42.967+00:00", "event": "trial_start", "target": 2}
+{"time_utc": "2026-11-25T07:03:42.968+00:00", "event": "command", "source": "tx", "command": "ad"}
+{"time_utc": "2026-11-25T07:03:42.979+00:00", "event": "serial", "source": "tx", "line": "[IR] Armed. Send d once or t for interval test."}
+{"time_utc": "2026-11-25T07:03:42.979+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 8665 at 38 kHz"}
+{"time_utc": "2026-11-25T07:03:43.040+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T07:03:43.159+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T07:03:43.288+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T07:03:43.726+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] NO_TARGET"}
+{"time_utc": "2026-11-25T07:03:44.478+00:00", "event": "trial_result", "target": 2, "outcome": "miss", "acknowledged_lamps": [], "wand_result": "NO_TARGET", "transport": "usb"}
+{"time_utc": "2026-11-25T07:03:46.809+00:00", "event": "command", "source": "tx", "command": "?"}
+{"time_utc": "2026-11-25T07:03:46.821+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7, disarmed. a arms, d sends once, t starts interval test, x stops."}
+{"time_utc": "2026-11-25T07:03:52.420+00:00", "event": "trial_start", "target": 2}
+{"time_utc": "2026-11-25T07:03:52.421+00:00", "event": "command", "source": "tx", "command": "ad"}
+{"time_utc": "2026-11-25T07:03:52.432+00:00", "event": "serial", "source": "tx", "line": "[IR] Armed. Send d once or t for interval test."}
+{"time_utc": "2026-11-25T07:03:52.432+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 8666 at 38 kHz"}
+{"time_utc": "2026-11-25T07:03:52.492+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T07:03:52.505+00:00", "event": "serial", "source": "tx", "line": "[ESP-NOW] Lamp 02 responded from E0:72:A1:21:42:60"}
+{"time_utc": "2026-11-25T07:03:52.515+00:00", "event": "serial", "source": "tx", "line": "[ESP-NOW] Lamp 03 responded from E0:72:A1:21:4C:A0"}
+{"time_utc": "2026-11-25T07:03:52.622+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T07:03:52.733+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T07:03:53.177+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] AMBIGUOUS_TARGET"}
+{"time_utc": "2026-11-25T07:03:53.926+00:00", "event": "trial_result", "target": 2, "outcome": "multiple", "acknowledged_lamps": [2, 3], "wand_result": "AMBIGUOUS_TARGET", "transport": "usb"}
+{"time_utc": "2026-11-25T07:13:15.378+00:00", "event": "connected", "source": "tx", "port": "/dev/cu.usbmodem2101"}
+{"time_utc": "2026-11-25T07:13:15.379+00:00", "event": "command", "source": "tx", "command": "?"}
+{"time_utc": "2026-11-25T07:13:15.380+00:00", "event": "serial", "source": "tx", "line": "ESP-ROM:esp32s3-20210327"}
+{"time_utc": "2026-11-25T07:13:15.380+00:00", "event": "serial", "source": "tx", "line": "Build:Mar 27 2021"}
+{"time_utc": "2026-11-25T07:13:15.418+00:00", "event": "serial", "source": "tx", "line": "rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)"}
+{"time_utc": "2026-11-25T07:13:15.418+00:00", "event": "serial", "source": "tx", "line": "Saved PC:0x40379c82"}
+{"time_utc": "2026-11-25T07:13:15.418+00:00", "event": "serial", "source": "tx", "line": "SPIWP:0xee"}
+{"time_utc": "2026-11-25T07:13:15.418+00:00", "event": "serial", "source": "tx", "line": "mode:DIO, clock div:1"}
+{"time_utc": "2026-11-25T07:13:15.418+00:00", "event": "serial", "source": "tx", "line": "load:0x3fce2820,len:0x10cc"}
+{"time_utc": "2026-11-25T07:13:15.418+00:00", "event": "serial", "source": "tx", "line": "load:0x403c8700,len:0xc2c"}
+{"time_utc": "2026-11-25T07:13:15.418+00:00", "event": "serial", "source": "tx", "line": "load:0x403cb700,len:0x30b0"}
+{"time_utc": "2026-11-25T07:13:15.418+00:00", "event": "serial", "source": "tx", "line": "entry 0x403c88b8"}
+{"time_utc": "2026-11-25T07:13:15.889+00:00", "event": "serial", "source": "tx", "line": "[ESP-NOW] Channel 1, station MAC 44:BD:8D:70:D8:34"}
+{"time_utc": "2026-11-25T07:13:15.889+00:00", "event": "serial", "source": "tx", "line": "[IR] Carrier 38 kHz, duty 30%"}
+{"time_utc": "2026-11-25T07:13:15.889+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7. IR disarmed. Send ? for commands."}
+{"time_utc": "2026-11-25T07:13:15.889+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7, disarmed. a arms, d sends once, t starts interval test, x stops."}
+{"time_utc": "2026-11-25T07:14:08.471+00:00", "event": "command", "source": "tx", "command": "?"}
+{"time_utc": "2026-11-25T07:14:08.484+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7, disarmed. a arms, d sends once, t starts interval test, x stops."}
+{"time_utc": "2026-11-25T07:14:14.092+00:00", "event": "trial_start", "target": 2}
+{"time_utc": "2026-11-25T07:14:14.092+00:00", "event": "command", "source": "tx", "command": "ad"}
+{"time_utc": "2026-11-25T07:14:14.105+00:00", "event": "serial", "source": "tx", "line": "[IR] Armed. Send d once or t for interval test."}
+{"time_utc": "2026-11-25T07:14:14.105+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 36967 at 38 kHz"}
+{"time_utc": "2026-11-25T07:14:14.168+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T07:14:14.293+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T07:14:14.415+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T07:14:14.847+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] NO_TARGET"}
+{"time_utc": "2026-11-25T07:14:15.605+00:00", "event": "trial_result", "target": 2, "outcome": "miss", "acknowledged_lamps": [], "wand_result": "NO_TARGET", "transport": "usb"}
+{"time_utc": "2026-11-25T07:14:42.305+00:00", "event": "command", "source": "tx", "command": "?"}
+{"time_utc": "2026-11-25T07:14:42.317+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7, disarmed. a arms, d sends once, t starts interval test, x stops."}
+{"time_utc": "2026-11-25T07:14:47.918+00:00", "event": "trial_start", "target": 2}
+{"time_utc": "2026-11-25T07:14:47.918+00:00", "event": "command", "source": "tx", "command": "ad"}
+{"time_utc": "2026-11-25T07:14:47.930+00:00", "event": "serial", "source": "tx", "line": "[IR] Armed. Send d once or t for interval test."}
+{"time_utc": "2026-11-25T07:14:47.930+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 36968 at 38 kHz"}
+{"time_utc": "2026-11-25T07:14:47.989+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T07:14:48.113+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T07:14:48.234+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T07:14:48.672+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] NO_TARGET"}
+{"time_utc": "2026-11-25T07:14:49.422+00:00", "event": "trial_result", "target": 2, "outcome": "miss", "acknowledged_lamps": [], "wand_result": "NO_TARGET", "transport": "usb"}
+{"time_utc": "2026-11-25T07:16:27.491+00:00", "event": "command", "source": "tx", "command": "?"}
+{"time_utc": "2026-11-25T07:16:27.492+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7, disarmed. a arms, d sends once, t starts interval test, x stops."}
+{"time_utc": "2026-11-25T07:16:33.104+00:00", "event": "trial_start", "target": 2}
+{"time_utc": "2026-11-25T07:16:33.105+00:00", "event": "command", "source": "tx", "command": "ad"}
+{"time_utc": "2026-11-25T07:16:33.115+00:00", "event": "serial", "source": "tx", "line": "[IR] Armed. Send d once or t for interval test."}
+{"time_utc": "2026-11-25T07:16:33.115+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 36969 at 38 kHz"}
+{"time_utc": "2026-11-25T07:16:33.177+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T07:16:33.189+00:00", "event": "serial", "source": "tx", "line": "[ESP-NOW] Lamp 02 responded from E0:72:A1:21:42:60"}
+{"time_utc": "2026-11-25T07:16:33.301+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T07:16:33.424+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T07:16:33.863+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] TARGET_ACQUIRED: Lamp 02"}
+{"time_utc": "2026-11-25T07:16:34.616+00:00", "event": "trial_result", "target": 2, "outcome": "target_only", "acknowledged_lamps": [2], "wand_result": "TARGET_ACQUIRED: Lamp 02", "transport": "usb"}
+{"time_utc": "2026-11-25T07:17:29.960+00:00", "event": "command", "source": "tx", "command": "?"}
+{"time_utc": "2026-11-25T07:17:29.961+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7, disarmed. a arms, d sends once, t starts interval test, x stops."}
+{"time_utc": "2026-11-25T07:17:35.575+00:00", "event": "trial_start", "target": 2}
+{"time_utc": "2026-11-25T07:17:35.576+00:00", "event": "command", "source": "tx", "command": "ad"}
+{"time_utc": "2026-11-25T07:17:35.588+00:00", "event": "serial", "source": "tx", "line": "[IR] Armed. Send d once or t for interval test."}
+{"time_utc": "2026-11-25T07:17:35.589+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 36970 at 38 kHz"}
+{"time_utc": "2026-11-25T07:17:35.659+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T07:17:35.776+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T07:17:35.892+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T07:17:36.338+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] NO_TARGET"}
+{"time_utc": "2026-11-25T07:17:37.088+00:00", "event": "trial_result", "target": 2, "outcome": "miss", "acknowledged_lamps": [], "wand_result": "NO_TARGET", "transport": "usb"}
+{"time_utc": "2026-11-25T07:19:15.224+00:00", "event": "command", "source": "tx", "command": "?"}
+{"time_utc": "2026-11-25T07:19:15.228+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7, disarmed. a arms, d sends once, t starts interval test, x stops."}
+{"time_utc": "2026-11-25T07:19:20.838+00:00", "event": "trial_start", "target": 2}
+{"time_utc": "2026-11-25T07:19:20.838+00:00", "event": "command", "source": "tx", "command": "ad"}
+{"time_utc": "2026-11-25T07:19:20.851+00:00", "event": "serial", "source": "tx", "line": "[IR] Armed. Send d once or t for interval test."}
+{"time_utc": "2026-11-25T07:19:20.851+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 36971 at 38 kHz"}
+{"time_utc": "2026-11-25T07:19:20.916+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T07:19:20.929+00:00", "event": "serial", "source": "tx", "line": "[ESP-NOW] Lamp 02 responded from E0:72:A1:21:42:60"}
+{"time_utc": "2026-11-25T07:19:21.040+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T07:19:21.159+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T07:19:21.592+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] TARGET_ACQUIRED: Lamp 02"}
+{"time_utc": "2026-11-25T07:19:22.341+00:00", "event": "trial_result", "target": 2, "outcome": "target_only", "acknowledged_lamps": [2], "wand_result": "TARGET_ACQUIRED: Lamp 02", "transport": "usb"}
+{"time_utc": "2026-11-25T07:19:42.475+00:00", "event": "command", "source": "tx", "command": "?"}
+{"time_utc": "2026-11-25T07:19:42.476+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7, disarmed. a arms, d sends once, t starts interval test, x stops."}
+{"time_utc": "2026-11-25T07:19:48.085+00:00", "event": "trial_start", "target": 2}
+{"time_utc": "2026-11-25T07:19:48.085+00:00", "event": "command", "source": "tx", "command": "ad"}
+{"time_utc": "2026-11-25T07:19:48.097+00:00", "event": "serial", "source": "tx", "line": "[IR] Armed. Send d once or t for interval test."}
+{"time_utc": "2026-11-25T07:19:48.097+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 36972 at 38 kHz"}
+{"time_utc": "2026-11-25T07:19:48.155+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T07:19:48.279+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T07:19:48.314+00:00", "event": "serial", "source": "tx", "line": "[ESP-NOW] Lamp 02 responded from E0:72:A1:21:42:60"}
+{"time_utc": "2026-11-25T07:19:48.395+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T07:19:48.843+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] TARGET_ACQUIRED: Lamp 02"}
+{"time_utc": "2026-11-25T07:19:49.595+00:00", "event": "trial_result", "target": 2, "outcome": "target_only", "acknowledged_lamps": [2], "wand_result": "TARGET_ACQUIRED: Lamp 02", "transport": "usb"}
+{"time_utc": "2026-11-25T07:19:55.732+00:00", "event": "command", "source": "tx", "command": "?"}
+{"time_utc": "2026-11-25T07:19:55.745+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7, disarmed. a arms, d sends once, t starts interval test, x stops."}
+{"time_utc": "2026-11-25T07:20:01.340+00:00", "event": "trial_start", "target": 2}
+{"time_utc": "2026-11-25T07:20:01.340+00:00", "event": "command", "source": "tx", "command": "ad"}
+{"time_utc": "2026-11-25T07:20:01.351+00:00", "event": "serial", "source": "tx", "line": "[IR] Armed. Send d once or t for interval test."}
+{"time_utc": "2026-11-25T07:20:01.351+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 36973 at 38 kHz"}
+{"time_utc": "2026-11-25T07:20:01.412+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T07:20:01.534+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T07:20:01.654+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T07:20:02.094+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] NO_TARGET"}
+{"time_utc": "2026-11-25T07:20:02.848+00:00", "event": "trial_result", "target": 2, "outcome": "miss", "acknowledged_lamps": [], "wand_result": "NO_TARGET", "transport": "usb"}
+{"time_utc": "2026-11-25T07:20:08.479+00:00", "event": "command", "source": "tx", "command": "?"}
+{"time_utc": "2026-11-25T07:20:08.492+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7, disarmed. a arms, d sends once, t starts interval test, x stops."}
+{"time_utc": "2026-11-25T07:20:14.089+00:00", "event": "trial_start", "target": 2}
+{"time_utc": "2026-11-25T07:20:14.089+00:00", "event": "command", "source": "tx", "command": "ad"}
+{"time_utc": "2026-11-25T07:20:14.101+00:00", "event": "serial", "source": "tx", "line": "[IR] Armed. Send d once or t for interval test."}
+{"time_utc": "2026-11-25T07:20:14.101+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 36974 at 38 kHz"}
+{"time_utc": "2026-11-25T07:20:14.164+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T07:20:14.286+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T07:20:14.402+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T07:20:14.846+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] NO_TARGET"}
+{"time_utc": "2026-11-25T07:20:15.601+00:00", "event": "trial_result", "target": 2, "outcome": "miss", "acknowledged_lamps": [], "wand_result": "NO_TARGET", "transport": "usb"}
+{"time_utc": "2026-11-25T07:20:21.195+00:00", "event": "command", "source": "tx", "command": "?"}
+{"time_utc": "2026-11-25T07:20:21.206+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7, disarmed. a arms, d sends once, t starts interval test, x stops."}
+{"time_utc": "2026-11-25T07:20:26.806+00:00", "event": "trial_start", "target": 2}
+{"time_utc": "2026-11-25T07:20:26.806+00:00", "event": "command", "source": "tx", "command": "ad"}
+{"time_utc": "2026-11-25T07:20:26.818+00:00", "event": "serial", "source": "tx", "line": "[IR] Armed. Send d once or t for interval test."}
+{"time_utc": "2026-11-25T07:20:26.819+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 36975 at 38 kHz"}
+{"time_utc": "2026-11-25T07:20:26.887+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T07:20:27.004+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T07:20:27.122+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T07:20:27.562+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] NO_TARGET"}
+{"time_utc": "2026-11-25T07:20:28.318+00:00", "event": "trial_result", "target": 2, "outcome": "miss", "acknowledged_lamps": [], "wand_result": "NO_TARGET", "transport": "usb"}
+{"time_utc": "2026-11-25T07:21:39.054+00:00", "event": "connected", "source": "tx", "port": "/dev/cu.usbmodem2101"}
+{"time_utc": "2026-11-25T07:21:39.055+00:00", "event": "command", "source": "tx", "command": "?"}
+{"time_utc": "2026-11-25T07:21:39.055+00:00", "event": "serial", "source": "tx", "line": "ESP-ROM:esp32s3-20210327"}
+{"time_utc": "2026-11-25T07:21:39.056+00:00", "event": "serial", "source": "tx", "line": "Build:Mar 27 2021"}
+{"time_utc": "2026-11-25T07:21:39.056+00:00", "event": "serial", "source": "tx", "line": "rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)"}
+{"time_utc": "2026-11-25T07:21:39.094+00:00", "event": "serial", "source": "tx", "line": "Saved PC:0x40379c82"}
+{"time_utc": "2026-11-25T07:21:39.095+00:00", "event": "serial", "source": "tx", "line": "SPIWP:0xee"}
+{"time_utc": "2026-11-25T07:21:39.095+00:00", "event": "serial", "source": "tx", "line": "mode:DIO, clock div:1"}
+{"time_utc": "2026-11-25T07:21:39.095+00:00", "event": "serial", "source": "tx", "line": "load:0x3fce2820,len:0x10cc"}
+{"time_utc": "2026-11-25T07:21:39.095+00:00", "event": "serial", "source": "tx", "line": "load:0x403c8700,len:0xc2c"}
+{"time_utc": "2026-11-25T07:21:39.095+00:00", "event": "serial", "source": "tx", "line": "load:0x403cb700,len:0x30b0"}
+{"time_utc": "2026-11-25T07:21:39.095+00:00", "event": "serial", "source": "tx", "line": "entry 0x403c88b8"}
+{"time_utc": "2026-11-25T07:21:39.560+00:00", "event": "serial", "source": "tx", "line": "[ESP-NOW] Channel 1, station MAC 44:BD:8D:70:D8:34"}
+{"time_utc": "2026-11-25T07:21:39.560+00:00", "event": "serial", "source": "tx", "line": "[IR] Carrier 38 kHz, duty 30%"}
+{"time_utc": "2026-11-25T07:21:39.560+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7. IR disarmed. Send ? for commands."}
+{"time_utc": "2026-11-25T07:21:39.560+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7, disarmed. a arms, d sends once, t starts interval test, x stops."}
+{"time_utc": "2026-11-25T07:21:47.852+00:00", "event": "command", "source": "tx", "command": "?"}
+{"time_utc": "2026-11-25T07:21:47.854+00:00", "event": "serial", "source": "tx", "line": "[WAND] Ready on GPIO7, disarmed. a arms, d sends once, t starts interval test, x stops."}
+{"time_utc": "2026-11-25T07:21:53.456+00:00", "event": "trial_start", "target": 2}
+{"time_utc": "2026-11-25T07:21:53.457+00:00", "event": "command", "source": "tx", "command": "ad"}
+{"time_utc": "2026-11-25T07:21:53.468+00:00", "event": "serial", "source": "tx", "line": "[IR] Armed. Send d once or t for interval test."}
+{"time_utc": "2026-11-25T07:21:53.468+00:00", "event": "serial", "source": "tx", "line": "[IR] Starting discovery session 49834 at 38 kHz"}
+{"time_utc": "2026-11-25T07:21:53.535+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 1/3"}
+{"time_utc": "2026-11-25T07:21:53.661+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 2/3"}
+{"time_utc": "2026-11-25T07:21:53.770+00:00", "event": "serial", "source": "tx", "line": "[IR] Sent frame 3/3"}
+{"time_utc": "2026-11-25T07:21:54.214+00:00", "event": "serial", "source": "tx", "line": "[DISCOVERY] NO_TARGET"}
+{"time_utc": "2026-11-25T07:21:54.958+00:00", "event": "trial_result", "target": 2, "outcome": "miss", "acknowledged_lamps": [], "wand_result": "NO_TARGET", "transport": "usb"}
+{"time_utc": "2026-11-25T07:22:58.820+00:00", "event": "run_end", "counts": {"1": {"miss": 3, "wrong_only": 3, "target_only": 3}, "2": {"miss": 13, "target_only": 4, "multiple": 2}, "3": {"target_only": 2}, "4": {"target_only": 2, "miss": 3}}}

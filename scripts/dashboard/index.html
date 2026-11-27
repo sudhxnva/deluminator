@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Deluminator · IR monitor</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <p class="project">Deluminator</p>
+        <h1>IR monitor</h1>
+      </div>
+      <span id="service" class="status">Connecting</span>
+    </header>
+    <section class="receivers" aria-label="Receivers" id="receivers" data-receiver-only></section>
+    <section class="panel controls" aria-labelledby="test-title">
+      <div class="section-title">
+        <h2 id="test-title">Run a check</h2>
+        <span id="wand" class="status">Waiting for transmitter</span>
+      </div>
+      <div class="buttons" data-receiver-only>
+        <button data-action="baseline">Quiet baseline <small>10 sec</small></button>
+        <button data-action="edges">Count GPIO edges <small>5 sec</small></button>
+        <button data-action="radio">Probe radio link</button>
+      </div>
+      <div class="shots">
+        <div>
+          <strong>Aiming test</strong>
+          <p>Choose a lamp. You have five seconds to aim before the wand sends a shot.</p>
+        </div>
+        <div class="buttons">
+          <button class="primary" data-action="01">Aim at Lamp 01</button>
+          <button class="primary" data-action="02">Aim at Lamp 02</button>
+          <button class="primary" data-action="03" hidden>Aim at Lamp 03</button>
+          <button class="primary" data-action="04" hidden>Aim at Lamp 04</button>
+          <button data-action="stop" data-receiver-only>Stop wand</button>
+        </div>
+      </div>
+      <div id="feedback" role="status" aria-live="polite"></div>
+      <div id="baseline" hidden></div>
+    </section>
+    <section class="panel" id="targeting" aria-labelledby="targeting-title" hidden>
+      <div class="section-title"><h2 id="targeting-title">Multi-lamp targeting</h2></div>
+      <p>Power all four lamps, space them 2 ft apart, and set the wand at the test distance. Use the aim buttons to score 10 shots per lamp.</p>
+      <div class="buttons">
+        <button data-action="targeting-6">Start 6 ft run</button>
+        <button data-action="targeting-9">Start 9 ft run</button>
+      </div>
+      <div id="targeting-runs"></div>
+    </section>
+    <section class="panel" aria-labelledby="results-title">
+      <div class="section-title"><h2 id="results-title">Aiming results</h2></div>
+      <p id="totals" hidden></p>
+      <div id="results" class="table-wrap">No shots yet.</div>
+    </section>
+    <section class="panel" aria-labelledby="activity-title">
+      <div class="section-title">
+        <h2 id="activity-title">Live activity</h2>
+        <label data-receiver-only>Source <select id="source">
+          <option value="all">All devices</option><option value="01">Lamp 01</option>
+          <option value="02">Lamp 02</option><option value="tx">Transmitter</option>
+        </select></label>
+      </div>
+      <div id="activity" class="activity">Waiting for serial activity.</div>
+    </section>
+  </main>
+  <template id="receiver">
+    <article class="panel receiver">
+      <div class="section-title"><h2></h2><span class="status device-status"></span></div>
+      <p class="device-port"></p>
+      <dl class="metrics">
+        <div><dt>Frames</dt><dd class="frames"></dd></div>
+        <div><dt>Valid sessions</dt><dd class="discoveries"></dd></div>
+        <div><dt>Rejected</dt><dd class="rejected"></dd></div>
+      </dl>
+      <dl class="details">
+        <div><dt>Last session</dt><dd class="last-session"></dd></div>
+        <div><dt>GPIO edge check</dt><dd class="edges"></dd></div>
+        <div><dt>ESP-NOW</dt><dd class="radio"></dd></div>
+      </dl>
+      <p class="device-error" hidden></p>
+    </article>
+  </template>
+</body>
+</html>

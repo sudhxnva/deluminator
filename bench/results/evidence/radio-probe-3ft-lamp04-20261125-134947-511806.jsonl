@@ -1,0 +1,135 @@
+{"time_utc": "2026-11-25T20:49:47.699+00:00", "event": "run_start", "lamp": 4, "distance_ft": 3, "probes": 30, "interval_ms": 500, "lamp_port": "/dev/cu.usbserial-0001", "wand_port": "/dev/cu.usbmodem1101"}
+{"time_utc": "2026-11-25T20:49:48.404+00:00", "event": "serial", "source": "04", "line": "ets Jul 29 2019 12:21:46"}
+{"time_utc": "2026-11-25T20:49:48.404+00:00", "event": "serial", "source": "04", "line": "rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)"}
+{"time_utc": "2026-11-25T20:49:48.404+00:00", "event": "serial", "source": "04", "line": "configsip: 0, SPIWP:0xee"}
+{"time_utc": "2026-11-25T20:49:48.404+00:00", "event": "serial", "source": "04", "line": "clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00"}
+{"time_utc": "2026-11-25T20:49:48.404+00:00", "event": "serial", "source": "04", "line": "mode:DIO, clock div:1"}
+{"time_utc": "2026-11-25T20:49:48.404+00:00", "event": "serial", "source": "04", "line": "load:0x3fff0030,len:4876"}
+{"time_utc": "2026-11-25T20:49:48.404+00:00", "event": "serial", "source": "04", "line": "ho 0 tail 12 room 4"}
+{"time_utc": "2026-11-25T20:49:48.405+00:00", "event": "serial", "source": "04", "line": "load:0x40078000,len:16532"}
+{"time_utc": "2026-11-25T20:49:48.405+00:00", "event": "serial", "source": "04", "line": "load:0x40080400,len:3500"}
+{"time_utc": "2026-11-25T20:49:48.405+00:00", "event": "serial", "source": "04", "line": "entry 0x400805b4"}
+{"time_utc": "2026-11-25T20:49:48.405+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Channel 1, station MAC 68:09:47:72:73:D0"}
+{"time_utc": "2026-11-25T20:49:48.405+00:00", "event": "serial", "source": "04", "line": "[LAMP 04] Listening on GPIO15. Send ? for commands."}
+{"time_utc": "2026-11-25T20:49:48.414+00:00", "event": "serial", "source": "04", "line": "[LAMP 04] Listening on GPIO15. r toggles IR diagnostics, g counts edges, p probes the radio."}
+{"time_utc": "2026-11-25T20:49:48.414+00:00", "event": "probe_start", "probe": 1}
+{"time_utc": "2026-11-25T20:49:48.418+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Radio probe: queued"}
+{"time_utc": "2026-11-25T20:49:48.421+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T20:49:48.422+00:00", "event": "probe_result", "probe": 1, "result": "acknowledged"}
+{"time_utc": "2026-11-25T20:49:48.919+00:00", "event": "probe_start", "probe": 2}
+{"time_utc": "2026-11-25T20:49:48.923+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Radio probe: queued"}
+{"time_utc": "2026-11-25T20:49:48.926+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T20:49:48.926+00:00", "event": "probe_result", "probe": 2, "result": "acknowledged"}
+{"time_utc": "2026-11-25T20:49:49.421+00:00", "event": "probe_start", "probe": 3}
+{"time_utc": "2026-11-25T20:49:49.425+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Radio probe: queued"}
+{"time_utc": "2026-11-25T20:49:49.428+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T20:49:49.428+00:00", "event": "probe_result", "probe": 3, "result": "acknowledged"}
+{"time_utc": "2026-11-25T20:49:49.922+00:00", "event": "probe_start", "probe": 4}
+{"time_utc": "2026-11-25T20:49:49.926+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Radio probe: queued"}
+{"time_utc": "2026-11-25T20:49:49.929+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T20:49:49.929+00:00", "event": "probe_result", "probe": 4, "result": "acknowledged"}
+{"time_utc": "2026-11-25T20:49:50.427+00:00", "event": "probe_start", "probe": 5}
+{"time_utc": "2026-11-25T20:49:50.432+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Radio probe: queued"}
+{"time_utc": "2026-11-25T20:49:50.435+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T20:49:50.435+00:00", "event": "probe_result", "probe": 5, "result": "acknowledged"}
+{"time_utc": "2026-11-25T20:49:50.932+00:00", "event": "probe_start", "probe": 6}
+{"time_utc": "2026-11-25T20:49:50.937+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Radio probe: queued"}
+{"time_utc": "2026-11-25T20:49:50.940+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T20:49:50.940+00:00", "event": "probe_result", "probe": 6, "result": "acknowledged"}
+{"time_utc": "2026-11-25T20:49:51.437+00:00", "event": "probe_start", "probe": 7}
+{"time_utc": "2026-11-25T20:49:51.441+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Radio probe: queued"}
+{"time_utc": "2026-11-25T20:49:51.457+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T20:49:51.458+00:00", "event": "probe_result", "probe": 7, "result": "acknowledged"}
+{"time_utc": "2026-11-25T20:49:51.939+00:00", "event": "probe_start", "probe": 8}
+{"time_utc": "2026-11-25T20:49:51.944+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Radio probe: queued"}
+{"time_utc": "2026-11-25T20:49:51.968+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T20:49:51.968+00:00", "event": "probe_result", "probe": 8, "result": "acknowledged"}
+{"time_utc": "2026-11-25T20:49:52.450+00:00", "event": "probe_start", "probe": 9}
+{"time_utc": "2026-11-25T20:49:52.455+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Radio probe: queued"}
+{"time_utc": "2026-11-25T20:49:52.458+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T20:49:52.458+00:00", "event": "probe_result", "probe": 9, "result": "acknowledged"}
+{"time_utc": "2026-11-25T20:49:52.955+00:00", "event": "probe_start", "probe": 10}
+{"time_utc": "2026-11-25T20:49:52.960+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Radio probe: queued"}
+{"time_utc": "2026-11-25T20:49:52.963+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T20:49:52.963+00:00", "event": "probe_result", "probe": 10, "result": "acknowledged"}
+{"time_utc": "2026-11-25T20:49:53.461+00:00", "event": "probe_start", "probe": 11}
+{"time_utc": "2026-11-25T20:49:53.465+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Radio probe: queued"}
+{"time_utc": "2026-11-25T20:49:53.470+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T20:49:53.470+00:00", "event": "probe_result", "probe": 11, "result": "acknowledged"}
+{"time_utc": "2026-11-25T20:49:53.962+00:00", "event": "probe_start", "probe": 12}
+{"time_utc": "2026-11-25T20:49:53.966+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Radio probe: queued"}
+{"time_utc": "2026-11-25T20:49:53.970+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T20:49:53.970+00:00", "event": "probe_result", "probe": 12, "result": "acknowledged"}
+{"time_utc": "2026-11-25T20:49:54.463+00:00", "event": "probe_start", "probe": 13}
+{"time_utc": "2026-11-25T20:49:54.468+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Radio probe: queued"}
+{"time_utc": "2026-11-25T20:49:54.477+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T20:49:54.478+00:00", "event": "probe_result", "probe": 13, "result": "acknowledged"}
+{"time_utc": "2026-11-25T20:49:54.967+00:00", "event": "probe_start", "probe": 14}
+{"time_utc": "2026-11-25T20:49:54.971+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Radio probe: queued"}
+{"time_utc": "2026-11-25T20:49:54.988+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T20:49:54.988+00:00", "event": "probe_result", "probe": 14, "result": "acknowledged"}
+{"time_utc": "2026-11-25T20:49:55.474+00:00", "event": "probe_start", "probe": 15}
+{"time_utc": "2026-11-25T20:49:55.479+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Radio probe: queued"}
+{"time_utc": "2026-11-25T20:49:55.482+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T20:49:55.483+00:00", "event": "probe_result", "probe": 15, "result": "acknowledged"}
+{"time_utc": "2026-11-25T20:49:55.983+00:00", "event": "probe_start", "probe": 16}
+{"time_utc": "2026-11-25T20:49:55.987+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Radio probe: queued"}
+{"time_utc": "2026-11-25T20:49:55.992+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T20:49:55.992+00:00", "event": "probe_result", "probe": 16, "result": "acknowledged"}
+{"time_utc": "2026-11-25T20:49:56.484+00:00", "event": "probe_start", "probe": 17}
+{"time_utc": "2026-11-25T20:49:56.488+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Radio probe: queued"}
+{"time_utc": "2026-11-25T20:49:56.491+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T20:49:56.491+00:00", "event": "probe_result", "probe": 17, "result": "acknowledged"}
+{"time_utc": "2026-11-25T20:49:56.990+00:00", "event": "probe_start", "probe": 18}
+{"time_utc": "2026-11-25T20:49:56.994+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Radio probe: queued"}
+{"time_utc": "2026-11-25T20:49:56.998+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T20:49:56.998+00:00", "event": "probe_result", "probe": 18, "result": "acknowledged"}
+{"time_utc": "2026-11-25T20:49:57.495+00:00", "event": "probe_start", "probe": 19}
+{"time_utc": "2026-11-25T20:49:57.499+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Radio probe: queued"}
+{"time_utc": "2026-11-25T20:49:57.503+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T20:49:57.503+00:00", "event": "probe_result", "probe": 19, "result": "acknowledged"}
+{"time_utc": "2026-11-25T20:49:57.996+00:00", "event": "probe_start", "probe": 20}
+{"time_utc": "2026-11-25T20:49:58.008+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Radio probe: queued"}
+{"time_utc": "2026-11-25T20:49:58.008+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T20:49:58.008+00:00", "event": "probe_result", "probe": 20, "result": "acknowledged"}
+{"time_utc": "2026-11-25T20:49:58.497+00:00", "event": "probe_start", "probe": 21}
+{"time_utc": "2026-11-25T20:49:58.502+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Radio probe: queued"}
+{"time_utc": "2026-11-25T20:49:58.505+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T20:49:58.505+00:00", "event": "probe_result", "probe": 21, "result": "acknowledged"}
+{"time_utc": "2026-11-25T20:49:59.002+00:00", "event": "probe_start", "probe": 22}
+{"time_utc": "2026-11-25T20:49:59.006+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Radio probe: queued"}
+{"time_utc": "2026-11-25T20:49:59.009+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T20:49:59.009+00:00", "event": "probe_result", "probe": 22, "result": "acknowledged"}
+{"time_utc": "2026-11-25T20:49:59.507+00:00", "event": "probe_start", "probe": 23}
+{"time_utc": "2026-11-25T20:49:59.510+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Radio probe: queued"}
+{"time_utc": "2026-11-25T20:49:59.514+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T20:49:59.514+00:00", "event": "probe_result", "probe": 23, "result": "acknowledged"}
+{"time_utc": "2026-11-25T20:50:00.010+00:00", "event": "probe_start", "probe": 24}
+{"time_utc": "2026-11-25T20:50:00.016+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Radio probe: queued"}
+{"time_utc": "2026-11-25T20:50:00.017+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T20:50:00.017+00:00", "event": "probe_result", "probe": 24, "result": "acknowledged"}
+{"time_utc": "2026-11-25T20:50:00.513+00:00", "event": "probe_start", "probe": 25}
+{"time_utc": "2026-11-25T20:50:00.518+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Radio probe: queued"}
+{"time_utc": "2026-11-25T20:50:00.521+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T20:50:00.521+00:00", "event": "probe_result", "probe": 25, "result": "acknowledged"}
+{"time_utc": "2026-11-25T20:50:01.018+00:00", "event": "probe_start", "probe": 26}
+{"time_utc": "2026-11-25T20:50:01.023+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Radio probe: queued"}
+{"time_utc": "2026-11-25T20:50:01.026+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T20:50:01.026+00:00", "event": "probe_result", "probe": 26, "result": "acknowledged"}
+{"time_utc": "2026-11-25T20:50:01.519+00:00", "event": "probe_start", "probe": 27}
+{"time_utc": "2026-11-25T20:50:01.523+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Radio probe: queued"}
+{"time_utc": "2026-11-25T20:50:01.527+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T20:50:01.527+00:00", "event": "probe_result", "probe": 27, "result": "acknowledged"}
+{"time_utc": "2026-11-25T20:50:02.021+00:00", "event": "probe_start", "probe": 28}
+{"time_utc": "2026-11-25T20:50:02.026+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Radio probe: queued"}
+{"time_utc": "2026-11-25T20:50:02.030+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T20:50:02.031+00:00", "event": "probe_result", "probe": 28, "result": "acknowledged"}
+{"time_utc": "2026-11-25T20:50:02.526+00:00", "event": "probe_start", "probe": 29}
+{"time_utc": "2026-11-25T20:50:02.531+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Radio probe: queued"}
+{"time_utc": "2026-11-25T20:50:02.534+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T20:50:02.534+00:00", "event": "probe_result", "probe": 29, "result": "acknowledged"}
+{"time_utc": "2026-11-25T20:50:03.030+00:00", "event": "probe_start", "probe": 30}
+{"time_utc": "2026-11-25T20:50:03.033+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Radio probe: queued"}
+{"time_utc": "2026-11-25T20:50:03.037+00:00", "event": "serial", "source": "04", "line": "[ESP-NOW] Wand radio acknowledged packet"}
+{"time_utc": "2026-11-25T20:50:03.037+00:00", "event": "probe_result", "probe": 30, "result": "acknowledged"}
+{"time_utc": "2026-11-25T20:50:03.534+00:00", "event": "run_end", "counts": {"acknowledged": 30}}

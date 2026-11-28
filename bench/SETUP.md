@@ -54,8 +54,9 @@ only the three I²S signal GPIOs for audio.
 |---|---|
 | IR transmitter | XIAO `D8` / GPIO7 drives a 2N2222A low-side stage. The latest range sweep used a generic IR LED on 3.3 V with a **100 Ω LED series resistor** and a **1 kΩ base resistor**. The earlier baseline used 330 Ω in series with the LED. |
 | L293D haptic driver | `D7` / GPIO44 → ENA, `D6` / GPIO43 → ENB, with independent PWM for the two coin motors at separate positions in the wand. VCC1 (pin 16) and VCC2 (pin 8) are both on the nominal 5 V rail with a common ground. IN1 and IN3 are tied to 3.3 V and IN2 and IN4 to ground for fixed direction. |
-| White tip LED | One discrete white LED on `D9` / GPIO8, active high through a series resistor with the cathode to ground. This is the sketch configuration, with physical testing pending. [TipLED](TipLED/TipLED.ino) |
-| Stack LED strip | The sketch expects four WS2812-compatible GRB pixels with data on `D4` / GPIO5 through a level shifter. The physical strip, count, supply, and DIN direction are still to be verified. [StackStrip](StackStrip/StackStrip.ino) |
+| White tip LED | Retired. The tip is now pixel 4 of the stack strip. [TipLED](TipLED/TipLED.ino) remains as an old bench sketch. |
+| Stack LED strip | Five WS2812-compatible GRB pixels cut from the same strip, data on `D4` / GPIO5 through a level shifter. Pixel 0 is the bottom, nearest DIN, and pixel 4 is the tip at the top of the wand. The physical strip, supply, and DIN direction are still to be verified. [StackStrip](StackStrip/StackStrip.ino) |
+| Give button | Optional momentary button on `D9` / GPIO8 to GND, using the internal pull-up. The firmware works without it. |
 | Hall-effect sensor | One Hall sensor on `D10` / GPIO9 reads the magnet inside the hinged cap. It is the sole cap sensor and supersedes the earlier copper-contact proposal. The standalone test logged magnet transitions. Sensor model, supply, output type, and stable open/closed polarity are still to be verified. |
 
 Both L293D supplies measured 5.24 V with the motors idle. Both motors moved

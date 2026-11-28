@@ -4,6 +4,7 @@
 
 #include "../core/stack.h"
 #include "../radio.h"
+#include "audio.h"
 #include "cues.h"
 #include "flow.h"
 #include "haptics.h"
@@ -77,9 +78,10 @@ void handleInput() {
 }
 }  // namespace
 
-// Feedback hook for every cue. Haptics attach here; sound is added in a later phase.
+// Feedback hook for every cue: sound and haptics.
 void playCue(Cue c) {
     Serial.printf("[CUE] %s\n", cueName(c));
+    audioPlay(c);
     const uint32_t now = millis();
     switch (c) {
     case Cue::CaptureWhoosh: hapticsPlay(HapticPattern::CaptureSweep, LampFadeMs + FlightGapMs + TipFadeMs, now); break;
@@ -96,6 +98,7 @@ void setup() {
     delay(250);
     Serial.println("[WAND] Deluminator wand booting");
     Serial.println("[HAPTIC] Ready on D7 (front) / D6 (back). Keep motor power disconnected during uploads (D6 is UART TX at boot).");
+    if (!audioBegin()) Serial.println("[AUDIO] I2S unavailable");
     inputsBegin();
     stripBegin();
     irTxBegin();

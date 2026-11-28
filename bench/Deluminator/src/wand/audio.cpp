@@ -7,6 +7,7 @@
 #include <math.h>
 
 #include "audio.h"
+#include "clips.h"
 
 namespace {
 constexpr uint32_t SampleRate = 48000;
@@ -17,10 +18,27 @@ I2SClass i2s;
 QueueHandle_t cueQueue = nullptr;
 int16_t stereo[BlockFrames][2];
 
-// Task 11 supplies recorded clips; nullptr means generate the cue.
-const int16_t *clipFor(Cue, size_t &frames) {
+// Recorded clip for a cue from clips.h (scripts/pcm_clip.py); nullptr means generate the cue.
+const int16_t *clipFor(Cue c, size_t &frames) {
     frames = 0;
-    return nullptr;
+    switch (c) {
+#ifdef DELUMINATOR_HAS_CLIP_CAPTURE
+    case Cue::CaptureWhoosh: frames = kClipCaptureFrames; return kClipCapture;
+#endif
+#ifdef DELUMINATOR_HAS_CLIP_RELEASE
+    case Cue::ReleaseWhoosh: frames = kClipReleaseFrames; return kClipRelease;
+#endif
+#ifdef DELUMINATOR_HAS_CLIP_AMBIGUOUS
+    case Cue::Ambiguous: frames = kClipAmbiguousFrames; return kClipAmbiguous;
+#endif
+#ifdef DELUMINATOR_HAS_CLIP_EMPTY
+    case Cue::Empty: frames = kClipEmptyFrames; return kClipEmpty;
+#endif
+#ifdef DELUMINATOR_HAS_CLIP_FIZZLE
+    case Cue::Fizzle: frames = kClipFizzleFrames; return kClipFizzle;
+#endif
+    default: return nullptr;
+    }
 }
 
 struct Playback {
@@ -152,15 +170,14 @@ void audioTask(void *) {
             }
             int16_t out = 0;
             if (p.active) {
-                const float s = p.clip ? p.clip[p.pos] * (1.0f / 32768.0f) : generate(p);
+                const float s = p.clip ? p.clip[p.pos] * (1.0f / 32767.0f) : generate(p);
                 const uint32_t left = p.total - 1 - p.pos;
                 float gain = min(1.0f, static_cast<float>(min(p.pos, left)) / FadeFrames);
                 if (p.hasPending && p.rampLeft) {
                     gain *= static_cast<float>(p.rampLeft) / RampFrames;
                     if (--p.rampLeft == 0) p.active = false;
                 }
-                const float scale = p.clip ? 32768.0f : static_cast<float>(AudioPeak);  // clips carry their own level
-                const float v = fmaxf(-32767.0f, fminf(32767.0f, s * gain * scale));
+                const float v = fmaxf(-32767.0f, fminf(32767.0f, s * gain * static_cast<float>(AudioPeak)));
                 out = static_cast<int16_t>(v);
                 if (p.active && ++p.pos >= p.total) {
                     p.active = false;

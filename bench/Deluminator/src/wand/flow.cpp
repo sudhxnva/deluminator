@@ -38,6 +38,9 @@ uint16_t txn = 0;
 // haptics or input polling. Only meaningful while Searching.
 bool attemptDeferred = false;
 uint32_t nextAttemptAt = 0;
+// Choreo lasts until the strip is idle and this time has passed, so a give is not over on the
+// wand while the lamp is still fading in (GiveDelayMs + LampFadeMs after the ACK).
+uint32_t choreoUntil = 0;
 
 // The transaction in flight. Kept from selection until the transfer ends.
 dl::Action action = dl::Action::None;
@@ -255,6 +258,7 @@ void onStartAck(const dl::StartAckMsg &ack, const uint8_t mac[6], uint32_t now) 
         stripTipFade(c, Off, 0, TipFadeMs, now);
         playCue(Cue::ReleaseWhoosh);
     }
+    choreoUntil = now + (action == dl::Action::Capture ? 0 : GiveDelayMs + LampFadeMs);
     setState(WandState::Choreo, "ack ok");
 }
 
@@ -343,7 +347,9 @@ void step(uint32_t now) {
         }
         break;
     case WandState::Choreo:
-        if (!stripBusy()) endTransfer(WandState::Done, "choreography done", now);
+        if (!stripBusy() && static_cast<int32_t>(now - choreoUntil) >= 0) {
+            endTransfer(WandState::Done, "choreography done", now);
+        }
         break;
     default:
         break;

@@ -48,6 +48,7 @@ void settleTip(uint32_t now) {
         Serial.println("[WAND] Side slots full, tip stays");
         return;
     }
+    pendingTake = false;  // a settle supersedes a pending debug take
     stripMoveDown(c, slot, now);
     saveStack();
     Serial.printf("[WAND] Settled tip to slot %u\n", slot);
@@ -78,7 +79,7 @@ void handleInput() {
             stack.clear();
             pendingTake = false;
             storeClear(StackKey);
-            stripTipFade(dl::Rgb{0, 0, 0}, dl::Rgb{0, 0, 0}, 0, 0, now);
+            stripCancel();
             stripShowStack(stack);
             Serial.println("[WAND] Stack reset");
         } else if (c == '+') {
@@ -129,7 +130,7 @@ void loop() {
     handleInput();
     const uint32_t now = millis();
 
-    static bool lastGive = false;
+    static bool lastGive = inputsGiveHeld();
     const CapEvent ev = inputsPollCap(now);
     if (ev == CapEvent::Opened) {
         Serial.println("[CAP] Opened");
@@ -150,6 +151,8 @@ void loop() {
             stripTipFade(c, dl::Rgb{0, 0, 0}, 0, TipFadeMs, now);
             saveStack();
             Serial.println("[WAND] Took tip");
+        } else {
+            Serial.println("[WAND] Take skipped, tip already dark");
         }
     }
 

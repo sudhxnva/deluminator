@@ -14,4 +14,7 @@ void stripTipFade(dl::Rgb from, dl::Rgb to, uint32_t delayMs, uint32_t durationM
 void stripMoveDown(dl::Rgb c, uint8_t toSlot, uint32_t now);   // pixel 4 -> toSlot
 void stripMoveUp(dl::Rgb c, uint8_t fromSlot, uint32_t now);   // fromSlot -> pixel 4
 void stripUpdate(uint32_t now, const dl::LightStack &s);       // stack + active animation overlay
+void stripCancel();  // drop any fade/move; next update redraws from the stack
 bool stripBusy();
+
+// Ownership: a new fade or move replaces any active fade or move (both touch the tip pixel).

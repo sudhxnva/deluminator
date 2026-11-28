@@ -106,6 +106,7 @@ void stripTipFade(dl::Rgb from, dl::Rgb to, uint32_t delayMs, uint32_t durationM
     fadeDelay = delayMs;
     fadeDuration = durationMs;
     fading = true;
+    moving = false;  // single owner of the tip: a new fade ends any move
 }
 
 void stripMoveDown(dl::Rgb c, uint8_t toSlot, uint32_t now) {
@@ -114,6 +115,7 @@ void stripMoveDown(dl::Rgb c, uint8_t toSlot, uint32_t now) {
     moveTo = toSlot;
     moveStart = now;
     moving = true;
+    fading = false;  // a move cancels any fade, the stack is already updated
 }
 
 void stripMoveUp(dl::Rgb c, uint8_t fromSlot, uint32_t now) {
@@ -122,6 +124,13 @@ void stripMoveUp(dl::Rgb c, uint8_t fromSlot, uint32_t now) {
     moveTo = TipPixel;
     moveStart = now;
     moving = true;
+    fading = false;  // a move cancels any fade, the stack is already updated
+}
+
+void stripCancel() {
+    fading = false;
+    moving = false;
+    haveShown = false;  // next update redraws from the stack
 }
 
 void stripUpdate(uint32_t now, const dl::LightStack &s) { render(now, s, false); }

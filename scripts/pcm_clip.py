@@ -52,10 +52,17 @@ def decode(path, ffmpeg="ffmpeg"):
         [ffmpeg, "-v", "error", "-i", str(path), "-ac", "1", "-ar", str(SAMPLE_RATE), "-f", "s16le", "-"],
         capture_output=True, check=True)
     samples = array.array("h")
-    samples.frombytes(result.stdout)
+    samples.frombytes(result.stdout[:len(result.stdout) // 2 * 2])
     if sys.byteorder == "big":
         samples.byteswap()
+    if not samples:
+        raise ValueError(f"{path}: ffmpeg decoded no audio")
     return samples.tolist()
+
+
+def fail(message):
+    print(f"error: {message}", file=sys.stderr)
+    sys.exit(1)
 
 
 def main(argv=None):
@@ -64,8 +71,16 @@ def main(argv=None):
     for cue in CUES:
         parser.add_argument(f"--{cue}", type=Path, help=f"sound file for the {cue} cue")
     args = parser.parse_args(argv)
-    clips = {cue: decode(getattr(args, cue)) for cue in CUES if getattr(args, cue)}
-    text = render_header(clips)
+    try:
+        clips = {cue: decode(getattr(args, cue)) for cue in CUES if getattr(args, cue)}
+        text = render_header(clips)
+    except FileNotFoundError:
+        fail("ffmpeg not found; install it and make sure it is on PATH")
+    except subprocess.CalledProcessError as e:
+        detail = (e.stderr or b"").decode("utf-8", "replace").strip()
+        fail(f"ffmpeg failed (exit {e.returncode})" + (f": {detail}" if detail else ""))
+    except ValueError as e:
+        fail(str(e))
     args.out.write_text(text, encoding="utf-8")
     print(f"wrote {args.out} ({', '.join(f'{c}: {len(s)} frames' for c, s in clips.items()) or 'no clips'})")
 

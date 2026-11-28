@@ -81,7 +81,7 @@ constexpr uint32_t HelloQuietJitterMs = 20;  // minimum slack over a one-frame g
 constexpr uint32_t HelloRadioMarginMs = 80;  // minimum slack for the HELLO to reach the wand
 constexpr uint8_t FrameMargin = 2;
 constexpr uint32_t AckTimeoutMs = 40;
-constexpr uint8_t MaxStartTries = 5;
+constexpr uint8_t MaxStartTries = 15;  // 15 x 40 ms = 600 ms, longer than a lamp's NVS save before it acks
 constexpr uint32_t DebounceMs = 50;
 constexpr uint32_t CueRepeatMs = 2000;
 constexpr uint32_t LampFadeMs = 600;

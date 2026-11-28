@@ -143,3 +143,37 @@ void test_debounce_ignores_bounce() {
     CHECK(d.state());
     CHECK(!d.update(true, 200));
 }
+
+static dl::LightStack sampleStack() {
+    dl::LightStack s;
+    uint8_t slot;
+    s.capture(kA);
+    s.settle(slot);
+    s.capture(kB);
+    s.settle(slot);
+    s.capture(kC);
+    return s;
+}
+
+static void checkSampleUnchanged(const dl::LightStack &t) {
+    CHECK(t.sideCount() == 2);
+    CHECK(t.side(0) == kA);
+    CHECK(t.side(1) == kB);
+    CHECK(t.tipLit() && t.tip() == kC);
+}
+
+void test_stack_record_bad_version() {
+    dl::LightStack t = sampleStack();
+    dl::StackRecord r = sampleStack().toRecord();
+    r.version = 0;
+    CHECK(!t.fromRecord(r));
+    checkSampleUnchanged(t);
+}
+
+void test_stack_record_bad_count() {
+    dl::LightStack t = sampleStack();
+    dl::StackRecord r = sampleStack().toRecord();
+    r.sideCount = 5;
+    CHECK(!t.fromRecord(r));
+    checkSampleUnchanged(t);
+}

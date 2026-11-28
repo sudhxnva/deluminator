@@ -17,6 +17,20 @@ void test_stack_capture_rejected_when_tip_lit();
 void test_stack_record_round_trip();
 void test_decide_table();
 void test_debounce_ignores_bounce();
+void test_collector_counts_and_weakest();
+void test_collector_ignores_reported_session();
+void test_collector_new_session_replaces();
+void test_lamp_capture_then_duplicate();
+void test_lamp_release_and_merge();
+void test_lamp_rejects_mismatch();
+void test_lamp_rejects_invalid_action();
+void test_lamp_duplicate_rejection_repeats();
+void test_lamp_duplicate_after_restore();
+void test_lamp_reset_forgets_txn();
+void test_lamp_record_bad_version();
+void test_lamp_hello_uses_state();
+void test_stack_record_bad_version();
+void test_stack_record_bad_count();
 
 int main() {
     test_ir_round_trip();
@@ -36,6 +50,20 @@ int main() {
     test_stack_record_round_trip();
     test_decide_table();
     test_debounce_ignores_bounce();
+    test_collector_counts_and_weakest();
+    test_collector_ignores_reported_session();
+    test_collector_new_session_replaces();
+    test_lamp_capture_then_duplicate();
+    test_lamp_release_and_merge();
+    test_lamp_rejects_mismatch();
+    test_lamp_rejects_invalid_action();
+    test_lamp_duplicate_rejection_repeats();
+    test_lamp_duplicate_after_restore();
+    test_lamp_reset_forgets_txn();
+    test_lamp_record_bad_version();
+    test_lamp_hello_uses_state();
+    test_stack_record_bad_version();
+    test_stack_record_bad_count();
     printf("deluminator core: ok\n");
     return 0;
 }

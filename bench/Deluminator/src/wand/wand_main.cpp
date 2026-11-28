@@ -20,7 +20,6 @@ bool giveSimHeld = false;
 uint8_t debugIndex = 0;
 dl::Selector selector(FrameMargin);
 bool trial = false;
-bool radioOk = false;
 
 void startAttempt(uint32_t now) {
     attemptStart(now);
@@ -44,9 +43,20 @@ void logTrial() {
 void drainRadio() {
     RadioPacket p;
     while (radioReceive(p)) {
-        dl::HelloMsg hello;
-        if (!attemptOpen() || !dl::parseMsg(p.data, p.len, hello)) continue;
-        if (selector.add(hello, p.mac)) radioEnsurePeer(p.mac);
+        dl::MsgType type;
+        if (!dl::peekType(p.data, p.len, type)) continue;
+        switch (type) {
+        case dl::MsgType::Hello: {
+            dl::HelloMsg hello;
+            if (attemptOpen() && dl::parseMsg(p.data, p.len, hello) && selector.add(hello, p.mac)) {
+                radioEnsurePeer(p.mac);
+            }
+            break;
+        }
+        // Task 8: case dl::MsgType::StartAck handled here.
+        default:
+            break;
+        }
     }
 }
 
@@ -161,8 +171,7 @@ void setup() {
     inputsBegin();
     stripBegin();
     irTxBegin();
-    radioOk = radioBegin();
-    if (!radioOk) Serial.println("[WAND] Warning: radio failed, running without it");
+    if (!radioBegin()) Serial.println("[WAND] Warning: radio failed, running without it");
     dl::StackRecord rec;
     if (storeLoad(StackKey, rec) && stack.fromRecord(rec)) {
         Serial.printf("[WAND] Restored stack with %u lights\n", stack.count());
@@ -207,12 +216,8 @@ void loop() {
     }
 
     drainRadio();
-    if (attemptPoll(now) && trial) {
-        logTrial();
-        startAttempt(millis());
-    } else if (attemptOpen() == false && trial) {
-        startAttempt(millis());
-    }
+    if (attemptPoll(now) && trial) logTrial();
+    if (trial && !attemptOpen()) startAttempt(millis());
 
     stripSearchPulse(inputsCapOpen());
     stripUpdate(now, stack);

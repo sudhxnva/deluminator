@@ -16,7 +16,8 @@ constexpr uint8_t DiscoveryLevel = 0;
 bool windowOpen = false;
 uint16_t session = 0;
 uint8_t sent = 0;
-uint32_t lastSendMs = 0;
+uint32_t lastStartMs = 0;
+uint32_t lastEndMs = 0;
 
 void sendFrame() {
     const uint32_t frame = dl::encodeIrFrame(session, DiscoveryLevel);
@@ -25,31 +26,35 @@ void sendFrame() {
 }
 }  // namespace
 
-void irTxBegin() { IrSender.begin(IrTxPin); }
+void irTxBegin() {
+    IrSender.begin(IrTxPin);
+    // Seed once; later attempts count up so a session never repeats back to back.
+    session = static_cast<uint16_t>(esp_random() & 0x0FFF);
+    if (session == 0) session = 1;
+}
 
-void attemptStart(uint32_t now) {
-    uint16_t s = static_cast<uint16_t>(esp_random() & 0x0FFF);
-    if (s == 0) s = 1;
-    session = s;
+// Frame spacing is start-to-start (FrameIntervalMs); the reply window runs from the end of the last send.
+static void sendTimed() {
+    lastStartMs = millis();
+    sendFrame();
+    lastEndMs = millis();
+    ++sent;
+}
+
+void attemptStart(uint32_t) {
+    session = dl::nextSession(session);
     sent = 0;
     windowOpen = true;
-    sendFrame();
-    sent = 1;
-    lastSendMs = millis();
-    (void)now;
+    sendTimed();
 }
 
 bool attemptPoll(uint32_t now) {
     if (!windowOpen) return false;
     if (sent < FrameCount) {
-        if (now - lastSendMs >= FrameIntervalMs) {
-            sendFrame();
-            ++sent;
-            lastSendMs = millis();
-        }
+        if (now - lastStartMs >= FrameIntervalMs) sendTimed();
         return false;
     }
-    if (now - lastSendMs >= ReplyWindowMs) {
+    if (now - lastEndMs >= ReplyWindowMs) {
         windowOpen = false;
         return true;
     }

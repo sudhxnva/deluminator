@@ -1,0 +1,102 @@
+#pragma once
+
+#include <Arduino.h>
+
+#include "src/core/color.h"
+
+// Role is chosen by board: XIAO ESP32-S3 is the wand; ESP32-C3 and classic ESP32 are lamps.
+#if defined(ARDUINO_XIAO_ESP32S3)
+#define DELUMINATOR_WAND
+#elif CONFIG_IDF_TARGET_ESP32C3 || CONFIG_IDF_TARGET_ESP32
+#define DELUMINATOR_LAMP
+#else
+#error "Select XIAO_ESP32S3, ESP32C3 Dev Module, or ESP32 Dev Module."
+#endif
+
+// C3s use IDs 1-3, and the classic ESP32 uses ID 4. Set per board before uploading.
+#ifdef DELUMINATOR_LAMP
+#ifndef DELUMINATOR_LAMP_ID
+#if CONFIG_IDF_TARGET_ESP32
+#define DELUMINATOR_LAMP_ID 4
+#else
+#define DELUMINATOR_LAMP_ID 1
+#endif
+#endif
+#if CONFIG_IDF_TARGET_ESP32
+static_assert(DELUMINATOR_LAMP_ID == 4, "Assign the classic ESP32 ID 4");
+#else
+static_assert(DELUMINATOR_LAMP_ID >= 1 && DELUMINATOR_LAMP_ID <= 3, "Assign this C3 an ID from 1 to 3");
+#endif
+#if DELUMINATOR_LAMP_ID == 2 && !defined(RADIO_TX_POWER)
+// The existing Lamp 02 board was verified with Wi-Fi TX power of 8.5 dBm.
+#define RADIO_TX_POWER 34
+#endif
+#endif
+
+// Update this station MAC if the XIAO wand board changes.
+constexpr uint8_t ControllerMac[] = {0x44, 0xBD, 0x8D, 0x70, 0xD8, 0x34};
+constexpr uint8_t RadioChannel = 1;
+
+// IR (NEC timing, 38 kHz, 30% duty)
+#ifndef IR_SEND_DUTY_CYCLE_PERCENT
+#define IR_SEND_DUTY_CYCLE_PERCENT 30
+#endif
+constexpr uint8_t CarrierKHz = 38;
+
+// Pins
+#ifdef DELUMINATOR_WAND
+constexpr uint8_t StripPin = D4;        // 5 pixels: 0-3 side (0 = bottom), 4 = tip
+constexpr uint8_t StripPixels = 5;
+constexpr uint8_t IrTxPin = D8;
+constexpr uint8_t HallPin = D10;
+constexpr uint8_t GiveButtonPin = D9;   // to GND, internal pull-up
+constexpr uint8_t FrontMotorPin = D7;   // haptics ENA
+constexpr uint8_t BackMotorPin = D6;    // haptics ENB
+constexpr uint8_t I2sBclkPin = D2;
+constexpr uint8_t I2sWsPin = D1;
+constexpr uint8_t I2sDoutPin = D0;
+#endif
+#ifdef DELUMINATOR_LAMP
+constexpr uint8_t RingPixels = 12;      // WS2812, GRB
+#if CONFIG_IDF_TARGET_ESP32
+constexpr uint8_t IrRxPin = 15;
+constexpr uint8_t RingPin = 4;
+#else
+constexpr uint8_t IrRxPin = 4;
+constexpr uint8_t RingPin = 0;
+#endif
+#endif
+
+// Timing
+constexpr uint8_t FrameCount = 5;
+constexpr uint32_t FrameIntervalMs = 85;
+constexpr uint32_t ReplyWindowMs = 250;  // after the last frame
+constexpr uint32_t HelloQuietMs = 150;
+constexpr uint8_t FrameMargin = 2;
+constexpr uint32_t AckTimeoutMs = 40;
+constexpr uint8_t MaxStartTries = 5;
+constexpr uint32_t DebounceMs = 50;
+constexpr uint32_t CueRepeatMs = 2000;
+constexpr uint32_t LampFadeMs = 600;
+constexpr uint32_t FlightGapMs = 200;
+constexpr uint32_t TipFadeMs = 400;
+constexpr uint32_t GiveDelayMs = TipFadeMs + FlightGapMs;
+constexpr uint32_t MoveStepMs = 120;
+
+// Brightness and wand hardware
+constexpr uint8_t StripBrightness = 40;
+constexpr uint8_t RingBrightness = 60;
+constexpr uint8_t CapOpenLevel = HIGH;  // unverified: confirm Hall polarity on the bench
+
+// Default colors indexed by lamp ID (index 0 unused).
+constexpr dl::Rgb DefaultColors[] = {
+    {0, 0, 0},      // wand
+    {255, 0, 0},    // Lamp 01 red
+    {0, 255, 0},    // Lamp 02 green
+    {0, 0, 255},    // Lamp 03 blue
+    {255, 120, 0},  // Lamp 04 amber
+};
+
+static_assert(CarrierKHz == 36 || CarrierKHz == 38, "Use a 36 or 38 kHz carrier");
+static_assert(IR_SEND_DUTY_CYCLE_PERCENT >= 10 && IR_SEND_DUTY_CYCLE_PERCENT <= 50,
+              "Use a carrier duty cycle between 10 and 50 percent");

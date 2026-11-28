@@ -49,7 +49,8 @@ Compile all three with `make deluminator-compile`. Install **Adafruit NeoPixel 1
 2. For each C3, set `DELUMINATOR_LAMP_ID` (1, 2 or 3) near the top of Config.h
    (or define it before the include) and upload. Label the board. Lamp 02 keeps
    `RADIO_TX_POWER 34`. The classic ESP32 is fixed at ID 4.
-3. Reupload every lamp (and the wand if the MAC was wrong) after changing the MAC.
+3. After setting `ControllerMac`, upload every lamp again: lamps always need it. Upload the
+   wand again only if the wand board changed.
 4. Defaults after reset: Lamp 01 red, 02 green, 03 blue, 04 amber, all lit, wand empty.
 
 ### Serial commands (115200 baud, send `?`)
@@ -66,8 +67,8 @@ starts a new opening. Use `R` to reset the demo.
 ### Frame-count trial
 
 1. Place the lamps at demo spacing, powered, with the cap closed.
-2. Aim at one lamp and send `t` on the wand (it refuses unless the cap is closed). The
-   wand repeats attempts on its own, and each logs per-lamp frames heard (`f=`) and the
+2. Aim at one lamp and send `t` on the wand. It is accepted only while the state machine is
+   `Closed` or `Done` (after a finished transfer); `s` shows the state. The wand repeats attempts on its own, and each logs per-lamp frames heard (`f=`) and the
    result. Aim for about 10 attempts per lamp, then re-aim and repeat for each lamp.
 3. Send `x` to stop. Save the Serial Monitor log under `artifacts/bench/runs/`.
 4. Write a dated report in [results/](results/README.md) with spacing, tube, settings

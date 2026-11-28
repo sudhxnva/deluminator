@@ -54,7 +54,7 @@ closed Hall levels on D10 / GPIO9 and for closing the cap mid-search.
 
 ## Deluminator firmware decisions
 
-Recorded November 27–28, 2026. Hardware: XIAO ESP32-S3 wand, three ESP32-C3
+Recorded November 27, 2026. Hardware: XIAO ESP32-S3 wand, three ESP32-C3
 SuperMini lamps and one Elegoo classic ESP32 lamp. Verification for every entry
 below: compile and host tests only; bench verification pending. Design:
 [interaction spec](superpowers/specs/2026-11-27-deluminator-interaction-design.md).

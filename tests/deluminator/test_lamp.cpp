@@ -22,7 +22,7 @@ static dl::StartMsg startMsg(uint16_t txn, Action a, uint8_t expectLit, Rgb colo
 }
 
 void test_collector_counts_and_weakest() {
-    dl::HelloCollector c(150);
+    dl::HelloCollector c(150, 5);
     uint16_t s = 0;
     uint8_t frames = 0, weakest = 0;
     c.onFrame(7, 3, 0);
@@ -35,7 +35,7 @@ void test_collector_counts_and_weakest() {
 }
 
 void test_collector_ignores_reported_session() {
-    dl::HelloCollector c(150);
+    dl::HelloCollector c(150, 5);
     uint16_t s = 0;
     uint8_t frames = 0, weakest = 0;
     c.onFrame(7, 3, 0);
@@ -45,13 +45,43 @@ void test_collector_ignores_reported_session() {
 }
 
 void test_collector_new_session_replaces() {
-    dl::HelloCollector c(150);
+    dl::HelloCollector c(150, 5);
     uint16_t s = 0;
     uint8_t frames = 0, weakest = 0;
     c.onFrame(8, 4, 0);
     c.onFrame(9, 2, 50);
     CHECK(c.poll(200, s, frames, weakest));
     CHECK(s == 9 && frames == 1 && weakest == 2);
+}
+
+void test_collector_tolerates_missed_frame() {
+    // Frame at 170 ms is missed: a 170 ms gap must not end the burst early.
+    dl::HelloCollector c(200, 5);
+    uint16_t s = 0;
+    uint8_t frames = 0, weakest = 0;
+    c.onFrame(5, 0, 0);
+    c.onFrame(5, 0, 85);
+    CHECK(!c.poll(254, s, frames, weakest));
+    c.onFrame(5, 0, 255);
+    c.onFrame(5, 0, 340);
+    CHECK(!c.poll(539, s, frames, weakest));
+    CHECK(c.poll(540, s, frames, weakest));
+    CHECK(s == 5 && frames == 4 && weakest == 0);
+    c.onFrame(5, 0, 600);
+    CHECK(!c.poll(900, s, frames, weakest));
+}
+
+void test_collector_reports_early_at_frame_count() {
+    dl::HelloCollector c(200, 5);
+    uint16_t s = 0;
+    uint8_t frames = 0, weakest = 0;
+    for (uint32_t i = 0; i < 4; i++) c.onFrame(6, 2, i * 85);
+    CHECK(!c.poll(340, s, frames, weakest));
+    c.onFrame(6, 1, 340);
+    CHECK(c.poll(340, s, frames, weakest));
+    CHECK(s == 6 && frames == 5 && weakest == 1);
+    c.onFrame(6, 0, 425);  // a late duplicate of the same session is ignored
+    CHECK(!c.poll(700, s, frames, weakest));
 }
 
 void test_lamp_capture_then_duplicate() {

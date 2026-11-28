@@ -14,10 +14,11 @@ struct LampState {
     Rgb color;
 };
 
-// Collects IR frames of one session and reports once the burst has gone quiet.
+// Collects IR frames of one session and reports once the burst has gone quiet, or as soon as
+// every expected frame has arrived.
 class HelloCollector {
 public:
-    explicit HelloCollector(uint32_t quietMs) : quietMs_(quietMs) {}
+    HelloCollector(uint32_t quietMs, uint8_t expectedFrames) : quietMs_(quietMs), expected_(expectedFrames) {}
 
     void onFrame(uint16_t session, uint8_t level, uint32_t now) {
         if (session == reported_) return;
@@ -33,7 +34,9 @@ public:
     }
 
     bool poll(uint32_t now, uint16_t &session, uint8_t &framesHeard, uint8_t &weakestLevel) {
-        if (!active_ || static_cast<uint32_t>(now - last_) < quietMs_) return false;
+        if (!active_) return false;
+        const bool complete = expected_ != 0 && frames_ >= expected_;
+        if (!complete && static_cast<uint32_t>(now - last_) < quietMs_) return false;
         session = session_;
         framesHeard = frames_;
         weakestLevel = weakest_;
@@ -44,6 +47,7 @@ public:
 
 private:
     uint32_t quietMs_;
+    uint8_t expected_;
     bool active_ = false;
     uint16_t session_ = 0;
     uint16_t reported_ = 0;

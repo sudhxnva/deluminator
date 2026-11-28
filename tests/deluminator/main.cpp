@@ -20,6 +20,8 @@ void test_debounce_ignores_bounce();
 void test_collector_counts_and_weakest();
 void test_collector_ignores_reported_session();
 void test_collector_new_session_replaces();
+void test_collector_tolerates_missed_frame();
+void test_collector_reports_early_at_frame_count();
 void test_lamp_capture_then_duplicate();
 void test_lamp_release_and_merge();
 void test_lamp_rejects_mismatch();
@@ -63,6 +65,8 @@ int main() {
     test_collector_counts_and_weakest();
     test_collector_ignores_reported_session();
     test_collector_new_session_replaces();
+    test_collector_tolerates_missed_frame();
+    test_collector_reports_early_at_frame_count();
     test_lamp_capture_then_duplicate();
     test_lamp_release_and_merge();
     test_lamp_rejects_mismatch();

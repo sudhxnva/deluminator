@@ -70,9 +70,15 @@ constexpr uint8_t RingPin = 0;
 
 // Timing
 constexpr uint8_t FrameCount = 5;
-constexpr uint32_t FrameIntervalMs = 85;
-constexpr uint32_t ReplyWindowMs = 250;  // after the last frame
-constexpr uint32_t HelloQuietMs = 150;
+constexpr uint32_t FrameIntervalMs = 85;  // start to start; one NEC frame takes about 68 ms
+// A lamp sends HELLO once all FrameCount frames arrive, or after HelloQuietMs with no frame.
+// The quiet time must bridge one missed frame (a gap of two intervals) plus loop jitter.
+constexpr uint32_t HelloQuietMs = 200;
+// The wand's reply window, from the end of the last frame. Worst case is a lamp that missed an
+// earlier frame, heard the last one, and then waits HelloQuietMs before its HELLO goes out.
+constexpr uint32_t ReplyWindowMs = 290;
+constexpr uint32_t HelloQuietJitterMs = 20;  // minimum slack over a one-frame gap
+constexpr uint32_t HelloRadioMarginMs = 80;  // minimum slack for the HELLO to reach the wand
 constexpr uint8_t FrameMargin = 2;
 constexpr uint32_t AckTimeoutMs = 40;
 constexpr uint8_t MaxStartTries = 5;
@@ -103,3 +109,7 @@ constexpr dl::Rgb DefaultColors[] = {
 static_assert(CarrierKHz == 36 || CarrierKHz == 38, "Use a 36 or 38 kHz carrier");
 static_assert(IR_SEND_DUTY_CYCLE_PERCENT >= 10 && IR_SEND_DUTY_CYCLE_PERCENT <= 50,
               "Use a carrier duty cycle between 10 and 50 percent");
+static_assert(HelloQuietMs >= 2 * FrameIntervalMs + HelloQuietJitterMs,
+              "HelloQuietMs must bridge one missed IR frame");
+static_assert(ReplyWindowMs >= HelloQuietMs + HelloRadioMarginMs,
+              "ReplyWindowMs must outlast a lamp's quiet time plus the HELLO round trip");

@@ -13,7 +13,7 @@ namespace {
 constexpr const char *LampKey = "lamp";
 
 dl::LampController lamp(DELUMINATOR_LAMP_ID, dl::LampState{true, DefaultColors[DELUMINATOR_LAMP_ID]});
-dl::HelloCollector collector(HelloQuietMs);
+dl::HelloCollector collector(HelloQuietMs, FrameCount);
 bool radioReady = false;
 
 dl::Rgb outputColor(const dl::LampState &s) { return s.lit ? s.color : dl::Rgb{0, 0, 0}; }

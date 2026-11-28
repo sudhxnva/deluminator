@@ -85,6 +85,8 @@ tests, the lamps can use USB wall power while the wand stays on the laptop.
 
 The lamp-side LED sketch expects 12 WS2812-compatible GRB pixels, with
 DIN on GPIO0 for the C3 SuperMini or D0 / GPIO2 for a XIAO ESP32-C3.
+The Deluminator lamp firmware puts Lamp 04's ring data on D4 / GPIO4, because
+GPIO5 is a strapping pin.
 [LampRing sketch](LampRing/LampRing.ino)
 
 The wand uses [IRBasic](IRBasic/IRBasic.ino) for IR tests. The measured range

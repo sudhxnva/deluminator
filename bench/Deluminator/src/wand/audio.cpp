@@ -29,13 +29,24 @@ struct Playback {
     uint32_t pos = 0;
     uint32_t total = 0;
     const int16_t *clip = nullptr;
-    float phase = 0;  // tone phase in cycles
-    float lp = 0;     // low-pass state
+    float phase = 0;      // tone phase in cycles
+    float lp = 0;         // low-pass state
+    float lpA = 0;        // low-pass coefficient for the current block
+    float lpGain = 0;     // output normalisation for the current block
     uint32_t rng = 0x12345678u;
+    uint32_t rampLeft = 0;  // frames left in the click-free ramp-out of a replaced cue
+    bool hasPending = false;
+    Cue pending = Cue::Empty;
 };
+
+constexpr uint32_t RampFrames = SampleRate / 100;  // 10 ms
+// Whoosh target level as output standard deviation; with the sine envelope the peaks
+// sit near 1.0 and the hard clamp to +-1 keeps them at or below AudioPeak.
+constexpr float WhooshStd = 0.3f;
 
 uint32_t msFrames(uint32_t ms) { return SampleRate / 1000 * ms; }
 
+// Uniform white noise in [-1, 1), variance 1/3.
 float noise(uint32_t &s) {
     s ^= s << 13;
     s ^= s >> 17;
@@ -65,18 +76,28 @@ void start(Playback &p, Cue c) {
     }
 }
 
+// Once per block: the expensive transcendental math for the whoosh sweep.
+// One-pole y += a(x - y) on white noise of variance 1/3 has output variance (1/3) * a / (2 - a),
+// so scaling by WhooshStd * sqrt(3) * sqrt((2 - a) / a) gives constant output std across the sweep.
+void prepareBlock(Playback &p) {
+    if (!p.active || p.clip) return;
+    if (p.cue != Cue::CaptureWhoosh && p.cue != Cue::ReleaseWhoosh) return;
+    const float t = static_cast<float>(p.pos) / static_cast<float>(p.total);
+    const float u = p.cue == Cue::CaptureWhoosh ? t : 1.0f - t;
+    const float cutoff = 4000.0f * powf(300.0f / 4000.0f, u);
+    p.lpA = 1.0f - expf(-2.0f * static_cast<float>(M_PI) * cutoff / SampleRate);
+    p.lpGain = WhooshStd * sqrtf(3.0f) * sqrtf((2.0f - p.lpA) / p.lpA);
+}
+
 // Next mono sample in [-1, 1] before the fade and peak scaling.
 float generate(Playback &p) {
     const float t = static_cast<float>(p.pos) / static_cast<float>(p.total);  // 0..1
     switch (p.cue) {
     case Cue::CaptureWhoosh:
     case Cue::ReleaseWhoosh: {
-        const float u = p.cue == Cue::CaptureWhoosh ? t : 1.0f - t;
-        const float cutoff = 4000.0f * powf(300.0f / 4000.0f, u);
-        const float a = 1.0f - expf(-2.0f * static_cast<float>(M_PI) * cutoff / SampleRate);
-        p.lp += a * (noise(p.rng) - p.lp);
+        p.lp += p.lpA * (noise(p.rng) - p.lp);
         const float env = sinf(static_cast<float>(M_PI) * t);  // rise then fall
-        return p.lp * env * 3.0f;                              // low-pass cuts level; make up gain
+        return fmaxf(-1.0f, fminf(1.0f, p.lp * p.lpGain * env));
     }
     case Cue::Ambiguous: {
         const uint32_t third = p.total / 3;
@@ -103,31 +124,61 @@ float generate(Playback &p) {
 
 void audioTask(void *) {
     Playback p;
+    const uint32_t bootMs = millis();
+    bool stackLogged = false;
+    uint32_t lastShortLogMs = 0;
+    bool shortLogged = false;
     for (;;) {
         Cue next;
-        while (xQueueReceive(cueQueue, &next, 0) == pdTRUE) start(p, next);  // latest wins
+        while (xQueueReceive(cueQueue, &next, 0) == pdTRUE) {  // latest wins
+            if (p.active) {
+                if (!p.hasPending) p.rampLeft = min<uint32_t>(RampFrames, p.total - p.pos);
+                p.hasPending = true;
+                p.pending = next;
+            } else {
+                start(p, next);
+            }
+        }
+        prepareBlock(p);
 
         for (auto &frame : stereo) {
+            if (p.hasPending && !p.active) {  // old cue ended or finished ramping out
+                p.hasPending = false;
+                p.rampLeft = 0;
+                start(p, p.pending);
+                prepareBlock(p);
+            }
             int16_t out = 0;
             if (p.active) {
-                float s;
-                if (p.clip) {
-                    s = p.clip[p.pos] * (1.0f / 32768.0f);
-                } else {
-                    s = generate(p);
-                }
+                const float s = p.clip ? p.clip[p.pos] * (1.0f / 32768.0f) : generate(p);
                 const uint32_t left = p.total - 1 - p.pos;
-                const float fade = min(1.0f, static_cast<float>(min(p.pos, left)) / FadeFrames);
-                float v = s * fade * static_cast<float>(AudioPeak);
-                if (p.clip) v = s * fade * 32768.0f;  // clips carry their own level
-                v = fmaxf(-32767.0f, fminf(32767.0f, v));
+                float gain = min(1.0f, static_cast<float>(min(p.pos, left)) / FadeFrames);
+                if (p.hasPending && p.rampLeft) {
+                    gain *= static_cast<float>(p.rampLeft) / RampFrames;
+                    if (--p.rampLeft == 0) p.active = false;
+                }
+                const float scale = p.clip ? 32768.0f : static_cast<float>(AudioPeak);  // clips carry their own level
+                const float v = fmaxf(-32767.0f, fminf(32767.0f, s * gain * scale));
                 out = static_cast<int16_t>(v);
-                if (++p.pos >= p.total) p.active = false;
+                if (p.active && ++p.pos >= p.total) p.active = false;
             }
             frame[0] = frame[1] = out;
         }
-        if (i2s.write(reinterpret_cast<uint8_t *>(stereo), sizeof(stereo)) != sizeof(stereo)) {
-            vTaskDelay(1);  // timed out: do not spin the core
+        const size_t wrote = i2s.write(reinterpret_cast<uint8_t *>(stereo), sizeof(stereo));
+        if (wrote != sizeof(stereo)) {
+            const uint32_t now = millis();
+            if (!shortLogged || now - lastShortLogMs >= 2000) {
+                shortLogged = true;
+                lastShortLogMs = now;
+                Serial.printf("[AUDIO] write short (%u of %u bytes)\n", static_cast<unsigned>(wrote),
+                              static_cast<unsigned>(sizeof(stereo)));
+            }
+            vTaskDelay(1);  // do not spin the core
+        }
+        if (!stackLogged && millis() - bootMs >= 2000) {
+            stackLogged = true;
+            Serial.printf("[AUDIO] stack high-water mark %u bytes free\n",
+                          static_cast<unsigned>(uxTaskGetStackHighWaterMark(nullptr)));
         }
     }
 }
@@ -138,8 +189,18 @@ bool audioBegin() {
     if (!cueQueue) return false;
     i2s.setPins(I2sBclkPin, I2sWsPin, I2sDoutPin);
     i2s.setTimeout(20);
-    if (!i2s.begin(I2S_MODE_STD, SampleRate, I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_STEREO)) return false;
-    return xTaskCreatePinnedToCore(audioTask, "audio", 4096, nullptr, 2, nullptr, 0) == pdPASS;
+    if (!i2s.begin(I2S_MODE_STD, SampleRate, I2S_DATA_BIT_WIDTH_16BIT, I2S_SLOT_MODE_STEREO)) {
+        vQueueDelete(cueQueue);
+        cueQueue = nullptr;
+        return false;
+    }
+    if (xTaskCreatePinnedToCore(audioTask, "audio", 4096, nullptr, 2, nullptr, 0) != pdPASS) {
+        i2s.end();
+        vQueueDelete(cueQueue);
+        cueQueue = nullptr;
+        return false;
+    }
+    return true;
 }
 
 void audioPlay(Cue c) {

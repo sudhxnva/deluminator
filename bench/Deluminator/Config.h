@@ -84,6 +84,7 @@ constexpr uint32_t AckTimeoutMs = 40;
 constexpr uint8_t MaxStartTries = 15;  // 15 x 40 ms = 600 ms, longer than a lamp's NVS save before it acks
 constexpr uint32_t DebounceMs = 50;
 constexpr uint32_t CueRepeatMs = 2000;
+constexpr uint32_t CueCooldownMs = 400;  // no blocking IR burst while a no-op cue plays
 constexpr uint32_t LampFadeMs = 600;
 constexpr uint32_t FlightGapMs = 200;
 constexpr uint32_t TipFadeMs = 400;

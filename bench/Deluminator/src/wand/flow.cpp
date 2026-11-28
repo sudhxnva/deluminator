@@ -34,6 +34,10 @@ bool reopenPending = false; // and opened again before the transfer finished
 bool reopenGive = false;
 bool trial = false;
 uint16_t txn = 0;
+// After a no-op cue the next attempt waits so its blocking IR sends do not stall the cue's
+// haptics or input polling. Only meaningful while Searching.
+bool attemptDeferred = false;
+uint32_t nextAttemptAt = 0;
 
 // The transaction in flight. Kept from selection until the transfer ends.
 dl::Action action = dl::Action::None;
@@ -86,8 +90,11 @@ void settleTip(uint32_t now) {
     Serial.printf("[WAND] Settled tip to slot %u\n", slot);
 }
 
-void cueLimited(Cue c, uint32_t now) {
-    if (limiter.allow(static_cast<uint8_t>(c), now)) playCue(c);
+// Returns true if the cue actually played.
+bool cueLimited(Cue c, uint32_t now) {
+    if (!limiter.allow(static_cast<uint8_t>(c), now)) return false;
+    playCue(c);
+    return true;
 }
 
 void warnDuplicateId() {
@@ -97,14 +104,26 @@ void warnDuplicateId() {
 }
 
 void startAttempt(uint32_t now) {
+    attemptDeferred = false;
     attemptStart(now);
     selector.begin(attemptSession());
+}
+
+// Starts the next attempt now, or after CueCooldownMs when a cue just played.
+void nextAttempt(bool cuePlayed, uint32_t now) {
+    if (!cuePlayed) {
+        startAttempt(now);
+        return;
+    }
+    attemptDeferred = true;
+    nextAttemptAt = now + CueCooldownMs;
 }
 
 void beginOpening(bool give, const char *reason, uint32_t now) {
     giveHeld = give;
     limiter.reset();
     closePending = reopenPending = false;
+    attemptDeferred = false;
     action = dl::Action::None;
     setState(WandState::Searching, reason);
     Serial.printf("[WAND] Give %s for this opening\n", giveHeld ? "held" : "not held");
@@ -114,11 +133,13 @@ void beginOpening(bool give, const char *reason, uint32_t now) {
 void enterClosed(const char *reason, uint32_t now) {
     setState(WandState::Closed, reason);
     action = dl::Action::None;
+    attemptDeferred = false;
     settleTip(now);
 }
 
 // Ends AwaitAck or Choreo: a close that arrived meanwhile wins, then a reopen starts a new opening.
-void endTransfer(WandState next, const char *reason, uint32_t now) {
+// cuePlayed delays the next attempt by CueCooldownMs when returning to Searching.
+void endTransfer(WandState next, const char *reason, uint32_t now, bool cuePlayed = false) {
     if (closePending) {
         closePending = false;
         enterClosed(reason, now);
@@ -131,7 +152,7 @@ void endTransfer(WandState next, const char *reason, uint32_t now) {
     if (next == WandState::Searching) {
         action = dl::Action::None;
         setState(WandState::Searching, reason);
-        startAttempt(now);
+        nextAttempt(cuePlayed, now);
     } else {
         setState(next, reason);
     }
@@ -153,11 +174,12 @@ void sendStart(const char *reason, uint32_t now) {
 
 // Called when a discovery attempt's reply window closes while Searching.
 void evaluateAttempt(uint32_t now) {
+    bool cuePlayed = false;
     const dl::PickResult r = selector.result();
     warnDuplicateId();
     if (r.kind == dl::Pick::Ambiguous) {
         Serial.printf("[SEARCH] Ambiguous, %u replies\n", selector.replyCount());
-        cueLimited(Cue::Ambiguous, now);
+        cuePlayed = cueLimited(Cue::Ambiguous, now);
     } else if (r.kind == dl::Pick::Selected) {
         target = r.hello;
         memcpy(targetMac, r.mac, sizeof(targetMac));
@@ -169,7 +191,7 @@ void evaluateAttempt(uint32_t now) {
         switch (o) {
         case dl::Outcome::EmptyCue:
             Serial.println("[SEARCH] Nothing to do, wand empty");
-            cueLimited(Cue::Empty, now);
+            cuePlayed = cueLimited(Cue::Empty, now);
             break;
         case dl::Outcome::Capture:
             action = dl::Action::Capture;
@@ -205,7 +227,7 @@ void evaluateAttempt(uint32_t now) {
             break;
         }
     }
-    startAttempt(now);
+    nextAttempt(cuePlayed, now);
 }
 
 void onStartAck(const dl::StartAckMsg &ack, const uint8_t mac[6], uint32_t now) {
@@ -292,7 +314,11 @@ void onCap(CapEvent ev, uint32_t now) {
 void step(uint32_t now) {
     switch (state) {
     case WandState::Searching:
-        if (attemptPoll(now)) evaluateAttempt(now);
+        if (attemptDeferred) {
+            if (static_cast<int32_t>(now - nextAttemptAt) >= 0) startAttempt(now);
+        } else if (attemptPoll(now)) {
+            evaluateAttempt(now);
+        }
         break;
     case WandState::Preparing:
         if (!stripBusy()) sendStart(action == dl::Action::Capture ? "tip settled" : "tip raised", now);
@@ -310,7 +336,7 @@ void step(uint32_t now) {
             } else {
                 playCue(Cue::Fizzle);
             }
-            endTransfer(WandState::Searching, "no ack", now);
+            endTransfer(WandState::Searching, "no ack", now, !closePending);
             break;
         default:
             break;
@@ -405,6 +431,7 @@ void flowReset(bool broadcast, uint32_t now) {
     stack.clear();
     storeClear(StackKey);
     closePending = reopenPending = false;
+    attemptDeferred = false;
     action = dl::Action::None;
     stripShowStack(stack);
     Serial.println("[WAND] Stack reset");

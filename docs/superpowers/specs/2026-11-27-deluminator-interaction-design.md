@@ -126,12 +126,30 @@ Exact durations and haptic curves are tuning constants in one config header.
 - The Hall polarity is a config constant (open level still to be verified on
   the hinged cap).
 
-### Initial state and reset (builder's call, recorded here)
+### Persistence, initial state and reset
 
-- On boot each lamp is **lit** with a hard-coded color: Lamp 01 red, 02
-  green, 03 blue, 04 amber. The wand boots empty.
-- Power-cycling resets everything. Each board also accepts a serial `r`
-  command to reset its own state, for quick demo resets.
+State survives power loss using the ESP32's built-in flash (NVS, through the
+Arduino `Preferences` library). No extra hardware.
+
+- **Lamp** saves `lit` + color at the moment it commits a `START` (before
+  its fade runs). On boot it restores and shows that state.
+- **Wand** saves the stack (count + up to 5 colors) at the moment it commits
+  on `START_ACK OK`, and on every settle. On boot it restores the stack and
+  renders it as settled (tip → side slot if there is room), as if the cap had
+  just closed.
+- Writes happen once per transaction, so flash wear is negligible.
+- A store is only written as a whole record with a version byte; a missing or
+  unrecognized record falls back to defaults.
+- Accepted gap: power lost in the few ms between the lamp's save and the
+  wand's save can lose or duplicate one light, the same class of gap as a
+  fully lost ACK.
+- Defaults (first boot or after reset): Lamp 01 red, 02 green, 03 blue,
+  04 amber, all lit. Wand empty.
+- **Reset:** serial `r` on any board restores its own defaults and clears its
+  saved state. Serial `R` on the wand also sends a `RESET` message to all four
+  lamps, so the demo can be reset from one console. The wand may not know
+  every lamp's MAC yet, so `RESET` goes to the ESP-NOW broadcast address and
+  lamps accept it only from the wand's MAC.
 
 ## Approaches considered
 
@@ -212,6 +230,7 @@ unknown version/type dropped.
 | `HELLO` | lamp → wand | session (u16), framesHeard (u8), weakestLevel (u8), lit (u8), color R,G,B | "I saw your IR, here's my state and how well I heard you" |
 | `START` | wand → lamp | txn (u16), action (CAPTURE/RELEASE/MERGE), expectLit (u8), color R,G,B (for RELEASE/MERGE) | Begin the transfer |
 | `START_ACK` | lamp → wand | txn (u16), result (OK/REJECTED), resulting lit + color | Lamp has committed and started its fade (or refused) |
+| `RESET` | wand → broadcast | none | Lamps restore defaults and clear saved state (accepted only from the wand MAC) |
 
 ### Selection rule (wand)
 

@@ -86,6 +86,8 @@ constexpr uint32_t MoveStepMs = 120;
 // Brightness and wand hardware
 constexpr uint8_t StripBrightness = 40;
 constexpr uint8_t RingBrightness = 60;
+constexpr uint8_t MinDutyPercent = 45;  // motor start threshold; 50% is the only bench-verified duty
+constexpr uint8_t MaxDutyPercent = 90;
 constexpr uint8_t CapOpenLevel = HIGH;  // unverified: confirm Hall polarity on the bench
 
 // Default colors indexed by lamp ID (index 0 unused).

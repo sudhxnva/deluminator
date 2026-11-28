@@ -298,7 +298,11 @@ void step(uint32_t now) {
             break;
         case dl::StartRetry::Step::GaveUp:
             Serial.printf("[TXN] No ACK for txn %u after %u tries\n", startMsg.txn, MaxStartTries);
-            playCue(Cue::Fizzle);
+            if (closePending) {
+                Serial.println("[CUE] Fizzle skipped (cap closed)");
+            } else {
+                playCue(Cue::Fizzle);
+            }
             endTransfer(WandState::Searching, "no ack", now);
             break;
         default:

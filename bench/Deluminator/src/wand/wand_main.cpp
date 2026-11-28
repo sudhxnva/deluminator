@@ -6,6 +6,7 @@
 #include "../radio.h"
 #include "cues.h"
 #include "flow.h"
+#include "haptics.h"
 #include "inputs.h"
 #include "ir_tx.h"
 #include "strip.h"
@@ -69,19 +70,32 @@ void handleInput() {
         } else if (c == 'x') {
             flowTrialStop();
         } else if (c == 'r' || c == 'R') {
+            hapticsStop();
             flowReset(c == 'R', now);
         }
     }
 }
 }  // namespace
 
-// Feedback hook for every cue. Sound and haptics are added here in later phases.
-void playCue(Cue c) { Serial.printf("[CUE] %s\n", cueName(c)); }
+// Feedback hook for every cue. Haptics attach here; sound is added in a later phase.
+void playCue(Cue c) {
+    Serial.printf("[CUE] %s\n", cueName(c));
+    const uint32_t now = millis();
+    switch (c) {
+    case Cue::CaptureWhoosh: hapticsPlay(HapticPattern::CaptureSweep, LampFadeMs + FlightGapMs + TipFadeMs, now); break;
+    case Cue::ReleaseWhoosh: hapticsPlay(HapticPattern::ReleaseSweep, LampFadeMs + FlightGapMs + TipFadeMs, now); break;
+    case Cue::Ambiguous: hapticsPlay(HapticPattern::Ambiguous, 0, now); break;
+    case Cue::Empty: hapticsPlay(HapticPattern::Empty, 0, now); break;
+    case Cue::Fizzle: hapticsPlay(HapticPattern::Fizzle, 0, now); break;
+    }
+}
 
 void setup() {
+    hapticsBegin();  // first: both motor enables low before anything else touches D6/D7
     Serial.begin(115200);
     delay(250);
     Serial.println("[WAND] Deluminator wand booting");
+    Serial.println("[HAPTIC] Ready on D7 (front) / D6 (back). Keep motor power disconnected during uploads (D6 is UART TX at boot).");
     inputsBegin();
     stripBegin();
     irTxBegin();
@@ -109,6 +123,7 @@ void loop() {
     }
 
     flowUpdate(ev, now);
+    hapticsUpdate(millis());
     delay(1);
 }
 

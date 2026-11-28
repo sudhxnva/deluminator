@@ -26,12 +26,18 @@ public:
     void begin(uint16_t session) {
         session_ = session;
         count_ = 0;
+        duplicate_ = 0;
     }
 
+    // Replies are de-duplicated by MAC. The same lamp ID from a second MAC (two boards flashed
+    // with one ID) is kept but makes the attempt Ambiguous; duplicateLamp() names that ID.
     bool add(const HelloMsg &m, const uint8_t mac[6]) {
         if (m.session != session_ || m.h.lamp == 0 || count_ >= kMaxReplies) return false;
         for (uint8_t i = 0; i < count_; i++) {
-            if (replies_[i].h.lamp == m.h.lamp) return false;
+            if (memcmp(macs_[i], mac, 6) == 0) return false;
+        }
+        for (uint8_t i = 0; i < count_; i++) {
+            if (replies_[i].h.lamp == m.h.lamp && duplicate_ == 0) duplicate_ = m.h.lamp;
         }
         replies_[count_] = m;
         memcpy(macs_[count_], mac, 6);
@@ -62,7 +68,9 @@ public:
                 haveRunner = true;
             }
         }
-        if (haveRunner) {
+        if (duplicate_ != 0) {
+            r.kind = Pick::Ambiguous;
+        } else if (haveRunner) {
             const HelloMsg &b = replies_[best];
             const HelloMsg &o = replies_[runner];
             bool clear = b.weakestLevel < o.weakestLevel ||
@@ -73,6 +81,7 @@ public:
         return r;
     }
 
+    uint8_t duplicateLamp() const { return duplicate_; }
     uint8_t replyCount() const { return count_; }
     const HelloMsg &reply(uint8_t i) const { return replies_[i]; }
 
@@ -86,6 +95,7 @@ private:
     uint8_t margin_;
     uint16_t session_ = 0;
     uint8_t count_ = 0;
+    uint8_t duplicate_ = 0;
     HelloMsg replies_[kMaxReplies];
     uint8_t macs_[kMaxReplies][6];
 };

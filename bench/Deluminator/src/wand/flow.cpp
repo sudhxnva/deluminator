@@ -90,6 +90,12 @@ void cueLimited(Cue c, uint32_t now) {
     if (limiter.allow(static_cast<uint8_t>(c), now)) playCue(c);
 }
 
+void warnDuplicateId() {
+    if (selector.duplicateLamp() != 0) {
+        Serial.printf("[PICK] Duplicate lamp ID %02u from two MACs\n", selector.duplicateLamp());
+    }
+}
+
 void startAttempt(uint32_t now) {
     attemptStart(now);
     selector.begin(attemptSession());
@@ -148,6 +154,7 @@ void sendStart(const char *reason, uint32_t now) {
 // Called when a discovery attempt's reply window closes while Searching.
 void evaluateAttempt(uint32_t now) {
     const dl::PickResult r = selector.result();
+    warnDuplicateId();
     if (r.kind == dl::Pick::Ambiguous) {
         Serial.printf("[SEARCH] Ambiguous, %u replies\n", selector.replyCount());
         cueLimited(Cue::Ambiguous, now);
@@ -329,6 +336,7 @@ void logTrial() {
     } else {
         Serial.println(r.kind == dl::Pick::Ambiguous ? " -> AMBIGUOUS" : " -> NONE");
     }
+    warnDuplicateId();
 }
 }  // namespace
 

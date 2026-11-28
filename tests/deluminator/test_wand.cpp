@@ -12,6 +12,13 @@ static dl::HelloMsg hello(uint8_t lamp, uint16_t session, uint8_t frames, uint8_
 }
 
 static const uint8_t kMac[6] = {1, 2, 3, 4, 5, 6};
+static const uint8_t kMac2[6] = {1, 2, 3, 4, 5, 7};
+
+struct Mac {
+    uint8_t b[6];
+};
+
+static Mac macFor(uint8_t n) { return Mac{{1, 2, 3, 4, 5, n}}; }
 
 void test_selector_single_reply_selected() {
     dl::Selector s(2);
@@ -29,7 +36,7 @@ void test_selector_clear_frame_margin() {
     dl::Selector s(2);
     s.begin(42);
     CHECK(s.add(hello(1, 42, 3, 2), kMac));
-    CHECK(s.add(hello(2, 42, 5, 2), kMac));
+    CHECK(s.add(hello(2, 42, 5, 2), kMac2));
     dl::PickResult r = s.result();
     CHECK(r.kind == dl::Pick::Selected);
     CHECK(r.hello.h.lamp == 2);
@@ -39,7 +46,7 @@ void test_selector_close_counts_ambiguous() {
     dl::Selector s(2);
     s.begin(42);
     CHECK(s.add(hello(1, 42, 5, 2), kMac));
-    CHECK(s.add(hello(2, 42, 4, 2), kMac));
+    CHECK(s.add(hello(2, 42, 4, 2), kMac2));
     CHECK(s.result().kind == dl::Pick::Ambiguous);
 }
 
@@ -47,7 +54,7 @@ void test_selector_weaker_level_wins() {
     dl::Selector s(2);
     s.begin(42);
     CHECK(s.add(hello(1, 42, 5, 3), kMac));
-    CHECK(s.add(hello(2, 42, 2, 1), kMac));
+    CHECK(s.add(hello(2, 42, 2, 1), kMac2));
     dl::PickResult r = s.result();
     CHECK(r.kind == dl::Pick::Selected);
     CHECK(r.hello.h.lamp == 2);
@@ -68,13 +75,38 @@ void test_selector_rejects_duplicate_lamp() {
     CHECK(s.add(hello(1, 42, 5, 1), kMac));
     CHECK(!s.add(hello(1, 42, 4, 1), kMac));
     CHECK(s.replyCount() == 1);
+    CHECK(s.duplicateLamp() == 0);
+    CHECK(s.result().kind == dl::Pick::Selected);
+}
+
+void test_selector_dedups_by_mac() {
+    dl::Selector s(2);
+    s.begin(42);
+    CHECK(s.add(hello(1, 42, 5, 1), kMac));
+    CHECK(!s.add(hello(2, 42, 5, 1), kMac));  // same radio, so the same lamp
+    CHECK(s.replyCount() == 1);
+}
+
+void test_selector_same_id_two_macs_ambiguous() {
+    dl::Selector s(2);
+    s.begin(42);
+    CHECK(s.add(hello(1, 42, 5, 1), kMac));
+    CHECK(s.add(hello(1, 42, 1, 3), kMac2));
+    CHECK(s.replyCount() == 2);
+    CHECK(s.duplicateLamp() == 1);
+    // Even a clear frame margin is not trusted: the wand cannot tell the two lamps apart by ID.
+    CHECK(s.result().kind == dl::Pick::Ambiguous);
+    s.begin(43);
+    CHECK(s.duplicateLamp() == 0);
+    CHECK(s.add(hello(1, 43, 5, 1), kMac));
+    CHECK(s.result().kind == dl::Pick::Selected);
 }
 
 void test_selector_caps_replies() {
     dl::Selector s(2);
     s.begin(42);
-    for (uint8_t i = 1; i <= 8; i++) CHECK(s.add(hello(i, 42, 1, 1), kMac));
-    CHECK(!s.add(hello(9, 42, 1, 1), kMac));
+    for (uint8_t i = 1; i <= 8; i++) CHECK(s.add(hello(i, 42, 1, 1), macFor(i).b));
+    CHECK(!s.add(hello(9, 42, 1, 1), macFor(9).b));
     CHECK(s.replyCount() == 8);
     s.begin(43);
     CHECK(s.replyCount() == 0);

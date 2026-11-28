@@ -39,6 +39,8 @@ void test_selector_close_counts_ambiguous();
 void test_selector_weaker_level_wins();
 void test_selector_rejects_stale_session();
 void test_selector_rejects_duplicate_lamp();
+void test_selector_dedups_by_mac();
+void test_selector_same_id_two_macs_ambiguous();
 void test_selector_caps_replies();
 void test_retry_resends_then_gives_up();
 void test_retry_ack_matching_only();
@@ -84,6 +86,8 @@ int main() {
     test_selector_weaker_level_wins();
     test_selector_rejects_stale_session();
     test_selector_rejects_duplicate_lamp();
+    test_selector_dedups_by_mac();
+    test_selector_same_id_two_macs_ambiguous();
     test_selector_caps_replies();
     test_retry_resends_then_gives_up();
     test_retry_ack_matching_only();

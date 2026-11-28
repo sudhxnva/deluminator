@@ -422,8 +422,14 @@ void flowTrialStop() {
 
 void flowReset(bool broadcast, uint32_t now) {
     if (broadcast) {
+        // Broadcasts get no MAC-layer ack, so send a few copies; lamps treat a repeat as a no-op.
         const dl::ResetMsg m = dl::makeMsg<dl::ResetMsg>(dl::kWandId);
-        Serial.println(radioBroadcast(&m, sizeof(m)) ? "[WAND] RESET broadcast" : "[WAND] RESET broadcast failed");
+        uint8_t ok = 0;
+        for (uint8_t i = 0; i < ResetCopies; ++i) {
+            if (i) delay(ResetGapMs);
+            if (radioBroadcast(&m, sizeof(m))) ++ok;
+        }
+        Serial.printf("[WAND] RESET broadcast %u of %u sent\n", ok, ResetCopies);
     }
     flowTrialStop();
     attemptCancel();

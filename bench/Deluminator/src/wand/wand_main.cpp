@@ -3,8 +3,12 @@
 #ifdef DELUMINATOR_WAND
 
 #include "../core/stack.h"
+#include "../core/protocol.h"
+#include "../core/wand_logic.h"
+#include "../radio.h"
 #include "../store.h"
 #include "inputs.h"
+#include "ir_tx.h"
 #include "strip.h"
 
 namespace {
@@ -14,6 +18,37 @@ dl::LightStack stack;
 bool pendingTake = false;  // debug '-': take the tip once the raise finishes
 bool giveSimHeld = false;
 uint8_t debugIndex = 0;
+dl::Selector selector(FrameMargin);
+bool trial = false;
+bool radioOk = false;
+
+void startAttempt(uint32_t now) {
+    attemptStart(now);
+    selector.begin(attemptSession());
+}
+
+void logTrial() {
+    Serial.printf("[TRIAL] session %u:", attemptSession());
+    for (uint8_t i = 0; i < selector.replyCount(); ++i) {
+        const dl::HelloMsg &m = selector.reply(i);
+        Serial.printf("%s L%02u f=%u w=%u", i ? "," : "", m.h.lamp, m.framesHeard, m.weakestLevel);
+    }
+    const dl::PickResult r = selector.result();
+    if (r.kind == dl::Pick::Selected) {
+        Serial.printf(" -> SELECTED L%02u\n", r.hello.h.lamp);
+    } else {
+        Serial.println(r.kind == dl::Pick::Ambiguous ? " -> AMBIGUOUS" : " -> NONE");
+    }
+}
+
+void drainRadio() {
+    RadioPacket p;
+    while (radioReceive(p)) {
+        dl::HelloMsg hello;
+        if (!attemptOpen() || !dl::parseMsg(p.data, p.len, hello)) continue;
+        if (selector.add(hello, p.mac)) radioEnsurePeer(p.mac);
+    }
+}
 
 constexpr dl::Rgb DebugPalette[] = {{255, 0, 0}, {0, 255, 0}, {0, 0, 255}, {255, 120, 0}, {255, 0, 200}, {0, 220, 220}};
 
@@ -60,7 +95,7 @@ void handleInput() {
         const uint32_t now = millis();
         if (c == '?') {
             Serial.println("[WAND] ? help, s status, o/c simulate cap open/closed, g toggle simulated give, "
-                           "h hardware inputs, r reset, + capture color, - raise and take tip");
+                           "h hardware inputs, t start frame-count trial, x stop trial, r reset, + capture color, - raise and take tip");
         } else if (c == 's') {
             printStatus();
         } else if (c == 'o' || c == 'c') {
@@ -75,6 +110,18 @@ void handleInput() {
             giveSimHeld = false;
             Serial.println("[CAP] Source: hall sensor");
             Serial.println("[GIVE] Source: button");
+        } else if (c == 't') {
+            if (!trial) {
+                trial = true;
+                Serial.println("[TRIAL] started");
+                if (!attemptOpen()) startAttempt(now);
+            }
+        } else if (c == 'x') {
+            if (trial) {
+                trial = false;
+                attemptCancel();
+                Serial.println("[TRIAL] stopped");
+            }
         } else if (c == 'r') {
             stack.clear();
             pendingTake = false;
@@ -113,6 +160,9 @@ void setup() {
     Serial.println("[WAND] Deluminator wand booting");
     inputsBegin();
     stripBegin();
+    irTxBegin();
+    radioOk = radioBegin();
+    if (!radioOk) Serial.println("[WAND] Warning: radio failed, running without it");
     dl::StackRecord rec;
     if (storeLoad(StackKey, rec) && stack.fromRecord(rec)) {
         Serial.printf("[WAND] Restored stack with %u lights\n", stack.count());
@@ -154,6 +204,14 @@ void loop() {
         } else {
             Serial.println("[WAND] Take skipped, tip already dark");
         }
+    }
+
+    drainRadio();
+    if (attemptPoll(now) && trial) {
+        logTrial();
+        startAttempt(millis());
+    } else if (attemptOpen() == false && trial) {
+        startAttempt(millis());
     }
 
     stripSearchPulse(inputsCapOpen());

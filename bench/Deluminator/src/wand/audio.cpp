@@ -124,7 +124,7 @@ float generate(Playback &p) {
 
 void audioTask(void *) {
     Playback p;
-    const uint32_t bootMs = millis();
+    bool whooshFinished = false;
     bool stackLogged = false;
     uint32_t lastShortLogMs = 0;
     bool shortLogged = false;
@@ -136,6 +136,8 @@ void audioTask(void *) {
                 p.hasPending = true;
                 p.pending = next;
             } else {
+                p.hasPending = false;  // drop any stale pending cue: latest wins
+                p.rampLeft = 0;
                 start(p, next);
             }
         }
@@ -145,7 +147,7 @@ void audioTask(void *) {
             if (p.hasPending && !p.active) {  // old cue ended or finished ramping out
                 p.hasPending = false;
                 p.rampLeft = 0;
-                start(p, p.pending);
+                start(p, p.pending);  // flags cleared first
                 prepareBlock(p);
             }
             int16_t out = 0;
@@ -160,7 +162,10 @@ void audioTask(void *) {
                 const float scale = p.clip ? 32768.0f : static_cast<float>(AudioPeak);  // clips carry their own level
                 const float v = fmaxf(-32767.0f, fminf(32767.0f, s * gain * scale));
                 out = static_cast<int16_t>(v);
-                if (p.active && ++p.pos >= p.total) p.active = false;
+                if (p.active && ++p.pos >= p.total) {
+                    p.active = false;
+                    if (p.cue == Cue::CaptureWhoosh || p.cue == Cue::ReleaseWhoosh) whooshFinished = true;
+                }
             }
             frame[0] = frame[1] = out;
         }
@@ -175,7 +180,7 @@ void audioTask(void *) {
             }
             vTaskDelay(1);  // do not spin the core
         }
-        if (!stackLogged && millis() - bootMs >= 2000) {
+        if (!stackLogged && whooshFinished) {
             stackLogged = true;
             Serial.printf("[AUDIO] stack high-water mark %u bytes free\n",
                           static_cast<unsigned>(uxTaskGetStackHighWaterMark(nullptr)));

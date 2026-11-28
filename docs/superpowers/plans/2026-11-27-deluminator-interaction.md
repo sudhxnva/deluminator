@@ -491,7 +491,8 @@ The C++ host tests currently fail on this Mac before compiling: `xcode-select` p
 - [ ] **Step 2: Run** `python3 -m unittest tests.test_pcm_clip -v`. Expected: FAIL.
 - [ ] **Step 3: Implement** `scripts/pcm_clip.py`, generate an empty `clips.h`, wire `clipFor`.
 - [ ] **Step 4: Run** `make test` and `make deluminator-compile ARDUINO_CLI=…`. Expected: pass.
-- [ ] **Step 5: Commit** `feat: add PCM clip conversion for custom sounds`.
+- [ ] **Step 5: Verify lamp builds don't carry clips:** note the C3 lamp sketch size from the compile output, generate `clips.h` with a 1 s test tone (e.g. `ffmpeg -f lavfi -i sine=f=440:d=1` to a temp WAV), recompile; the C3 and classic lamp sizes must be unchanged and the wand size must grow by ~96 KB. Restore the empty `clips.h`. User MP3 sources go in `assets/sounds/` (not inside the sketch).
+- [ ] **Step 6: Commit** `feat: add PCM clip conversion for custom sounds`.
 
 ---
 

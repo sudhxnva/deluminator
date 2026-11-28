@@ -31,6 +31,16 @@ void test_lamp_record_bad_version();
 void test_lamp_hello_uses_state();
 void test_stack_record_bad_version();
 void test_stack_record_bad_count();
+void test_selector_single_reply_selected();
+void test_selector_clear_frame_margin();
+void test_selector_close_counts_ambiguous();
+void test_selector_weaker_level_wins();
+void test_selector_rejects_stale_session();
+void test_selector_rejects_duplicate_lamp();
+void test_selector_caps_replies();
+void test_retry_resends_then_gives_up();
+void test_retry_ack_matching_only();
+void test_cue_limiter_rate_limits();
 
 int main() {
     test_ir_round_trip();
@@ -64,6 +74,16 @@ int main() {
     test_lamp_hello_uses_state();
     test_stack_record_bad_version();
     test_stack_record_bad_count();
+    test_selector_single_reply_selected();
+    test_selector_clear_frame_margin();
+    test_selector_close_counts_ambiguous();
+    test_selector_weaker_level_wins();
+    test_selector_rejects_stale_session();
+    test_selector_rejects_duplicate_lamp();
+    test_selector_caps_replies();
+    test_retry_resends_then_gives_up();
+    test_retry_ack_matching_only();
+    test_cue_limiter_rate_limits();
     printf("deluminator core: ok\n");
     return 0;
 }

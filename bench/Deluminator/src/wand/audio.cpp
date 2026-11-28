@@ -177,7 +177,8 @@ void audioTask(void *) {
                     gain *= static_cast<float>(p.rampLeft) / RampFrames;
                     if (--p.rampLeft == 0) p.active = false;
                 }
-                const float v = fmaxf(-32767.0f, fminf(32767.0f, s * gain * static_cast<float>(AudioPeak)));
+                const float peak = static_cast<float>(p.clip ? ClipPeak : AudioPeak);
+                const float v = fmaxf(-32767.0f, fminf(32767.0f, s * gain * peak));
                 out = static_cast<int16_t>(v);
                 if (p.active && ++p.pos >= p.total) {
                     p.active = false;

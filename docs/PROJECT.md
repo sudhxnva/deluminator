@@ -73,7 +73,7 @@ Behaviors to expect on the bench:
 
 - The first boot prints an NVS `NOT_FOUND` line before `Using default state`. This is harmless.
 - `r` or `R` with the cap open starts a new opening.
-- Audio clips scale by `AudioPeak` in [Config.h](../bench/Deluminator/Config.h).
+- Generated cues scale by `AudioPeak` and recorded clips by `ClipPeak` in [Config.h](../bench/Deluminator/Config.h).
 
 Open items, all pending bench work:
 

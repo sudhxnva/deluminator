@@ -85,7 +85,7 @@ Convert sources with `scripts/pcm_clip.py` as described in
 - [ ] Frame-count trial above, then record the working `FrameMargin`.
 - [ ] End to end: capture, release, merge (button held, then full wand), full wand, empty wand, close the cap mid-transfer, then `R`.
 - [ ] Haptics: both motors, feel of each cue, and the lowest `MinDutyPercent` that reliably starts them. Keep motor power off during upload.
-- [ ] Audio: cues audible at `AudioPeak`, and no USB resets or boot failures with the speaker on D2 (strapping pin).
+- [ ] Audio: generated cues audible at `AudioPeak` (and any recorded clips at `ClipPeak`), and no USB resets or boot failures with the speaker on D2 (strapping pin).
 
 ## IR discovery
 

@@ -56,6 +56,7 @@ constexpr uint8_t I2sBclkPin = D2;
 constexpr uint8_t I2sWsPin = D1;
 constexpr uint8_t I2sDoutPin = D0;
 constexpr int16_t AudioPeak = 3000;  // generated cue peak amplitude (of 32767)
+constexpr int16_t ClipPeak = 16000;  // peak for a full-scale recorded clip (of 32767)
 #endif
 #ifdef DELUMINATOR_LAMP
 constexpr uint8_t RingPixels = 12;      // WS2812, GRB

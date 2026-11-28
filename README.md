@@ -16,9 +16,11 @@ From the project root, run `make` for the command list.
 
 | Task | Command or guide |
 |---|---|
-| Run the host tests using Python 3 and a C++ compiler | `make test` |
+| Run the host tests (protocol, Deluminator core logic and Python) using Python 3 and a C++ compiler | `make test` |
 | Build the two default ESP32 prototype targets using PlatformIO Core | `make build` |
 | Compile an individual sketch with Arduino CLI | `make bench-compile SKETCH=IRBasic` |
+| Compile the Deluminator firmware for the wand, a C3 lamp and the classic ESP32 lamp with Arduino CLI | `make deluminator-compile` |
+| Upload the integrated wand and lamp firmware | [Deluminator sketch](bench/Deluminator/Deluminator.ino) and its [bench section](bench/README.md#deluminator-firmware) |
 | Open the XIAO wand dashboard with `uv` and pyserial | `make bench-dashboard` or [Open IR Monitor.command](scripts/Open%20IR%20Monitor.command) on macOS |
 | Upload to a bench board and run a physical check | [Bench guide](bench/README.md) |
 | Use the earlier classic ESP32 wand and C3 lamp | [PlatformIO prototype guide](docs/legacy-platformio.md) |

@@ -17,12 +17,75 @@ See [bench results](results/README.md) for observations from prior sessions.
 | Sketch | Board and wiring | What to verify |
 |---|---|---|
 | [IRBasic](IRBasic/IRBasic.ino) | XIAO TX on D8 (GPIO7), three C3 receivers on GPIO4, Elegoo receiver on D15 (GPIO15) | Valid IR frames, which lamps saw each shot, and the wand's selection |
+| [Deluminator](Deluminator/Deluminator.ino) | Wand: XIAO ESP32-S3. Lamps: C3 SuperMini ×3 and Elegoo ESP32. See [Deluminator firmware](#deluminator-firmware) | Integrated capture, release, merge and cues |
 | [Speaker](Speaker/Speaker.ino) | XIAO D0–D2 to the NS4168, shared ground, supply as verified in the setup | Short tone, return to silence |
 | [HallEffect](HallEffect/HallEffect.ino) | XIAO D10 (GPIO9) to the Hall signal | Magnet transitions and repeatable polarity |
 | [Haptic](Haptic/Haptic.ino) | XIAO D7 (GPIO44) to ENA, D6 (GPIO43) to ENB | Pulse each motor independently and run an alternating pattern |
 | [TipLED](TipLED/TipLED.ino) | XIAO D9 (GPIO8) to the white LED through a current-limiting resistor, cathode to ground | On, off and three visible blinks |
 | [StackStrip](StackStrip/StackStrip.ino) | XIAO D4 (GPIO5) to DIN through a level shifter in the bench test configuration | Add and remove pixels from the base and check color order when the strip arrives |
 | [LampRing](LampRing/LampRing.ino) | ESP32-C3 SuperMini pin 0 (GPIO0) to ring DIN, USB-powered VIN/5V to ring supply, common ground | Check red, green and blue on all 12 pixels and watch each pixel light in sequence |
+
+## Deluminator firmware
+
+One sketch, `Deluminator/Deluminator.ino`, builds for all roles. The board picks
+the role. Nothing here has been verified on hardware yet. It is compile and host
+tested only. Record the board, firmware and wiring you actually used.
+`make test` needs a working compiler, so on macOS accept the Xcode license
+(`sudo xcodebuild -license`) or use `DEVELOPER_DIR=/Library/Developer/CommandLineTools make test`.
+
+| Role | Board and FQBN | Notes |
+|---|---|---|
+| Wand | XIAO ESP32-S3, `esp32:esp32:XIAO_ESP32S3` | Wiring in [SETUP.md](SETUP.md) |
+| Lamps 01–03 | ESP32-C3 SuperMini, `esp32:esp32:esp32c3:CDCOnBoot=cdc` | IR RX GPIO4, ring GPIO0 |
+| Lamp 04 | Elegoo ESP32, `esp32:esp32:esp32` | IR RX GPIO15, ring GPIO4 |
+
+Compile all three with `make deluminator-compile`. Install **Adafruit NeoPixel 1.15.5**,
+**IRremote 4.7.1** and the ESP32 core 3.x.
+
+### Setup and upload
+
+1. Upload the wand first. Open its Serial Monitor, reset it and read the MAC from
+   the `[ESP-NOW]` line. Enter it as `ControllerMac` in [Config.h](Deluminator/Config.h).
+2. For each C3, set `DELUMINATOR_LAMP_ID` (1, 2 or 3) near the top of Config.h
+   (or define it before the include) and upload. Label the board. Lamp 02 keeps
+   `RADIO_TX_POWER 34`. The classic ESP32 is fixed at ID 4.
+3. Reupload every lamp (and the wand if the MAC was wrong) after changing the MAC.
+4. Defaults after reset: Lamp 01 red, 02 green, 03 blue, 04 amber, all lit, wand empty.
+
+### Serial commands (115200 baud, send `?`)
+
+| Board | Commands |
+|---|---|
+| Wand | `?` help, `s` status, `o` / `c` simulate cap open / closed, `g` toggle simulated give, `h` return to hardware Hall and button, `t` frame-count trial, `x` stop trial, `r` reset wand, `R` reset wand and broadcast `RESET` to all lamps |
+| Lamp | `?` help, `s` status, `r` reset to defaults, `d` toggle IR diagnostics |
+
+Simulated cap and give let you run the flow before the Hall sensor and button are
+verified. `h` switches back to the hardware inputs. `r` or `R` with the cap open
+starts a new opening. Use `R` to reset the demo.
+
+### Frame-count trial
+
+1. Place the lamps at demo spacing, powered, with the cap closed.
+2. Aim at one lamp and send `t` on the wand (it refuses unless the cap is closed). The
+   wand repeats attempts on its own, and each logs per-lamp frames heard (`f=`) and the
+   result. Aim for about 10 attempts per lamp, then re-aim and repeat for each lamp.
+3. Send `x` to stop. Save the Serial Monitor log under `artifacts/bench/runs/`.
+4. Write a dated report in [results/](results/README.md) with spacing, tube, settings
+   and the margin that separated lamps. Link the evidence.
+
+### Regenerating clips
+
+Convert sources with `scripts/pcm_clip.py` as described in
+[assets/sounds/README.md](../assets/sounds/README.md), then recompile and upload the wand.
+
+### Bench checklist
+
+- [ ] Lamps: each boots with its ID, default color and `Using default state` (first-boot NVS `NOT_FOUND` line is harmless). Power-cycle after a change and confirm state persists. `r` resets.
+- [ ] Wand strip: pixel colors and order, tip is pixel 4. Cap polarity: use `h`, open and close the cap and confirm `[CAP] Opened` and `Closed` match. Fix `CapOpenLevel` if inverted.
+- [ ] Frame-count trial above, then record the working `FrameMargin`.
+- [ ] End to end: capture, release, merge (button held, then full wand), full wand, empty wand, close the cap mid-transfer, then `R`.
+- [ ] Haptics: both motors, feel of each cue, and the lowest `MinDutyPercent` that reliably starts them. Keep motor power off during upload.
+- [ ] Audio: cues audible at `AudioPeak`, and no USB resets or boot failures with the speaker on D2 (strapping pin).
 
 ## IR discovery
 

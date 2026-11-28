@@ -18,6 +18,13 @@ independently of bench integration.
   [bench/IRBasic/src/protocol.h](../bench/IRBasic/src/protocol.h).
   [include/protocol.h](../include/protocol.h) forwards to it for host tests.
   The receiver IDs and wand station MAC must match the deployed boards.
+- The integrated interaction firmware is the single sketch
+  [bench/Deluminator](../bench/Deluminator/Deluminator.ino). The board selects
+  the role: XIAO ESP32-S3 is the wand, ESP32-C3 and classic ESP32 are lamps.
+  Pins and timing live in [Config.h](../bench/Deluminator/Config.h). Pure logic
+  (protocol, selection, stack, decision table, color mixing, debounce, lamp
+  state) lives in `bench/Deluminator/src/core/` and is host-tested by
+  `make test`. IRBasic stays as the IR test tool.
 - The dashboard and observer parse serial output and link shot evidence to the
   session. Check their host tests when changing serial messages. Wand-only
   captures show acknowledgment outcomes. Use receiver consoles and a radio-only
@@ -44,6 +51,36 @@ for the lamp the wand is aimed at. Closing the cap stops IR transmission
 and ends any active search. Bench verification is pending for the open and
 closed Hall levels on D10 / GPIO9 and for closing the cap mid-search.
 [Hall sensor bench results](../bench/results/2026-11-25-component-tests.md#hall-effect-sensor)
+
+## Deluminator firmware decisions
+
+Recorded November 27–28, 2026. Hardware: XIAO ESP32-S3 wand, three ESP32-C3
+SuperMini lamps and one Elegoo classic ESP32 lamp. Verification for every entry
+below: compile and host tests only; bench verification pending. Design:
+[interaction spec](superpowers/specs/2026-11-27-deluminator-interaction-design.md).
+
+| Decision | Reason and details |
+|---|---|
+| One integrated sketch in `bench/Deluminator` | One codebase for wand and lamps keeps the protocol in one place. Core logic in `src/core/` has no Arduino dependency so `make test` covers it. IRBasic remains the standalone IR test tool. |
+| Tip pixel on the strip chain; white tip LED retired; optional give button on D9 | The strip has 5 pixels on D4 (0–3 side, 0 = bottom; 4 = tip), which removes a GPIO and a resistor. The button is to GND with the internal pull-up and the firmware works without it. |
+| Protocol v2 | IR frame = 12-bit session, 4-bit level, tag `0xD7`, CRC-8 (same layout as IRBasic's frame). ESP-NOW messages: `HELLO`, `START`, `START_ACK`, `RESET` (broadcast). The lamp is the source of truth for lit state and color. The wand retries `START` (40 ms × 5) and the lamp treats the transaction ID as idempotent. |
+| Lamp selection by frame count | A lamp is selected when it heard at least 2 more frames than the next lamp (`FrameMargin`). Ambiguous results are never guessed. The strength ladder is a stretch goal only. |
+| Stack model | Four side slots plus the tip, last in first out. Decision table per cap opening: lit lamp with room and no give held captures; lit lamp with the give button held or a full wand merges; dark lamp with a color releases; otherwise a no-op cue. Merge-when-full works with no button. |
+| Persistence in NVS | Each lamp stores its state including the last transaction. The wand stores its stack. Serial `r` resets one board and wand `R` also broadcasts `RESET`. |
+| Lamp 04 ring on GPIO4 | GPIO5 is a strapping pin on the classic ESP32, so it is avoided. |
+
+Behaviors to expect on the bench:
+
+- The first boot prints an NVS `NOT_FOUND` line before `Using default state`. This is harmless.
+- `r` or `R` with the cap open starts a new opening.
+- Audio clips scale by `AudioPeak` in [Config.h](../bench/Deluminator/Config.h).
+
+Open items, all pending bench work:
+
+- The frame-count trial (`t` on the wand, [procedure](../bench/README.md#deluminator-firmware)) has not been run. No selection margin is validated.
+- Hall polarity: `CapOpenLevel` in Config.h is unverified. Confirm it with the hinged cap.
+- `MinDutyPercent` (45) is untested. Only 50% is bench-verified.
+- Strip color order, give button, lamp rings, audio with the strip powered, and the D2 strapping pin with the speaker wired have not been exercised with this firmware.
 
 ## Findings to carry forward
 

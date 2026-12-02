@@ -7,13 +7,17 @@
 #include "strip.h"
 
 namespace {
-constexpr uint8_t TipPixel = StripPixels - 1;
+// Logical display positions: 0-3 are the side slots, 4 is the tip. Each maps to one
+// or more physical pixels on the chain (see StackPixels / TipPixels in Config.h).
+constexpr uint8_t Positions = 5;
+constexpr uint8_t TipPixel = Positions - 1;
+constexpr uint8_t PixelsPerSlot = StackPixels / TipPixel;
 constexpr uint32_t MinShowIntervalMs = 15;
 constexpr uint32_t PulsePeriodMs = 1500;
 constexpr uint8_t PulsePeak = 12;  // final output level of the dim white pulse (about 5%)
 
 Adafruit_NeoPixel pixels(StripPixels, StripPin, NEO_GRB + NEO_KHZ800);
-dl::Rgb shown[StripPixels];
+dl::Rgb shown[Positions];
 bool haveShown = false;
 uint32_t lastShowMs = 0;
 bool pulseOn = false;
@@ -33,8 +37,8 @@ uint32_t moveStart = 0;
 
 // Builds the frame in final output levels, then pushes it if it changed.
 void render(uint32_t now, const dl::LightStack &s, bool force) {
-    dl::Rgb frame[StripPixels];
-    for (uint8_t i = 0; i < StripPixels; ++i) {
+    dl::Rgb frame[Positions];
+    for (uint8_t i = 0; i < Positions; ++i) {
         frame[i] = dl::scaleColor(i == TipPixel ? s.tip() : s.side(i), StripBrightness);
     }
 
@@ -74,13 +78,14 @@ void render(uint32_t now, const dl::LightStack &s, bool force) {
     }
 
     bool changed = !haveShown;
-    for (uint8_t i = 0; i < StripPixels && !changed; ++i) changed = frame[i] != shown[i];
+    for (uint8_t i = 0; i < Positions && !changed; ++i) changed = frame[i] != shown[i];
     if (!changed) return;
     if (!force && static_cast<uint32_t>(now - lastShowMs) < MinShowIntervalMs) return;
 
-    for (uint8_t i = 0; i < StripPixels; ++i) {
-        shown[i] = frame[i];
-        pixels.setPixelColor(i, pixels.Color(frame[i].r, frame[i].g, frame[i].b));
+    for (uint8_t i = 0; i < Positions; ++i) shown[i] = frame[i];
+    for (uint8_t p = 0; p < StripPixels; ++p) {
+        const dl::Rgb &c = frame[p < StackPixels ? p / PixelsPerSlot : TipPixel];
+        pixels.setPixelColor(p, pixels.Color(c.r, c.g, c.b));
     }
     pixels.show();
     haveShown = true;

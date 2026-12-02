@@ -1,0 +1,14 @@
+XIAO ESP32-S3 wand, perfboard rev C (wiring 2), USB to a Mac, lamp L01 aimed with IR.
+Stall counter = [DIAG] line printed by serial 's' (loop iterations longer than 100 ms).
+
+Before fix (default HWCDC tx timeout), port closed while a transfer ran:
+  after boot with no reader:  2 stalls > 100 ms, worst 5965 ms in AwaitAck
+  after one closed-port cap cycle: 14 stalls > 100 ms, worst 5965 ms in AwaitAck
+
+After fix (Serial.setTxTimeoutMs(0)), same procedure, two closed-port cap cycles:
+  uptime 31037 ms, 0 stalls > 100 ms
+  uptime 53705 ms, 0 stalls > 100 ms
+  uptime 77419 ms, 0 stalls > 100 ms
+
+With the port being read continuously (before the fix), 17 capture/release cycles had
+no stalls and START -> ACK within one loop: artifacts/bench/runs/2026-12-02-revC-wand-ack-latency-port-read.log

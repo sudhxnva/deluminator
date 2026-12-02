@@ -26,7 +26,14 @@ const char *cueName(Cue c) {
     return "?";
 }
 
+// DIAG: stalls are also kept here so they survive while nobody reads the serial port.
+uint32_t stallCount = 0, stallMaxMs = 0, stallLastAt = 0;
+const char *stallMaxState = "-";
+
 void printStatus() {
+    Serial.printf("[DIAG] uptime %lu ms, %lu stalls > 100 ms, worst %lu ms in %s, last at %lu ms\n",
+                  static_cast<unsigned long>(millis()), static_cast<unsigned long>(stallCount),
+                  static_cast<unsigned long>(stallMaxMs), stallMaxState, static_cast<unsigned long>(stallLastAt));
     const dl::LightStack &stack = flowStack();
     Serial.printf("[WAND] state %s, cap %s (%s), give %s (%s), stack %u/%u, strip %s\n", flowStateName(),
                   inputsCapOpen() ? "open" : "closed", inputsCapSimulated() ? "sim" : "hall",
@@ -95,9 +102,21 @@ void playCue(Cue c) {
 void setup() {
     hapticsBegin();  // first: both motor enables low before anything else touches D6/D7
     Serial.begin(115200);
+#if ARDUINO_USB_CDC_ON_BOOT
+    // Never block on USB serial. When the board is plugged into a computer that is not
+    // reading the port, each print otherwise waits up to 2 s (20 x 100 ms in HWCDC), which
+    // froze the wand for ~15 s between a lamp's ACK and the choreography. Unread log lines
+    // are dropped instead.
+    Serial.setTxTimeoutMs(0);
+#endif
     delay(250);
     Serial.println("[WAND] Deluminator wand booting");
+#if DELUMINATOR_WAND_WIRING == 1
     Serial.println("[HAPTIC] Ready on D7 (front) / D6 (back). Keep motor power disconnected during uploads (D6 is UART TX at boot).");
+#else
+    Serial.printf("[WAND] Wiring 2 (perfboard rev C): strip %u stick + %u ring on D5\n", StackPixels, TipPixels);
+    Serial.println("[HAPTIC] Ready on D3 (front) / D4 (back) via the L293D");
+#endif
     if (!audioBegin()) Serial.println("[AUDIO] I2S unavailable");
     inputsBegin();
     stripBegin();
@@ -109,6 +128,20 @@ void setup() {
 }
 
 void loop() {
+    // DIAG: report any loop iteration that blocked for longer than 100 ms.
+    static uint32_t lastLoopMs = millis();
+    const uint32_t loopStart = millis();
+    if (loopStart - lastLoopMs > 100) {
+        const uint32_t stall = loopStart - lastLoopMs;
+        ++stallCount;
+        stallLastAt = loopStart;
+        if (stall > stallMaxMs) {
+            stallMaxMs = stall;
+            stallMaxState = flowStateName();
+        }
+        Serial.printf("[DIAG] loop stalled %lu ms (state %s)\n", static_cast<unsigned long>(stall), flowStateName());
+    }
+    lastLoopMs = loopStart;
     handleInput();
     const uint32_t now = millis();
 

@@ -127,6 +127,13 @@ void handleIr() {
 
 void setup() {
     Serial.begin(115200);
+#if ARDUINO_USB_CDC_ON_BOOT
+    // Never block on USB serial. When the board is plugged into a computer that is not
+    // reading the port, each print otherwise waits up to 2 s (20 x 100 ms in HWCDC), which
+    // froze the wand for ~15 s between a lamp's ACK and the choreography. Unread log lines
+    // are dropped instead.
+    Serial.setTxTimeoutMs(0);
+#endif
     delay(250);
     Serial.printf("[LAMP %02d] Deluminator lamp booting\n", DELUMINATOR_LAMP_ID);
     ringBegin();

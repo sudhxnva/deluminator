@@ -70,13 +70,16 @@ const char *actionName(dl::Action a) {
 }
 
 void setState(WandState s, const char *reason) {
-    Serial.printf("[STATE] %s -> %s (%s)\n", stateName(state), stateName(s), reason);
+    Serial.printf("[STATE %lu] %s -> %s (%s)\n", static_cast<unsigned long>(millis()), stateName(state), stateName(s), reason);
     state = s;
 }
 
 void saveStack() {
     const dl::StackRecord rec = stack.toRecord();
+    const uint32_t t0 = millis();
     if (!storeSave(StackKey, rec)) Serial.println("[WAND] Warning: could not save stack");
+    const uint32_t took = millis() - t0;
+    if (took > 20) Serial.printf("[DIAG] stack save took %lu ms\n", static_cast<unsigned long>(took));
 }
 
 // Settles a lit tip down the strip if there is room. Updates the stack first, then animates.
@@ -244,7 +247,7 @@ void onStartAck(const dl::StartAckMsg &ack, const uint8_t mac[6], uint32_t now) 
         endTransfer(WandState::Searching, "rejected", now);
         return;
     }
-    Serial.printf("[TXN] L%02u OK txn %u, lamp now %s (%u,%u,%u)\n", ack.h.lamp, ack.txn, ack.lit ? "lit" : "dark",
+    Serial.printf("[TXN %lu] L%02u OK txn %u, lamp now %s (%u,%u,%u)\n", static_cast<unsigned long>(millis()), ack.h.lamp, ack.txn, ack.lit ? "lit" : "dark",
                   ack.color.r, ack.color.g, ack.color.b);
     dl::Rgb c = target.color;
     if (action == dl::Action::Capture) {
@@ -330,7 +333,7 @@ void step(uint32_t now) {
     case WandState::AwaitAck:
         switch (retry.poll(now)) {
         case dl::StartRetry::Step::Resend:
-            Serial.printf("[TXN] Resend txn %u\n", startMsg.txn);
+            Serial.printf("[TXN %lu] Resend txn %u\n", static_cast<unsigned long>(now), startMsg.txn);
             radioSend(targetMac, &startMsg, sizeof(startMsg));
             break;
         case dl::StartRetry::Step::GaveUp:

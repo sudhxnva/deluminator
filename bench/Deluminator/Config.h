@@ -19,7 +19,7 @@
 #if CONFIG_IDF_TARGET_ESP32
 #define DELUMINATOR_LAMP_ID 4
 #else
-#define DELUMINATOR_LAMP_ID 1
+#define DELUMINATOR_LAMP_ID 3
 #endif
 #endif
 #if CONFIG_IDF_TARGET_ESP32
@@ -43,18 +43,48 @@ constexpr uint8_t RadioChannel = 1;
 #endif
 constexpr uint8_t CarrierKHz = 38;
 
+// Wand wiring: 1 = the tested bench rig (bench/SETUP.md), 2 = the perfboard rev C
+// (hardware/revC-l293d). Defaults to the perfboard, which is the demo wand. Pass
+// -DDELUMINATOR_WAND_WIRING=1 (or change this) to upload to the old bench rig.
+#ifndef DELUMINATOR_WAND_WIRING
+#define DELUMINATOR_WAND_WIRING 2
+#endif
+static_assert(DELUMINATOR_WAND_WIRING == 1 || DELUMINATOR_WAND_WIRING == 2,
+              "DELUMINATOR_WAND_WIRING must be 1 (bench rig) or 2 (perfboard rev C)");
+
 // Pins
 #ifdef DELUMINATOR_WAND
+#if DELUMINATOR_WAND_WIRING == 1
 constexpr uint8_t StripPin = D4;        // 5 pixels: 0-3 side (0 = bottom), 4 = tip
-constexpr uint8_t StripPixels = 5;
-constexpr uint8_t IrTxPin = D8;
-constexpr uint8_t HallPin = D10;
-constexpr uint8_t GiveButtonPin = D9;   // to GND, internal pull-up
 constexpr uint8_t FrontMotorPin = D7;   // haptics ENA
 constexpr uint8_t BackMotorPin = D6;    // haptics ENB
 constexpr uint8_t I2sBclkPin = D2;
 constexpr uint8_t I2sWsPin = D1;
 constexpr uint8_t I2sDoutPin = D0;
+#else
+// Perfboard rev C. D6/D7 stay unused: D6 is UART0 TX and toggles during boot.
+constexpr uint8_t StripPin = D5;        // via the 74AHCT125 (U3)
+constexpr uint8_t FrontMotorPin = D3;   // L293D EN1,2 (J2)
+constexpr uint8_t BackMotorPin = D4;    // L293D EN3,4 (J3)
+constexpr uint8_t I2sBclkPin = D0;      // via U3
+constexpr uint8_t I2sWsPin = D1;
+constexpr uint8_t I2sDoutPin = D2;
+#endif
+// One WS2812 chain: the stack pixels (0 = bottom) then the tip pixels. The display
+// has 4 side slots plus the tip; each slot spans StackPixels / 4 pixels and every
+// tip pixel shows the tip.
+#if DELUMINATOR_WAND_WIRING == 1
+constexpr uint8_t StackPixels = 4;      // 5-pixel strip, tip is pixel 4
+constexpr uint8_t TipPixels = 1;
+#else
+constexpr uint8_t StackPixels = 8;      // 8-pixel stick, DIN at the handle end
+constexpr uint8_t TipPixels = 12;       // 12-pixel ring chained from the stick's DOUT
+#endif
+constexpr uint8_t StripPixels = StackPixels + TipPixels;
+static_assert(StackPixels % 4 == 0 && StackPixels > 0, "StackPixels must be a multiple of the 4 side slots");
+constexpr uint8_t IrTxPin = D8;
+constexpr uint8_t HallPin = D10;
+constexpr uint8_t GiveButtonPin = D9;   // to GND, internal pull-up
 constexpr int16_t AudioPeak = 3000;  // generated cue peak amplitude (of 32767)
 constexpr int16_t ClipPeak = 16000;  // peak for a full-scale recorded clip (of 32767)
 #endif

@@ -92,7 +92,7 @@ constexpr int16_t ClipPeak = 16000;  // peak for a full-scale recorded clip (of 
 constexpr uint8_t RingPixels = 12;      // WS2812, GRB
 #if CONFIG_IDF_TARGET_ESP32
 constexpr uint8_t IrRxPin = 15;
-constexpr uint8_t RingPin = 4;
+constexpr uint8_t RingPin = 23;       // moved from GPIO4 on 2026-12-02 (space around the DIN wire)
 #else
 constexpr uint8_t IrRxPin = 4;
 constexpr uint8_t RingPin = 0;

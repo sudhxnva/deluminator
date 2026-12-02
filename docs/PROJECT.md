@@ -70,7 +70,7 @@ below: compile and host tests only; bench verification pending. Design:
 | Lamp selection by frame count | A lamp is selected when it heard at least 2 more frames than the next lamp (`FrameMargin`). Ambiguous results are never guessed. The strength ladder is a stretch goal only. A lamp sends `HELLO` as soon as all 5 frames arrive, or after `HelloQuietMs` (200 ms) of silence. That bridges one missed frame (frames start 85 ms apart), so one dropout cannot cut the aimed lamp's count. The wand's reply window (`ReplyWindowMs`, 290 ms after the last frame) outlasts that wait, and static_asserts in Config.h keep the three values consistent. Replies are de-duplicated by MAC. The same lamp ID from two MACs makes the attempt ambiguous and logs `[PICK] Duplicate lamp ID`. |
 | Stack model | Four side slots plus the tip, last in first out. Decision table per cap opening: lit lamp with room and no give held captures; lit lamp with the give button held or a full wand merges; dark lamp with a color releases; otherwise a no-op cue. Merge-when-full works with no button. |
 | Persistence in NVS | Each lamp stores its state including the last transaction. The wand stores its stack. Serial `r` resets one board and wand `R` also broadcasts `RESET`. |
-| Lamp 04 ring on GPIO4 | GPIO5 is a strapping pin on the classic ESP32, so it is avoided. |
+| Lamp 04 ring on GPIO23 | Moved from GPIO4 on 2026-12-02 because of space around the DIN wire. GPIO5 is a strapping pin on the classic ESP32, so it is avoided. Flashed and verified on 2026-12-02: boot log shows `ring GPIO23` and the ring lit amber after a reset. |
 
 Behaviors to expect on the bench:
 

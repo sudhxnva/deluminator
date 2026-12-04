@@ -37,7 +37,7 @@ tested only. Record the board, firmware and wiring you actually used.
 |---|---|---|
 | Wand | XIAO ESP32-S3, `esp32:esp32:XIAO_ESP32S3` | Wiring in [SETUP.md](SETUP.md) |
 | Lamps 01–03 | ESP32-C3 SuperMini, `esp32:esp32:esp32c3:CDCOnBoot=cdc` | IR RX GPIO4, ring GPIO0 |
-| Lamp 04 | Elegoo ESP32, `esp32:esp32:esp32` | IR RX GPIO15, ring GPIO4 |
+| Lamp 04 | Elegoo ESP32, `esp32:esp32:esp32` | IR RX GPIO15, ring GPIO23 |
 
 Compile all three with `make deluminator-compile`. Install **Adafruit NeoPixel 1.15.5**,
 **IRremote 4.7.1** and the ESP32 core 3.x.

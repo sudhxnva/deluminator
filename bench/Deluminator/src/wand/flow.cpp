@@ -26,6 +26,10 @@ dl::LightStack stack;
 dl::Selector selector(FrameMargin);
 dl::StartRetry retry(AckTimeoutMs, MaxStartTries);
 dl::CueLimiter limiter(CueRepeatMs);
+// A START that gave up without an ACK; see dl::PendingStart. resendPending marks a Preparing move
+// that ends by resending it rather than sending a fresh START.
+dl::PendingStart pending;
+bool resendPending = false;
 
 WandState state = WandState::Closed;
 bool giveHeld = false;      // latched when the cap opened
@@ -127,6 +131,7 @@ void nextAttempt(bool cuePlayed, uint32_t now) {
 
 void beginOpening(bool give, const char *reason, uint32_t now) {
     giveHeld = give;
+    resendPending = false;
     limiter.reset();
     closePending = reopenPending = false;
     attemptDeferred = false;
@@ -140,6 +145,7 @@ void enterClosed(const char *reason, uint32_t now) {
     setState(WandState::Closed, reason);
     action = dl::Action::None;
     attemptDeferred = false;
+    resendPending = false;
     settleTip(now);
 }
 
@@ -164,18 +170,82 @@ void endTransfer(WandState next, const char *reason, uint32_t now, bool cuePlaye
     }
 }
 
+void transmitStart(const char *reason, uint32_t now) {
+    Serial.printf("[TXN] START txn %u %s to L%02u expectLit %u color (%u,%u,%u)\n", startMsg.txn,
+                  actionName(startMsg.action), target.h.lamp, startMsg.expectLit, startMsg.color.r, startMsg.color.g,
+                  startMsg.color.b);
+    if (!radioSend(targetMac, &startMsg, sizeof(startMsg))) Serial.println("[TXN] Send failed, will retry");
+    retry.begin(startMsg.txn, now);
+    setState(WandState::AwaitAck, reason);
+}
+
 void sendStart(const char *reason, uint32_t now) {
+    if (pending.active()) {
+        // A different lamp's transfer is starting, so the unconfirmed one can no longer be replayed
+        // safely against the stack.
+        Serial.printf("[TXN] Dropping unconfirmed txn %u for L%02u\n", pending.msg().txn, pending.target().h.lamp);
+        pending.clear();
+    }
     if (++txn == 0) txn = 1;
     startMsg = dl::makeMsg<dl::StartMsg>(dl::kWandId);
     startMsg.txn = txn;
     startMsg.action = action;
     startMsg.expectLit = target.lit;
     startMsg.color = action == dl::Action::Capture ? Off : stack.tip();
-    Serial.printf("[TXN] START txn %u %s to L%02u expectLit %u color (%u,%u,%u)\n", txn, actionName(action),
-                  target.h.lamp, startMsg.expectLit, startMsg.color.r, startMsg.color.g, startMsg.color.b);
-    if (!radioSend(targetMac, &startMsg, sizeof(startMsg))) Serial.println("[TXN] Send failed, will retry");
-    retry.begin(txn, now);
-    setState(WandState::AwaitAck, reason);
+    transmitStart(reason, now);
+}
+
+// Makes the unconfirmed START the transaction in flight again.
+void adoptPending() {
+    target = pending.target();
+    memcpy(targetMac, pending.mac(), sizeof(targetMac));
+    startMsg = pending.msg();
+    action = startMsg.action;
+}
+
+// Sends the unconfirmed START again with its original txn. The lamp either applies it now or, if it
+// already did, repeats its cached ACK.
+void resendPendingStart(const char *reason, uint32_t now) {
+    resendPending = false;
+    adoptPending();
+    Serial.printf("[TXN] Resending unconfirmed txn %u\n", startMsg.txn);
+    transmitStart(reason, now);
+}
+
+// The pending START's lamp was selected again. Returns false if it cannot be replayed, in which
+// case the pending record is dropped and the caller decides afresh.
+bool resumePending(uint32_t now) {
+    const dl::StartMsg &m = pending.msg();
+    const bool give = m.action != dl::Action::Capture;
+    uint8_t slot;
+    if (give && !stack.tipLit()) {
+        // The cap closed meanwhile and the tip settled; raise the same color back up first.
+        if (stack.count() > 0 && stack.side(stack.count() - 1) == m.color && stack.raiseTop(slot)) {
+            stripMoveUp(stack.tip(), slot, now);
+            saveStack();
+            adoptPending();
+            resendPending = true;
+            setState(WandState::Preparing, "raise tip to resend give");
+            return true;
+        }
+    } else if (give && !(stack.tip() == m.color)) {
+        // Tip holds a different color; fall through and drop.
+    } else if (!give && stack.tipLit()) {
+        if (stack.settle(slot)) {
+            stripMoveDown(stack.side(slot), slot, now);
+            saveStack();
+            adoptPending();
+            resendPending = true;
+            setState(WandState::Preparing, "settle tip to resend capture");
+            return true;
+        }
+    } else {
+        resendPendingStart("resend unconfirmed", now);
+        return true;
+    }
+    Serial.printf("[TXN] Cannot replay unconfirmed txn %u, dropping it\n", m.txn);
+    pending.clear();
+    return false;
 }
 
 // Called when a discovery attempt's reply window closes while Searching.
@@ -186,6 +256,12 @@ void evaluateAttempt(uint32_t now) {
     if (r.kind == dl::Pick::Ambiguous) {
         Serial.printf("[SEARCH] Ambiguous, %u replies\n", selector.replyCount());
         cuePlayed = cueLimited(Cue::Ambiguous, now);
+    } else if (r.kind == dl::Pick::Selected && pending.isLamp(r.mac) && resumePending(now)) {
+        return;
+    } else if (r.kind == dl::Pick::Selected && pending.active() && !pending.isLamp(r.mac)) {
+        // Starting another transfer now could leave the stack out of step with the unconfirmed one.
+        Serial.printf("[SEARCH] L%02u selected but txn %u for L%02u is unconfirmed, waiting\n", r.hello.h.lamp,
+                      pending.msg().txn, pending.target().h.lamp);
     } else if (r.kind == dl::Pick::Selected) {
         target = r.hello;
         memcpy(targetMac, r.mac, sizeof(targetMac));
@@ -236,12 +312,83 @@ void evaluateAttempt(uint32_t now) {
     nextAttempt(cuePlayed, now);
 }
 
+// The lamp answered an unconfirmed START after the cap closed. Bring the stack in line with what
+// the lamp did, without the open-cap choreography.
+void applyClosedAck(const dl::StartAckMsg &ack, uint32_t now) {
+    const dl::StartMsg m = pending.msg();
+    const dl::Rgb captured = pending.target().color;
+    pending.clear();
+    Serial.printf("[TXN %lu] Late ACK txn %u from L%02u while closed, %s\n", static_cast<unsigned long>(now), ack.txn,
+                  ack.h.lamp, ack.result == dl::AckResult::Ok ? "ok" : "rejected");
+    if (ack.result != dl::AckResult::Ok) return;
+    if (m.action == dl::Action::Capture) {
+        if (!stack.capture(captured)) {
+            Serial.println("[WAND] Warning: late capture did not fit the stack");
+            return;
+        }
+        saveStack();
+        playCue(Cue::CaptureWhoosh);
+        settleTip(now);
+        return;
+    }
+    // A give: the color left the wand. The close settled it to the top side unless the sides were full.
+    uint8_t slot;
+    const uint8_t sides = stack.sideCount();
+    if (!stack.tipLit() && sides > 0 && stack.side(sides - 1) == m.color) stack.raiseTop(slot);
+    dl::Rgb c;
+    if (!stack.tipLit() || !(stack.tip() == m.color) || !stack.takeTip(c)) {
+        Serial.println("[WAND] Warning: late give color not found in the stack");
+        return;
+    }
+    saveStack();
+    stripCancel();
+    stripShowStack(stack);
+    playCue(Cue::ReleaseWhoosh);
+}
+
+// Resends the unconfirmed START until the lamp answers or PendingLimitMs passes.
+void chasePending(uint32_t now) {
+    if (!pending.active() || (state != WandState::Searching && state != WandState::Closed)) return;
+    if (pending.expired(now, PendingLimitMs)) {
+        Serial.printf("[TXN] Gave up on unconfirmed txn %u for L%02u; stack may not match the lamp\n",
+                      pending.msg().txn, pending.target().h.lamp);
+        pending.clear();
+        return;
+    }
+    if (pending.dueResend(now, PendingResendMs)) {
+        Serial.printf("[TXN %lu] Chasing unconfirmed txn %u\n", static_cast<unsigned long>(now), pending.msg().txn);
+        radioSend(pending.mac(), &pending.msg(), sizeof(dl::StartMsg));
+    }
+}
+
 void onStartAck(const dl::StartAckMsg &ack, const uint8_t mac[6], uint32_t now) {
+    if (state == WandState::Closed && pending.matchesAck(mac, ack.txn)) {
+        applyClosedAck(ack, now);
+        return;
+    }
+    if (state == WandState::Searching && pending.matchesAck(mac, ack.txn)) {
+        // A late ACK for a START that already gave up. Pick the transfer back up where it left off.
+        Serial.printf("[TXN %lu] Late ACK txn %u from L%02u\n", static_cast<unsigned long>(now), ack.txn, ack.h.lamp);
+        attemptCancel();
+        attemptDeferred = false;
+        adoptPending();
+        uint8_t slot;
+        const uint8_t sides = stack.sideCount();
+        if (action != dl::Action::Capture && !stack.tipLit() && sides > 0 && stack.side(sides - 1) == startMsg.color) {
+            // The cap closed and reopened since, so the given color settled; lift it back to the tip.
+            stack.raiseTop(slot);
+            stripCancel();
+            stripShowStack(stack);
+        }
+        retry.begin(startMsg.txn, now);
+        setState(WandState::AwaitAck, "late ack");
+    }
     if (state != WandState::AwaitAck || memcmp(mac, targetMac, sizeof(targetMac)) != 0 || ack.txn != startMsg.txn ||
         !retry.onAck(ack.txn)) {
         Serial.printf("[TXN] Ignored ACK txn %u from L%02u\n", ack.txn, ack.h.lamp);
         return;
     }
+    if (pending.matchesAck(mac, ack.txn)) pending.clear();
     if (ack.result != dl::AckResult::Ok) {
         Serial.printf("[TXN] L%02u rejected txn %u\n", ack.h.lamp, ack.txn);
         endTransfer(WandState::Searching, "rejected", now);
@@ -328,7 +475,12 @@ void step(uint32_t now) {
         }
         break;
     case WandState::Preparing:
-        if (!stripBusy()) sendStart(action == dl::Action::Capture ? "tip settled" : "tip raised", now);
+        if (stripBusy()) break;
+        if (resendPending) {
+            resendPendingStart(action == dl::Action::Capture ? "tip settled, resend" : "tip raised, resend", now);
+        } else {
+            sendStart(action == dl::Action::Capture ? "tip settled" : "tip raised", now);
+        }
         break;
     case WandState::AwaitAck:
         switch (retry.poll(now)) {
@@ -337,7 +489,9 @@ void step(uint32_t now) {
             radioSend(targetMac, &startMsg, sizeof(startMsg));
             break;
         case dl::StartRetry::Step::GaveUp:
-            Serial.printf("[TXN] No ACK for txn %u after %u tries\n", startMsg.txn, MaxStartTries);
+            Serial.printf("[TXN] No ACK for txn %u after %u tries, kept as unconfirmed\n", startMsg.txn,
+                          MaxStartTries);
+            pending.remember(targetMac, startMsg, target, now);
             if (closePending) {
                 Serial.println("[CUE] Fizzle skipped (cap closed)");
             } else {
@@ -398,10 +552,17 @@ void flowUpdate(CapEvent ev, uint32_t now) {
         if (!attemptOpen()) startAttempt(millis());
     } else {
         step(now);
+        chasePending(now);
     }
     const bool searching =
         state == WandState::Searching || state == WandState::Preparing || state == WandState::AwaitAck;
-    stripSearchPulse(searching && !stack.tipLit());
+    dl::GlowMode glowMode = dl::GlowMode::Off;
+    if (searching && !trial) {
+        glowMode = dl::GlowMode::Breathe;
+    } else if (state == WandState::Closed && !trial && inputsCapRaw()) {
+        glowMode = dl::GlowMode::Steady;  // magnet has left but the open is not confirmed yet
+    }
+    stripTipGlow(glowMode);
     stripUpdate(millis(), stack);
 }
 
@@ -447,6 +608,8 @@ void flowReset(bool broadcast, uint32_t now) {
     storeClear(StackKey);
     closePending = reopenPending = false;
     attemptDeferred = false;
+    pending.clear();
+    resendPending = false;
     action = dl::Action::None;
     stripShowStack(stack);
     Serial.println("[WAND] Stack reset");

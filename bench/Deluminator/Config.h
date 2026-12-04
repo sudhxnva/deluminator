@@ -114,8 +114,19 @@ constexpr uint8_t FrameMargin = 2;
 constexpr uint32_t AckTimeoutMs = 40;
 constexpr uint8_t ResetCopies = 3;      // RESET broadcast repeats (no MAC ack for broadcast)
 constexpr uint32_t ResetGapMs = 20;
-constexpr uint8_t MaxStartTries = 15;  // 15 x 40 ms = 600 ms, longer than a lamp's NVS save before it acks
-constexpr uint32_t DebounceMs = 50;
+// 50 x 40 ms = 2 s before Fizzle. An ACK normally takes ~7 ms; the slack absorbs a slow lamp NVS
+// save (the lamp saves before it acks) instead of fizzling on a transfer the lamp applied.
+constexpr uint8_t MaxStartTries = 50;
+// After Fizzle the wand keeps resending the unconfirmed START over the radio until the lamp
+// answers (it repeats its cached ACK) or this limit passes; no new transfer starts meanwhile.
+constexpr uint32_t PendingResendMs = 250;
+constexpr uint32_t PendingLimitMs = 10000;
+constexpr uint32_t DebounceMs = 50;  // give button
+// The cap hinge can wobble, so the Hall reading must hold longer before an open or close counts.
+// The tip glow follows the raw reading at once (fading in), so this delay is not felt.
+constexpr uint32_t CapOpenHoldMs = 150;
+constexpr uint32_t CapCloseHoldMs = 100;
+constexpr uint32_t TipGlowFadeMs = 300;  // dim white tip glow fade in / out
 constexpr uint32_t CueRepeatMs = 2000;
 constexpr uint32_t CueCooldownMs = 400;  // no blocking IR burst while a no-op cue plays
 constexpr uint32_t LampFadeMs = 600;

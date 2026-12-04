@@ -143,6 +143,51 @@ private:
     bool active_ = false;
 };
 
+// A START that ran out of retries without an ACK. The lamp may still have applied it (the ACK was
+// lost or arrived late), so the wand keeps it: a late ACK for this txn is still honored, the same
+// START is resent over the radio on an interval (no aiming needed), and the next time this lamp
+// is selected it is resent too. Lamps answer a repeated txn with the
+// cached ACK, so the resend reports what actually happened instead of re-deciding from a HELLO
+// that already reflects the wand's own change.
+class PendingStart {
+public:
+    void remember(const uint8_t mac[6], const StartMsg &msg, const HelloMsg &target, uint32_t now) {
+        memcpy(mac_, mac, 6);
+        msg_ = msg;
+        target_ = target;
+        since_ = lastSend_ = now;
+        active_ = true;
+    }
+
+    // True once every intervalMs; a true result restarts the interval.
+    bool dueResend(uint32_t now, uint32_t intervalMs) {
+        if (!active_ || static_cast<uint32_t>(now - lastSend_) < intervalMs) return false;
+        lastSend_ = now;
+        return true;
+    }
+
+    bool expired(uint32_t now, uint32_t limitMs) const {
+        return active_ && static_cast<uint32_t>(now - since_) >= limitMs;
+    }
+
+    void clear() { active_ = false; }
+    bool active() const { return active_; }
+    bool isLamp(const uint8_t mac[6]) const { return active_ && memcmp(mac_, mac, 6) == 0; }
+    bool matchesAck(const uint8_t mac[6], uint16_t txn) const { return isLamp(mac) && msg_.txn == txn; }
+
+    const uint8_t *mac() const { return mac_; }
+    const StartMsg &msg() const { return msg_; }
+    const HelloMsg &target() const { return target_; }
+
+private:
+    bool active_ = false;
+    uint8_t mac_[6] = {};
+    StartMsg msg_{};
+    HelloMsg target_{};
+    uint32_t since_ = 0;
+    uint32_t lastSend_ = 0;
+};
+
 // Per-cue rate limit. Cue ids >= kMaxCues are never limited.
 class CueLimiter {
 public:

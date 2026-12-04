@@ -6,7 +6,7 @@
 #include "inputs.h"
 
 namespace {
-dl::Debouncer hall(DebounceMs);    // state = cap open
+dl::Debouncer hall(CapOpenHoldMs, CapCloseHoldMs);  // state = cap open
 dl::Debouncer button(DebounceMs);  // state = held
 bool capSim = false;
 bool capSimOpen = false;
@@ -36,6 +36,8 @@ CapEvent inputsPollCap(uint32_t now) {
     capReported = open;
     return open ? CapEvent::Opened : CapEvent::Closed;
 }
+
+bool inputsCapRaw() { return capSim ? capSimOpen : readHall(); }
 
 bool inputsCapOpen() { return capSim ? capSimOpen : hall.state(); }
 

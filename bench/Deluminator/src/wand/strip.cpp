@@ -20,7 +20,8 @@ Adafruit_NeoPixel pixels(StripPixels, StripPin, NEO_GRB + NEO_KHZ800);
 dl::Rgb shown[Positions];
 bool haveShown = false;
 uint32_t lastShowMs = 0;
-bool pulseOn = false;
+dl::GlowMode glowMode = dl::GlowMode::Off;
+dl::TipGlow glow(PulsePeak, TipGlowFadeMs, PulsePeriodMs);
 
 bool fading = false;
 dl::Rgb fadeFrom{0, 0, 0};
@@ -70,11 +71,12 @@ void render(uint32_t now, const dl::LightStack &s, bool force) {
         }
     }
 
-    if (pulseOn && !s.tipLit() && !fading && !moving) {
-        const uint32_t phase = now % PulsePeriodMs;
-        const uint32_t tri = phase < PulsePeriodMs / 2 ? phase : PulsePeriodMs - phase;
-        const uint8_t level = static_cast<uint8_t>(tri * PulsePeak / (PulsePeriodMs / 2));
-        frame[TipPixel] = dl::Rgb{level, level, level};
+    if (!s.tipLit() && !fading && !moving) {
+        const uint8_t level = glow.update(glowMode, now);
+        if (level) frame[TipPixel] = dl::Rgb{level, level, level};
+    } else {
+        // The tip is showing a color; the glow starts again from dark afterwards.
+        glow.reset();
     }
 
     bool changed = !haveShown;
@@ -102,7 +104,7 @@ void stripBegin() {
 
 void stripShowStack(const dl::LightStack &s) { render(millis(), s, true); }
 
-void stripSearchPulse(bool on) { pulseOn = on; }
+void stripTipGlow(dl::GlowMode mode) { glowMode = mode; }
 
 void stripTipFade(dl::Rgb from, dl::Rgb to, uint32_t delayMs, uint32_t durationMs, uint32_t now) {
     fadeFrom = from;

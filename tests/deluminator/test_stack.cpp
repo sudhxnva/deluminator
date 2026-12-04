@@ -144,6 +144,22 @@ void test_debounce_ignores_bounce() {
     CHECK(!d.update(true, 200));
 }
 
+// Separate holds per direction: rising to true takes 150 ms, falling back to false takes 100 ms.
+void test_debounce_per_direction_holds() {
+    dl::Debouncer d(150, 100);
+    d.reset(false, 0);
+    CHECK(!d.update(true, 0));
+    CHECK(!d.update(true, 149));
+    CHECK(d.update(true, 150));
+    CHECK(d.state());
+    CHECK(!d.update(false, 200));
+    CHECK(!d.update(true, 250));  // a wobble back restarts the close hold
+    CHECK(!d.update(false, 260));
+    CHECK(!d.update(false, 359));
+    CHECK(d.update(false, 360));
+    CHECK(!d.state());
+}
+
 static dl::LightStack sampleStack() {
     dl::LightStack s;
     uint8_t slot;

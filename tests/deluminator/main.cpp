@@ -17,6 +17,7 @@ void test_stack_capture_rejected_when_tip_lit();
 void test_stack_record_round_trip();
 void test_decide_table();
 void test_debounce_ignores_bounce();
+void test_debounce_per_direction_holds();
 void test_collector_counts_and_weakest();
 void test_collector_ignores_reported_session();
 void test_collector_new_session_replaces();
@@ -45,6 +46,12 @@ void test_selector_caps_replies();
 void test_retry_resends_then_gives_up();
 void test_retry_ack_matching_only();
 void test_cue_limiter_rate_limits();
+void test_pending_start_matches_late_ack_and_lamp();
+void test_pending_start_resend_schedule();
+void test_glow_fades_in_and_out();
+void test_glow_breath_starts_at_peak();
+void test_glow_breath_from_dark_never_jumps();
+void test_glow_reset_goes_dark();
 
 int main() {
     test_ir_round_trip();
@@ -64,6 +71,7 @@ int main() {
     test_stack_record_round_trip();
     test_decide_table();
     test_debounce_ignores_bounce();
+    test_debounce_per_direction_holds();
     test_collector_counts_and_weakest();
     test_collector_ignores_reported_session();
     test_collector_new_session_replaces();
@@ -92,6 +100,12 @@ int main() {
     test_retry_resends_then_gives_up();
     test_retry_ack_matching_only();
     test_cue_limiter_rate_limits();
+    test_pending_start_matches_late_ack_and_lamp();
+    test_pending_start_resend_schedule();
+    test_glow_fades_in_and_out();
+    test_glow_breath_starts_at_peak();
+    test_glow_breath_from_dark_never_jumps();
+    test_glow_reset_goes_dark();
     printf("deluminator core: ok\n");
     return 0;
 }

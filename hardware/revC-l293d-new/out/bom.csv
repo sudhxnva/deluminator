@@ -1,0 +1,37 @@
+where,refs,qty,value,package,mpn,note
+on board,"C1, C2",2,100uF 50V,CP_Radial_D8.0mm_P2.50mm,7.5 mm dia x 12 mm radial,LED/haptic bulk (leads bent to 2.54 mm)
+on board,"C3, C6",2,100nF,C_Disc_D3.0mm_W1.6mm_P2.50mm,50V X7R disc,U3 decoupling
+on board,C4,1,220uF 16V,CP_Radial_D6.3mm_P2.50mm,"6.3x11 mm radial, low ESR",input bulk
+on board,D3,1,1N5817,D_DO-41_SOD81_P10.16mm_Horizontal,1N5817 (1N5819 ok),"XIAO feed, blocks backfeed (lies flat)"
+on board,D5,1,BAT43,D_DO-35_SOD27_P7.62mm_Horizontal,,keeps the module 5 V pull-up off the GPIO (lies flat)
+on board,JP1,1,XIAO_PWR,PinHeader_1x02_P2.54mm_Vertical,1x2 male header 2.54 mm,2-pin header + shunt: fitted = XIAO runs from the bank
+on board,Q3,1,2N3904,TO-92_Inline_Wide,"2N3904 (E-B-C, check datasheet)",IR LED switch (E-B-C)
+on board,"R1, R2",2,100R,R_Axial_DIN0204_L3.6mm_D1.6mm_P2.54mm_Vertical,,enable series resistor
+on board,R3,1,1k,R_Axial_DIN0204_L3.6mm_D1.6mm_P2.54mm_Vertical,,base resistor (2N3904)
+on board,R8,1,10k,R_Axial_DIN0204_L3.6mm_D1.6mm_P2.54mm_Vertical,,Hall pull-up to 3V3
+on board,R10,1,330R,R_Axial_DIN0204_L3.6mm_D1.6mm_P2.54mm_Vertical,,WS2812 data series R
+on board,R11,1,47R 0.5W,R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal,,"IR LED current limit (~70 mA), lies flat"
+on board,"R4, R5, R6, R14, R15, R16, R17",7,100k,R_Axial_DIN0204_L3.6mm_D1.6mm_P2.54mm_Vertical,,U3 input pull-down (no floating input at reset)
+on board,"R18, R19, R20",3,47R,R_Axial_DIN0204_L3.6mm_D1.6mm_P2.54mm_Vertical,,I2S series R (cable damping)
+on board,U1,1,XIAO ESP32-S3,XIAO_ESP32S3_THT,Seeed 113991114,MCU module on 2x7 male headers
+on board,U3,1,74AHCT125,DIP-14_W7.62mm,SN74AHCT125N + DIP-14 socket,3.3 V -> 5 V buffer for I2S + LED data
+on board,U4,1,L293D,DIP-16_W7.62mm,L293D (not L293),"dual H-bridge, internal clamp diodes; socket it"
+on board,U3,1,DIP-16 socket,DIP-16 7.62 mm,,holds the 14-pin 74AHCT125 at rows 9-15; socket pins 8 and 9 (row 16) stay empty
+on board,U4,1,DIP-16 socket,DIP-16 7.62 mm,,socket the L293D (it was mis-seated on the bench once)
+on board,JP1,1,jumper shunt 2.54 mm,,,fitted = XIAO powered from the bank
+on board,-,1,perfboard 2.54 mm,13 x 28 holes (33.0 x 71.1 mm),,cut from a larger board; FR4 preferred
+off board,PS1,1,USB-C power breakout (6 through-hole pads: CC2 D+ D- CC1 GND VBUS),,"Zelphvt 16P, or Adafruit 4090","VBUS/GND to J10 (3,0)/(4,0). Its CC resistors read 221 (220 ohm) in the listing photo: measure CC1/CC2 to GND, and fit 5.1k if they are not 5.1k, or a USB-C bank will not supply 5 V"
+off board,U2,1,NS4168 I2S amplifier module,,nulllab i2s_audio_amplifier_module,"38.4 x 22.4 mm, two mounting holes 16 mm apart; use its 5-pin PH2.0 cable"
+off board,LS1,1,speaker 4 ohm 2-3 W,,,wired to the module's own SPK terminal
+off board,M1,1,coin ERM motor,,,"across L293D Y pair, ~3.8 V; direction fixed, swap leads to reverse"
+off board,M2,1,coin ERM motor,,,
+off board,MOD1,1,KY-003 Hall module (A3144),,,+ neodymium magnet glued in the hinged cap
+off board,C5,1,100nF X7R,,,solder across + and - at the Hall module
+off board,MOD3,1,3-pin IR transmitter module (option A),,DIYables IR TX,"fit MOD3 or D7, not both"
+off board,D7,1,940 nm IR LED 5 mm (option B),,e.g. TSAL6200,with R11 47R -> about 70 mA peak
+off board,LED1,1,"WS2812B strip, 6 LEDs",,,
+wire,-,10 cm,"22 AWG stranded silicone, red + black",,,PS1 -> J10 (power in)
+wire,-,30 cm,22 AWG bare tinned copper,,,+5V / GND buses and rails
+wire,-,2 x 10 cm,24 AWG insulated,,,"W1, W2 (+5V jumpers); LED +5V/GND"
+wire,-,1 m,"30 AWG Kynar, 4 colours",,,signal wires W3-W18 (see wire_list.csv)
+wire,-,1 m,26-28 AWG stranded silicone,,,"motors, Hall sensor, IR, LED data"

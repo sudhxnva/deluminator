@@ -68,14 +68,18 @@ void handleStart(const dl::StartMsg &m) {
     if (o.startFade) {
         // Persist before acking so a power loss never leaves the wand ahead of the lamp.
         const dl::LampRecord rec = lamp.toRecord();
+        const uint32_t t0 = millis();
         if (!storeSave(LampKey, rec)) {
             Serial.printf("[LAMP %02d] Warning: could not save state\n", DELUMINATOR_LAMP_ID);
         }
+        // The ACK waits on this save; the wand gives up after MaxStartTries x AckTimeoutMs.
+        const uint32_t took = millis() - t0;
+        if (took > 50) Serial.printf("[DIAG] lamp save took %lu ms before ACK\n", static_cast<unsigned long>(took));
     }
-    radioSend(ControllerMac, &o.ack, sizeof(o.ack));
-    Serial.printf("[LAMP %02d] ACK txn %u %s lit %u%s\n", DELUMINATOR_LAMP_ID, o.ack.txn,
+    const bool sent = radioSend(ControllerMac, &o.ack, sizeof(o.ack));
+    Serial.printf("[LAMP %02d] ACK txn %u %s lit %u%s%s\n", DELUMINATOR_LAMP_ID, o.ack.txn,
                   o.ack.result == dl::AckResult::Ok ? "ok" : "rejected", o.ack.lit,
-                  o.startFade ? "" : " (no state change)");
+                  o.startFade ? "" : " (no state change)", sent ? "" : " SEND FAILED");
     if (!o.startFade) return;
     const uint32_t now = millis();
     if (o.action == dl::Action::Capture) {

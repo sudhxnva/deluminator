@@ -1,0 +1,3 @@
+(sym_lib_table
+  (lib (name "Deluminator")(type "KiCad")(uri "${KIPRJMOD}/Deluminator.kicad_sym")(options "")(descr "Deluminator custom symbols"))
+)

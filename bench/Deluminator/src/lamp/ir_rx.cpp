@@ -40,6 +40,12 @@ bool irRxPoll(uint16_t &session, uint8_t &level) {
     if (diagnostics) {
         Serial.printf("[IR] Frame: %u pulses, %u bits, raw 0x%08lX, %s\n", frame.rawlen, frame.numberOfBits,
                       static_cast<unsigned long>(frame.decodedRawData), valid ? "valid" : "rejected");
+        // TEMP DEBUG: raw ticks (50 us) of rejected complete frames
+        if (!valid && frame.numberOfBits == NEC_BITS) {
+            Serial.print("[IR] ticks");
+            for (IRRawlenType i = 1; i < frame.rawlen; i++) Serial.printf(" %u", IrReceiver.irparams.rawbuf[i]);
+            Serial.println();
+        }
     }
     IrReceiver.resume();
     return valid;

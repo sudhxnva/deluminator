@@ -1,0 +1,98 @@
+** Drc report for Deluminator.kicad_pcb **
+** Created on 2026-11-30T15:35:31 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 18 DRC violations **
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; warning
+    @(125.4000 mm, 105.0800 mm): Footprint J1
+    @(120.3200 mm, 105.0800 mm): Footprint J3
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; warning
+    @(125.4000 mm, 105.0800 mm): Footprint J1
+    @(112.7000 mm, 107.6200 mm): Footprint J9
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; warning
+    @(107.6200 mm, 105.0800 mm): Footprint J4
+    @(110.1600 mm, 105.0800 mm): Footprint J5
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; warning
+    @(107.6200 mm, 105.0800 mm): Footprint J4
+    @(105.0800 mm, 105.0800 mm): Footprint J8
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; warning
+    @(102.5400 mm, 160.9600 mm): Footprint JP1
+    @(105.0800 mm, 166.0400 mm): Footprint R8
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; warning
+    @(102.5400 mm, 160.9600 mm): Footprint JP1
+    @(105.0800 mm, 155.8800 mm): Footprint R3
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; warning
+    @(102.5400 mm, 160.9600 mm): Footprint JP1
+    @(100.0000 mm, 171.1200 mm): Footprint D3
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; warning
+    @(105.0800 mm, 166.0400 mm): Footprint R8
+    @(122.8600 mm, 171.1200 mm): Footprint U1
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; warning
+    @(105.0800 mm, 155.8800 mm): Footprint R3
+    @(122.8600 mm, 171.1200 mm): Footprint U1
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; warning
+    @(120.3200 mm, 105.0800 mm): Footprint J3
+    @(115.2400 mm, 105.0800 mm): Footprint J2
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; warning
+    @(120.3200 mm, 105.0800 mm): Footprint J3
+    @(112.7000 mm, 107.6200 mm): Footprint J9
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; warning
+    @(115.2400 mm, 105.0800 mm): Footprint J2
+    @(112.7000 mm, 107.6200 mm): Footprint J9
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; warning
+    @(110.1600 mm, 148.2600 mm): Footprint R6
+    @(105.0800 mm, 150.8000 mm): Footprint Q3
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; warning
+    @(112.7000 mm, 125.4000 mm): Footprint C4
+    @(115.2400 mm, 127.9400 mm): Footprint R18
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; warning
+    @(120.3200 mm, 173.6600 mm): Footprint J10
+    @(122.8600 mm, 171.1200 mm): Footprint U1
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; warning
+    @(110.1600 mm, 105.0800 mm): Footprint J5
+    @(112.7000 mm, 107.6200 mm): Footprint J9
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; warning
+    @(112.7000 mm, 107.6200 mm): Footprint J9
+    @(127.9400 mm, 127.9400 mm): Footprint U4
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; warning
+    @(127.9400 mm, 127.9400 mm): Footprint U4
+    @(130.4800 mm, 130.4800 mm): Footprint R4
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Silkscreen clearance
+    - Silkscreen clipped by solder mask
+    - Silkscreen clipped by board edge
+    - Text height out of range
+    - PTH inside courtyard
+    - NPTH inside courtyard
+    - Footprint component type doesn't match footprint pads
+    - Footprint not found in libraries
+    - Footprint doesn't match copy in library
+
+** End of Report **

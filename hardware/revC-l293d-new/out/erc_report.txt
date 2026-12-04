@@ -1,0 +1,4 @@
+Deluminator rev B - scripted ERC on the exported KiCad netlist
+PWR_FLAG on: ['GND']; off-board symbols included for the check
+components 46, nets 36, no-connect flags 3
+** 0 errors, 0 warnings **

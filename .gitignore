@@ -17,3 +17,7 @@ __pycache__/
 fp-info-cache
 *-backups/
 .mcp-backups/
+
+# Editor state
+.vscode/
+.history/

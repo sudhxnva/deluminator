@@ -144,3 +144,51 @@ void test_cue_limiter_rate_limits() {
     c.reset();
     CHECK(c.allow(1, 2001));
 }
+
+// A START that gave up without an ACK may still have been applied by the lamp. The wand keeps it
+// so a late ACK, or a resend of the same txn, settles what happened instead of a fresh decision.
+void test_pending_start_matches_late_ack_and_lamp() {
+    dl::PendingStart p;
+    CHECK(!p.active());
+    CHECK(!p.matchesAck(kMac, 7));
+    CHECK(!p.isLamp(kMac));
+    dl::StartMsg m = dl::makeMsg<dl::StartMsg>(dl::kWandId);
+    m.txn = 7;
+    m.action = dl::Action::Release;
+    dl::HelloMsg target = hello(1, 42, 5, 1);
+    p.remember(kMac, m, target, 0);
+    CHECK(p.active());
+    CHECK(p.matchesAck(kMac, 7));
+    CHECK(!p.matchesAck(kMac, 8));
+    CHECK(!p.matchesAck(kMac2, 7));
+    CHECK(p.isLamp(kMac));
+    CHECK(!p.isLamp(kMac2));
+    CHECK(p.msg().txn == 7);
+    CHECK(p.msg().action == dl::Action::Release);
+    CHECK(p.target().h.lamp == 1);
+    CHECK(memcmp(p.mac(), kMac, 6) == 0);
+    p.clear();
+    CHECK(!p.active());
+    CHECK(!p.matchesAck(kMac, 7));
+    CHECK(!p.isLamp(kMac));
+}
+
+// The wand chases an unconfirmed START over the radio on a fixed interval until a limit.
+void test_pending_start_resend_schedule() {
+    dl::PendingStart p;
+    CHECK(!p.dueResend(1000, 250));
+    CHECK(!p.expired(1000, 10000));
+    dl::StartMsg m = dl::makeMsg<dl::StartMsg>(dl::kWandId);
+    m.txn = 9;
+    p.remember(kMac, m, hello(1, 42, 5, 1), 1000);
+    CHECK(!p.dueResend(1249, 250));
+    CHECK(p.dueResend(1250, 250));
+    CHECK(!p.dueResend(1250, 250));  // the check that fires also restarts the interval
+    CHECK(!p.dueResend(1499, 250));
+    CHECK(p.dueResend(1500, 250));
+    CHECK(!p.expired(10999, 10000));
+    CHECK(p.expired(11000, 10000));
+    p.clear();
+    CHECK(!p.dueResend(20000, 250));
+    CHECK(!p.expired(20000, 10000));
+}

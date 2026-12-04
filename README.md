@@ -15,7 +15,7 @@ vibration and sound.
 
 ## Demo video
 
-▶️ **[Watch the demo on YouTube](https://youtu.be/REPLACE_ME)**
+▶️ **[Watch the demo on YouTube](https://youtu.be/A2rmiJ2nf2Q)**
 
 ## Photos
 

@@ -106,7 +106,7 @@ ring shows the active color), haptics (two vibration motors sweep front-to-back 
 | Lamps 01–03 | ESP32-C3 SuperMini, IR receiver, NeoPixel ring, 3D-printed shade |
 | Lamp 04 | Classic ESP32 dev board, IR receiver, NeoPixel ring |
 
-Wiring: [bench/SETUP.md](bench/SETUP.md) (wand pin map) and [hardware/](hardware/README.md) (perfboard rev C design and KiCad sources).
+Wiring: [bench/SETUP.md](bench/SETUP.md) (wand pin map) and [hardware/](hardware/README.md) (perfboard rev C wiring, assembly and bring-up notes).
 
 ## How to run it
 
@@ -153,7 +153,7 @@ See the [bench guide](bench/README.md#deluminator-firmware) for details.
 | [`bench/Deluminator/`](bench/Deluminator/) | **Final firmware** (wand + lamps). Pure logic in `src/core/` is host-tested; `src/wand/` and `src/lamp/` hold the hardware code |
 | `bench/<Sketch>/` | Standalone subsystem test sketches (IR, haptics, speaker, Hall sensor, LED strip, lamp ring) |
 | [`bench/results/`](bench/results/README.md) | Dated bench test reports and evidence |
-| [`hardware/`](hardware/README.md) | Perfboard plan, rev C KiCad design, assembly and bring-up guides |
+| [`hardware/`](hardware/README.md) | Perfboard plan, rev C wiring, assembly and bring-up guides |
 | `tests/` | Host-side C++ and Python tests (`make test`) |
 | `scripts/` | Serial observer, browser dashboard, audio clip converter |
 | `assets/sounds/` | Source audio for the wand's cues |

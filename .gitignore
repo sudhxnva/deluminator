@@ -21,3 +21,7 @@ fp-info-cache
 # Editor state
 .vscode/
 .history/
+
+# KiCad design files stay local; only firmware and docs are published
+hardware/revC-l293d*/*
+!hardware/revC-l293d*/*.md
